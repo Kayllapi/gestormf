@@ -143,6 +143,13 @@
 }
 </style>
 <script>
+    $('#tabla-origendes').on('draw.dt', function () {
+        $(this).DataTable().rows({page: 'current'}).every(function () {
+            var celdas = $('td', this.node());
+            celdas.eq(4).css('color', this.data().estado === 'CASTIGADO' ? '#c40000' : '');
+            celdas.eq(5).css('color', this.data().saldo === 'NO' ? '#c40000' : '');
+        });
+    });
     sistema_select2({ input:'#idagencia', val:'{{$tienda->id}}' });
     sistema_select2({ input:'#idasesororigen' });
     sistema_select2({ input:'#idasesordestino' });

@@ -146,8 +146,8 @@
     $('#tabla-origendes').on('draw.dt', function () {
         $(this).DataTable().rows({page: 'current'}).every(function () {
             var celdas = $('td', this.node());
-            celdas.eq(4).css('color', this.data().estado === 'CASTIGADO' ? '#c40000' : '');
-            celdas.eq(5).css('color', this.data().saldo === 'NO' ? '#c40000' : '');
+            celdas.eq(4).css({color: this.data().estado === 'CASTIGADO' ? '#c40000' : '', fontWeight: this.data().estado === 'CASTIGADO' ? 'bold' : ''});
+            celdas.eq(5).css({color: this.data().saldo === 'NO' ? '#c40000' : '', fontWeight: this.data().saldo === 'NO' ? 'bold' : ''});
         });
     });
     sistema_select2({ input:'#idagencia', val:'{{$tienda->id}}' });

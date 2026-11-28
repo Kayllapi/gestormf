@@ -43,6 +43,15 @@
     <span class="badge d-block" style="margin-top: 10px;text-align:center;">HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )</span>
   </div>
   <div class="row">
+    @if(!$apertura_caja)
+    <div id="bloqueo-apertura-caja" class="modal-body" style="position: absolute; z-index: 100;">
+      <div class="alert bg-danger" style="height: 110px;">
+        <br>
+        <i class="fa fa-warning" style="font-size: 35px;"></i><br>
+        <b>Falta aperturar caja.</b>
+      </div>
+    </div>
+    @endif
     <div class="col-md-6">
       <div class="mb-1">
       <h5 class="modal-title text-center">

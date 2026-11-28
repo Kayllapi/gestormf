@@ -12,6 +12,17 @@ use Carbon\Carbon;
 
 class MovimientointernodineroController extends Controller
 {
+    private function cajaAperturada($idtienda): bool
+    {
+        return DB::table('movimientointernodinero')
+            ->where('idtienda', $idtienda)
+            ->where('idtipomovimientointerno', 5)
+            ->where('idfuenteretiro', 6)
+            ->where('idestadoeliminado', 1)
+            ->whereBetween('fecharegistro', [now()->startOfDay(), now()->endOfDay()])
+            ->exists();
+    }
+
     public function __construct()
     {
        
@@ -22,7 +33,8 @@ class MovimientointernodineroController extends Controller
       
         if($request->input('view') == 'tabla'){
             return view(sistema_view().'/movimientointernodinero/tabla',[
-              'tienda' => $tienda
+              'tienda' => $tienda,
+              'apertura_caja' => $this->cajaAperturada($idtienda),
             ]);
         }
             
@@ -85,6 +97,16 @@ class MovimientointernodineroController extends Controller
     public function store(Request $request, $idtienda)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
+        $view = $request->input('view');
+        if (in_array($view, ['registrar_retiro1', 'registrar_retiro1_insert', 'registrar_retiro3', 'registrar_retiro3_insert'], true)
+            && ($view === 'registrar_retiro1' || $view === 'registrar_retiro1_insert' || $request->idfuenteretiro_retiro3 == 8)
+            && !$this->cajaAperturada(user_permiso()->idtienda)) {
+            return response()->json([
+                'resultado' => 'ERROR',
+                'mensaje' => in_array($view, ['registrar_retiro3', 'registrar_retiro3_insert'], true)
+                    ? 'No puede cerrar caja porque no hay apertura de caja.' : 'Falta aperturar caja.',
+            ]);
+        }
         if($request->input('view') == 'registrar_retiro1') {
             $rules = [
                 'idfuenteretiro_retiro1' => 'required', 

@@ -75,6 +75,9 @@
           }
       },
       function(resultado){
+          if ($('#idfuenteretiro_retiro3').val() == '6') {
+              $('#bloqueo-apertura-caja').remove();
+          }
           lista_movimientointernodinero_retiro3();
           load_nuevo_movimientointernodinero_retiro3();
           lista_movimientointernodinero_deposito3();

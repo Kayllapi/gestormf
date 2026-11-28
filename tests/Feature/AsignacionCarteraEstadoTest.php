@@ -49,5 +49,10 @@ class AsignacionCarteraEstadoTest extends TestCase
         $this->assertEquals(0, DB::table('users')->where('id', 2)->value('idasesor'));
         $controller->store(Request::create('/', 'POST', ['view' => 'enviar', 'idagencia' => 1, 'idasesororigen' => 0, 'idasesordestino' => 10, 'check_origen' => '[2]']), 1);
         $this->assertEquals(10, DB::table('users')->where('id', 2)->value('idasesor'));
+        $controller->store(Request::create('/', 'POST', ['view' => 'enviar', 'idagencia' => 1, 'idasesororigen' => 10, 'idasesordestino' => 99, 'check_origen' => '[2]']), 1);
+        $this->assertEquals(0, DB::table('users')->where('id', 2)->value('idasesor'));
+        $this->assertSame('INACTIVIDAD', DB::table('users')->where('id', 2)->value('origen_global'));
+        $destino = $controller->show(Request::create('/', 'GET', ['idagencia' => 1, 'idasesordestino' => 99]), 1, 'showcliente_destino')->getData(true)['data'];
+        $this->assertCount(2, $destino);
     }
 }

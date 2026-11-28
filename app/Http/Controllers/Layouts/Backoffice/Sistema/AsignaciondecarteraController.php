@@ -65,7 +65,9 @@ class AsignaciondecarteraController extends Controller
             $this->validate($request,$rules,$messages);
           
           
-            if($request->idasesororigen==$request->idasesordestino){
+            $asesorOrigen = $request->idasesororigen == 99 ? 0 : (int) $request->idasesororigen;
+            $asesorDestino = $request->idasesordestino == 99 ? 0 : (int) $request->idasesordestino;
+            if($asesorOrigen === $asesorDestino){
                 return response()->json([
                     'resultado'           => 'ERROR',
                     'mensaje'             => 'No puede enviar al mismo asesor.'
@@ -77,15 +79,19 @@ class AsignaciondecarteraController extends Controller
                 throw \Illuminate\Validation\ValidationException::withMessages(['check_origen' => 'Seleccione clientes válidos.']);
             }
 
-            DB::transaction(function () use ($request, $ids) {
+            DB::transaction(function () use ($request, $ids, $asesorDestino) {
                 $clientes = DB::table('users')->whereIn('id', $ids)->lockForUpdate()->get();
                 if ($clientes->contains(fn ($cliente) => $this->estadoCartera($cliente) === 'CASTIGADO')) {
                     throw \Illuminate\Validation\ValidationException::withMessages(['check_origen' => 'No se pueden trasladar clientes con estado de cartera CASTIGADO.']);
                 }
-                DB::table('users')->whereIn('id', $ids)->update([
-                    'idasesor' => $request->idasesordestino,
+                $cambios = [
+                    'idasesor' => $asesorDestino,
                     'idtienda' => $request->idagencia,
-                ]);
+                ];
+                if ($asesorDestino === 0) {
+                    $cambios['origen_global'] = 'INACTIVIDAD';
+                }
+                DB::table('users')->whereIn('id', $ids)->update($cambios);
             });
 
             return response()->json([
@@ -149,7 +155,7 @@ class AsignaciondecarteraController extends Controller
         elseif($id == 'showcliente_destino'){
           $where = [];
           $where[] = ['users.idtienda',$request->idagencia];
-          $where[] = ['users.idasesor',$request->idasesordestino];
+          $where[] = ['users.idasesor', $request->idasesordestino == 99 ? 0 : $request->idasesordestino];
           
           $users = DB::table('users')
               ->where('users.idtipousuario',2)
@@ -192,6 +198,9 @@ class AsignaciondecarteraController extends Controller
                 //->where('users.id','<>',$request->idasesororigen)
                 ->get();
             $data_html = '<option></option>';
+            if (!in_array((string) $request->idasesororigen, ['0', '99'], true)) {
+                $data_html .= '<option value="99">INACTIVOS GLOBAL AGENCIA</option>';
+            }
             foreach($usuarios as $value){
                 $data_html = $data_html.'<option value="'.$value->id.'">'.$value->nombrecompleto.' ('.$value->nombrepermiso.')</option>';
             }

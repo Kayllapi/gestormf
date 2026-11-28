@@ -1,0 +1,247 @@
+<div class="modal-header">
+  <h5 class="modal-title">Asiganción de Cuentas de Crédito</h5>
+  
+  <button type="button" class="btn-close" onclick="ir_inicio()"></button>
+</div>
+<div class="modal-body">
+  <form action="javascript:;" 
+        onsubmit="callback({
+            route: '{{ url('backoffice/'.$tienda->id.'/asignaciondecuenta') }}',
+            method: 'POST',
+            data:{
+                view: 'enviar',
+            }
+        },
+        function(resultado){
+        actualizar_tabla_origen();
+        actualizar_tabla_destino();
+        $('#check_origen').val('');
+        $('#check_seleccionar_todocheck_origen').prop('checked',false);
+        },this)"> 
+                <div class="row">
+                    <div class="col-sm-12 col-md-9">
+                        <div class="row">
+                           <div class="col-sm-12 col-md-6">
+                              <div class="row">
+                                <label for="fecha_inicio" class="col-sm-3 col-form-label">AGENCIA</label>
+                                <div class="col-sm-9">
+                                    <select class="form-control" id="idagencia">
+                                      <option></option>
+                                      @foreach($agencias as $value)
+                                          <option value="{{$value->id}}">{{$value->nombreagencia}}</option>
+                                      @endforeach
+                                    </select>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                                
+                    </div>
+                </div>
+  <div class="row">
+      <div class="col-sm-12">
+        <div class="card">
+          <div class="card-body p-2">
+             <div id="cont-filtro"></div>
+            <div class="modal-body" style="display: inline-block;width: 100%;">
+                <div style="width:47%;float: left;">
+                    <span class="badge d-block" style="margin-bottom: 5px;">Origen</span>
+                        <div class="row">
+                           <div class="col-sm-12 col-md-12">
+                              <div class="row">
+                                <label for="fecha_fin" class="col-sm-3 col-form-label">EJECUTIVO</label>
+                                <div class="col-sm-9">
+                                    <select class="form-control" id="idasesororigen">
+                                      <option></option>
+                                    </select>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                    @include('app.nuevosistema.tabla',[
+                        'tabla' => '#tabla-origendes',
+                        'route' => url('backoffice/'.$tienda->id.'/asignaciondecuenta/showcliente_origen'),
+                        'check_id' => 'check_origen',
+                        'scrollY' => 'calc(-323px + 100vh)',
+                        'thead' => [
+                            ['data' => '' ],
+                            ['data' => '' ],
+                            ['data' => 'Nombre' ],
+                            ['data' => 'DOC' ],
+                            ['data' => 'Cuenta' ],
+                        ],
+                        'tbody' => [
+                            ['data' => 'orden','type'=>'text'],
+                            ['data' => 'id','type'=>'check'],
+                            ['data' => 'nombre','type'=>'text'],
+                            ['data' => 'doc','type'=>'text'],
+                            ['data' => 'cuenta','type'=>'text'],
+                        ],
+                        'tfoot' => [
+                            ['type' => ''],
+                            ['type' => 'check'],
+                            ['type' => 'text'],
+                            ['type' => 'text'],
+                            ['type' => 'text'],
+                        ]
+                    ])
+                <input type="hidden" id="check_origen">
+                </div>
+                <div class="text-center align-items-center" style="width:6%;float: left;height: calc(-194px + 100vh);">
+                      <button type="submit" class="btn btn-success" style="width: 50px;margin-top: calc(-500px + 100vh);;">
+                        <i class="fa fa-angle-right"></i></button>
+                </div>
+                <div style="width:47%;float: left;">
+                    <span class="badge d-block" style="margin-bottom: 5px;">Destino</span>
+                        <div class="row">
+                           <div class="col-sm-12 col-md-12">
+                              <div class="row">
+                                <label for="fecha_fin" class="col-sm-3 col-form-label">EJECUTIVO</label>
+                                <div class="col-sm-9">
+                                    <select class="form-control" id="idasesordestino" disabled>
+                                      <option></option>
+                                    </select>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                    @include('app.nuevosistema.tabla',[
+                        'tabla' => '#tabla-destinodes',
+                        'route' => url('backoffice/'.$tienda->id.'/asignaciondecuenta/showcliente_destino'),
+                        'scrollY' => 'calc(-323px + 100vh)',
+                        'thead' => [
+                            ['data' => '' ],
+                            ['data' => 'Nombre' ],
+                            ['data' => 'DOC' ],
+                            ['data' => 'Cuenta' ],
+                        ],
+                        'tbody' => [
+                            ['data' => 'orden','type'=>'text'],
+                            ['data' => 'nombre','type'=>'text'],
+                            ['data' => 'doc','type'=>'text'],
+                            ['data' => 'cuenta','type'=>'text'],
+                        ],
+                        'tfoot' => [
+                            ['type' => ''],
+                            ['type' => 'text'],
+                            ['type' => 'text'],
+                            ['type' => 'text'],
+                        ]
+                    ])
+                </div>
+            </div> 
+          </div>
+        </div>
+      </div>
+  </div>
+  </form>
+</div>
+<style>
+.form-check-input {
+    width: 2em;
+    height: 2em;
+}
+</style>
+<script>
+    sistema_select2({ input:'#idagencia', val:'{{$tienda->id}}' });
+    sistema_select2({ input:'#idasesororigen' });
+    sistema_select2({ input:'#idasesordestino' });
+
+    cliente_tienda({{$tienda->id}});
+    
+    $("#idagencia").on("change", function(e) {
+        var idtienda = $('#idagencia').val();
+        cliente_tienda(idtienda)
+    });
+    
+    function cliente_tienda(idtienda){
+        $.ajax({
+            url:"{{url('backoffice/'.$tienda->id.'/inicio/show_asesor_v4')}}",
+            type:'GET',
+            data: {
+                idtienda : idtienda
+            },
+            success: function (respuesta){
+                $('#idasesororigen').html(respuesta);
+                sistema_select2({ input:'#idasesororigen' });
+            }
+        })
+    }
+
+    $(`#idagencia`).on("change", function(e) {
+        $('#check_origen').val('');
+        $('#check_seleccionar_todocheck_origen').prop('checked', false);
+        $('#idasesordestino').html('<option></option>').prop('disabled', true);
+        actualizar_tabla_origen();
+        actualizar_tabla_destino();
+    });
+    $(`#idasesororigen`).on("change", function(e) {
+        $('#check_origen').val('');
+        $('#check_seleccionar_todocheck_origen').prop('checked', false);
+        $('#idasesordestino').removeAttr('disabled');
+        $.ajax({
+          url:"{{url('backoffice/'.$tienda->id.'/inicio/show_asesor_v4')}}",
+          type:'GET',
+          data: {
+              idasesororigen : $('#idasesororigen').val(),
+              idusers_permiso : $('#idasesororigen :selected').attr('idusers_permiso'),
+              idtienda : $('#idagencia').val(),
+          },
+          success: function (res){
+              $('#idasesordestino').html(res);
+              $('#idasesordestino option[value="0"]').remove();
+              var origen = $('#idasesororigen').val();
+              if (origen && origen !== '0') {
+                  $('#idasesordestino option').filter(function () {
+                      return this.value === origen;
+                  }).remove();
+              }
+              sistema_select2({ input:'#idasesordestino' });
+              actualizar_tabla_destino();
+          }
+        })
+        actualizar_tabla_origen();
+    });
+    $(`#idasesordestino`).on("change", function(e) {
+        actualizar_tabla_destino();
+    });
+  
+  function enviar(){
+    callback({
+        route: 'backoffice/tienda/sistema/{{ $tienda->id }}/cliente',
+        method: 'POST',
+        data:{
+            view: 'registrar',
+            idtienda: '{{ $tienda->id }}'
+        }
+    },
+    function(resultado){
+        location.href = '{{ url('backoffice/tienda/sistema/'.$tienda->id.'/cliente') }}';                                                                            
+    })
+    
+    $.ajax({
+      url:"{{url('backoffice/0/asignaciondecuenta/enviar')}}",
+      type:'GET',
+      data: {
+          idagencia : $('#idagencia').val(),
+          idasesororigen : $('#idasesororigen').val(),
+          idasesordestino : $('#idasesordestino').val(),
+          check_origen : $('#check_origen').val(),
+      },
+      success: function (res){
+        $('#cont-filtro').html(res.html);
+      }
+    })
+  }
+  
+  function actualizar_tabla_origen(){
+        var root = '{{url('backoffice/'.$tienda->id.'/asignaciondecuenta/showcliente_origen')}}?idagencia='+$('#idagencia').val()+'&idasesororigen='+$('#idasesororigen').val();
+        $('#tabla-origendes').DataTable().ajax.url(root).load();
+  }
+  
+  function actualizar_tabla_destino(){
+        var root = '{{url('backoffice/'.$tienda->id.'/asignaciondecuenta/showcliente_destino')}}?idagencia='+$('#idagencia').val()+'&idasesordestino='+$('#idasesordestino').val();
+        $('#tabla-destinodes').DataTable().ajax.url(root).load();
+  }
+</script>  
+

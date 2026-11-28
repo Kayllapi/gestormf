@@ -13,6 +13,12 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class AsignaciondecarteraController extends Controller
 {
+    private function estadoCartera($cliente)
+    {
+        return (int) $cliente->idasesor === 0 && (int) $cliente->idestado === 1
+            ? ($cliente->origen_global ?: 'INACTIVIDAD') : 'ACTIVO';
+    }
+
     public function __construct()
     {
         //
@@ -66,12 +72,21 @@ class AsignaciondecarteraController extends Controller
                 ]);
             }
 
-						foreach(json_decode($request->check_origen) as $value){
-									DB::table('users')->whereId($value)->update([
-											'idasesor' => $request->idasesordestino,
-											'idtienda' => $request->idagencia,
-									]);
-						}
+            $ids = json_decode($request->check_origen, true);
+            if (!is_array($ids) || !$ids || collect($ids)->contains(fn ($id) => !is_scalar($id) || !ctype_digit((string) $id) || (int) $id < 1)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['check_origen' => 'Seleccione clientes válidos.']);
+            }
+
+            DB::transaction(function () use ($request, $ids) {
+                $clientes = DB::table('users')->whereIn('id', $ids)->lockForUpdate()->get();
+                if ($clientes->contains(fn ($cliente) => $this->estadoCartera($cliente) === 'CASTIGADO')) {
+                    throw \Illuminate\Validation\ValidationException::withMessages(['check_origen' => 'No se pueden trasladar clientes con estado de cartera CASTIGADO.']);
+                }
+                DB::table('users')->whereIn('id', $ids)->update([
+                    'idasesor' => $request->idasesordestino,
+                    'idtienda' => $request->idagencia,
+                ]);
+            });
 
             return response()->json([
                 'resultado'           => 'CORRECTO',
@@ -117,8 +132,7 @@ class AsignaciondecarteraController extends Controller
                   'doc'     => $value->identificacion,
                   'nombre'  => $value->nombrecompleto,
                   'saldo'   => $credito>0?'SI':'NO',
-                  'estado'  => (int) $value->idasesor === 0 && (int) $value->idestado === 1
-                      ? ($value->origen_global ?: 'INACTIVIDAD') : 'ACTIVO',
+                  'estado'  => $this->estadoCartera($value),
               ];
               $orden++;
             }
@@ -171,7 +185,7 @@ class AsignaciondecarteraController extends Controller
             $usuarios = DB::table('users')
                 ->join('users_permiso','users_permiso.idusers','users.id')
                 ->join('permiso','permiso.id','users_permiso.idpermiso')
-                ->whereIn('users_permiso.idpermiso',[3,4,7,11,12])
+                ->whereIn('users_permiso.idpermiso',[3,4,7,11])
                 ->where('users_permiso.idtienda',$request->idtienda)
                 ->where('users_permiso.id','<>',$request->idusers_permiso)
                 ->select('users.*','users_permiso.idpermiso as idpermiso','permiso.nombre as nombrepermiso')

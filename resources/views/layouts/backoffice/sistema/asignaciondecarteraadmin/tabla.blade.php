@@ -142,6 +142,9 @@
     $('#tabla-origendes').on('draw.dt', function () {
         $(this).DataTable().rows({page: 'current'}).every(function () {
             var celdas = $('td', this.node());
+            if (this.data().estado === 'CASTIGADO') {
+                celdas.eq(1).empty().attr('title', 'No se puede trasladar un cliente castigado');
+            }
             celdas.eq(4).css({color: this.data().estado === 'CASTIGADO' ? '#c40000' : '', fontWeight: this.data().estado === 'CASTIGADO' ? 'bold' : ''});
             celdas.eq(5).css({color: this.data().saldo === 'NO' ? '#c40000' : '', fontWeight: this.data().saldo === 'NO' ? 'bold' : ''});
         });

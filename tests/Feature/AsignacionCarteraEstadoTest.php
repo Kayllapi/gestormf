@@ -39,5 +39,15 @@ class AsignacionCarteraEstadoTest extends TestCase
         $this->assertSame('INACTIVIDAD', $globales[1]['estado']);
         $asignado = $controller->show(Request::create('/', 'GET', ['idagencia' => 1, 'idasesororigen' => 10]), 1, 'showcliente_origen')->getData(true)['data'];
         $this->assertSame('ACTIVO', $asignado[0]['estado']);
+
+        try {
+            $controller->store(Request::create('/', 'POST', ['view' => 'enviar', 'idagencia' => 1, 'idasesororigen' => 0, 'idasesordestino' => 10, 'check_origen' => '[1,2]']), 1);
+            $this->fail('Debe rechazar la selección que incluye un cliente castigado.');
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            $this->assertArrayHasKey('check_origen', $exception->errors());
+        }
+        $this->assertEquals(0, DB::table('users')->where('id', 2)->value('idasesor'));
+        $controller->store(Request::create('/', 'POST', ['view' => 'enviar', 'idagencia' => 1, 'idasesororigen' => 0, 'idasesordestino' => 10, 'check_origen' => '[2]']), 1);
+        $this->assertEquals(10, DB::table('users')->where('id', 2)->value('idasesor'));
     }
 }

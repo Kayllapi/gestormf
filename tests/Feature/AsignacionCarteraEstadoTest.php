@@ -33,9 +33,9 @@ class AsignacionCarteraEstadoTest extends TestCase
 
         $controller = new AsignaciondecarteraController;
         $globales = $controller->show(Request::create('/', 'GET', ['idagencia' => 1, 'idasesororigen' => 0]), 1, 'showcliente_origen')->getData(true)['data'];
-        $this->assertSame('ACTIVO', $globales[0]['saldo']);
+        $this->assertSame('SI', $globales[0]['saldo']);
         $this->assertSame('CASTIGADO', $globales[0]['estado']);
-        $this->assertSame('INACTIVO', $globales[1]['saldo']);
+        $this->assertSame('NO', $globales[1]['saldo']);
         $this->assertSame('INACTIVIDAD', $globales[1]['estado']);
         $asignado = $controller->show(Request::create('/', 'GET', ['idagencia' => 1, 'idasesororigen' => 10]), 1, 'showcliente_origen')->getData(true)['data'];
         $this->assertSame('ACTIVO', $asignado[0]['estado']);

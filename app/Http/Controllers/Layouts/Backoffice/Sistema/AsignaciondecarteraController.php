@@ -116,7 +116,7 @@ class AsignaciondecarteraController extends Controller
                   'orden'   => $orden,
                   'doc'     => $value->identificacion,
                   'nombre'  => $value->nombrecompleto,
-                  'saldo'   => $credito>0?'ACTIVO':'INACTIVO',
+                  'saldo'   => $credito>0?'SI':'NO',
                   'estado'  => (int) $value->idasesor === 0 && (int) $value->idestado === 1
                       ? ($value->origen_global ?: 'INACTIVIDAD') : 'ACTIVO',
               ];

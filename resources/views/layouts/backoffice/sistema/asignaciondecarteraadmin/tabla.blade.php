@@ -65,7 +65,7 @@
                             ['data' => 'Nombre' ],
                             ['data' => 'DOC' ],
                             ['data' => 'Estado de Cartera' ],
-                            ['data' => 'Saldo' ],
+                            ['data' => 'Créditos Vigente' ],
                         ],
                         'tbody' => [
                             ['data' => 'orden','type'=>'text'],

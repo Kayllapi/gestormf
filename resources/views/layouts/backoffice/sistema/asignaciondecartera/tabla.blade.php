@@ -49,7 +49,7 @@
                         <div class="row">
                            <div class="col-sm-12 col-md-12">
                               <div class="row">
-                                <label for="fecha_fin" class="col-sm-3 col-form-label">EJECUTIVO</label>
+                                <label for="fecha_fin" class="col-sm-3 col-form-label">EJECUTIVO/DATA</label>
                                 <div class="col-sm-9">
                                     <select class="form-control" id="idasesororigen">
                                       <option></option>
@@ -99,7 +99,7 @@
                         <div class="row">
                            <div class="col-sm-12 col-md-12">
                               <div class="row">
-                                <label for="fecha_fin" class="col-sm-3 col-form-label">EJECUTIVO</label>
+                                <label for="fecha_fin" class="col-sm-3 col-form-label">EJECUTIVO/DATA</label>
                                 <div class="col-sm-9">
                                     <select class="form-control" id="idasesordestino" disabled>
                                       <option></option>

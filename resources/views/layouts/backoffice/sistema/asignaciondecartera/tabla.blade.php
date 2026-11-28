@@ -68,6 +68,7 @@
                             ['data' => '' ],
                             ['data' => 'Nombre' ],
                             ['data' => 'DOC' ],
+                            ['data' => 'Saldo' ],
                             ['data' => 'Estado' ],
                         ],
                         'tbody' => [
@@ -75,11 +76,13 @@
                             ['data' => 'id','type'=>'check'],
                             ['data' => 'nombre','type'=>'text'],
                             ['data' => 'doc','type'=>'text'],
+                            ['data' => 'saldo','type'=>'text'],
                             ['data' => 'estado','type'=>'text'],
                         ],
                         'tfoot' => [
                             ['type' => ''],
                             ['type' => 'check'],
+                            ['type' => 'text'],
                             ['type' => 'text'],
                             ['type' => 'text'],
                             ['type' => 'text'],

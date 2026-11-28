@@ -64,6 +64,7 @@
                             ['data' => '' ],
                             ['data' => 'Nombre' ],
                             ['data' => 'DOC' ],
+                            ['data' => 'Saldo' ],
                             ['data' => 'Estado' ],
                         ],
                         'tbody' => [
@@ -71,11 +72,13 @@
                             ['data' => 'id','type'=>'check'],
                             ['data' => 'nombre','type'=>'text'],
                             ['data' => 'doc','type'=>'text'],
+                            ['data' => 'saldo','type'=>'text'],
                             ['data' => 'estado','type'=>'text'],
                         ],
                         'tfoot' => [
                             ['type' => ''],
                             ['type' => 'check'],
+                            ['type' => 'text'],
                             ['type' => 'text'],
                             ['type' => 'text'],
                             ['type' => 'text'],
@@ -141,6 +144,29 @@
     sistema_select2({ input:'#idasesororigen' });
     sistema_select2({ input:'#idasesordestino' });
 
+    ['#tabla-origendes', '#tabla-destinodes'].forEach(function (selector) {
+        var tabla = $(selector).DataTable();
+        tabla.on('draw', function () {
+            var cuerpo = $(tabla.table().body());
+            cuerpo.unmark({ done: function () {
+                tabla.columns().every(function (indice) {
+                    var termino = this.search();
+                    if (termino) {
+                        cuerpo.find('tr').each(function () {
+                            $(this).children('td').eq(indice).mark(termino);
+                        });
+                    }
+                });
+            }});
+        });
+        $(tabla.table().container()).on('input change', '.dataTables_scrollFoot tfoot input[type="text"]', function () {
+            var columna = tabla.column($(this).closest('th').index());
+            if (columna.search() !== this.value) {
+                columna.search(this.value).draw();
+            }
+        });
+    });
+
     cliente_tienda({{$tienda->id}});
     
     $("#idagencia").on("change", function(e) {
@@ -150,7 +176,7 @@
     
     function cliente_tienda(idtienda){
         $.ajax({
-            url:"{{url('backoffice/'.$tienda->id.'/inicio/_v3')}}",
+            url:"{{url('backoffice/'.$tienda->id.'/inicio/show_asesor_v3')}}",
             type:'GET',
             data: {
                 idtienda : idtienda

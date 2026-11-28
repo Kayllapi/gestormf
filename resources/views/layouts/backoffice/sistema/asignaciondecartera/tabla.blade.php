@@ -68,16 +68,16 @@
                             ['data' => '' ],
                             ['data' => 'Nombre' ],
                             ['data' => 'DOC' ],
+                            ['data' => 'Estado de Cartera' ],
                             ['data' => 'Saldo' ],
-                            ['data' => 'Estado' ],
                         ],
                         'tbody' => [
                             ['data' => 'orden','type'=>'text'],
                             ['data' => 'id','type'=>'check'],
                             ['data' => 'nombre','type'=>'text'],
                             ['data' => 'doc','type'=>'text'],
-                            ['data' => 'saldo','type'=>'text'],
                             ['data' => 'estado','type'=>'text'],
+                            ['data' => 'saldo','type'=>'text'],
                         ],
                         'tfoot' => [
                             ['type' => ''],

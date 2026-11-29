@@ -2738,7 +2738,7 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
     
     // CIERRE Y APERTURA DE CAJA
     
-    $where = [];
+    $where1 = [];
     if($idagencia!=''){
         $where1[] = ['cvmovimientointernodinero.idtienda',$idagencia];
     }

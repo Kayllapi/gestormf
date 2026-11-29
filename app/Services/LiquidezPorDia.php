@@ -16,6 +16,9 @@ class LiquidezPorDia
             $consolidado[$clave] = $liquidez[$clave];
         }
         $consolidado['habilitacion_gestion_liquidez1'] = number_format($total, 2, '.', '');
+        foreach (['ret_reservacf_caja_total', 'ret_caja_reservacf_total', 'dep_caja_reservacf_total', 'dep_reservacf_caja_total', 'cierre_caja_apertura'] as $clave) {
+            $consolidado[$clave] = $liquidez[$clave];
+        }
         return $consolidado;
     }
 
@@ -77,6 +80,25 @@ class LiquidezPorDia
             'dep_reservacf_banco' => $depositoII,
             'habilitacion_gestion_liquidez1' => $retiroReserva + $retiroBanco + $retiroCaja + $retiroCajaBanco - $depositoCaja - $depositoBanco - $depositoReserva - $depositoBancoCaja,
             'habilitacion_gestion_liquidez2' => $retiroII - $depositoII,
+        ] as $clave => $valor) {
+            $consolidado[$clave] = $formato($valor);
+        }
+        $delDia = $movimientos->filter(fn ($movimiento) => Carbon::parse($movimiento->fecharegistro)->toDateString() === $fecha->toDateString());
+        $importeCierre = fn ($tipo, $fuente, $confirmado = false) => $delDia->filter(fn ($movimiento) =>
+            (int) $movimiento->idtipomovimientointerno === $tipo
+            && (int) $movimiento->idfuenteretiro === $fuente
+            && (!$confirmado || (int) $movimiento->idresponsable !== 0)
+        )->sum('monto');
+        $apertura = $importeCierre(5, 6);
+        $cierre = $importeCierre(5, 8);
+        $depositoApertura = $importeCierre(6, 1, true);
+        $depositoCierre = $importeCierre(6, 3, true);
+        foreach ([
+            'ret_reservacf_caja_total' => $apertura,
+            'ret_caja_reservacf_total' => $cierre,
+            'dep_caja_reservacf_total' => $depositoApertura,
+            'dep_reservacf_caja_total' => $depositoCierre,
+            'cierre_caja_apertura' => $apertura + $cierre - $depositoApertura - $depositoCierre,
         ] as $clave => $valor) {
             $consolidado[$clave] = $formato($valor);
         }

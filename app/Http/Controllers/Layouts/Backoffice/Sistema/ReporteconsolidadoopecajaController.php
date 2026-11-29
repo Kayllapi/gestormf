@@ -323,7 +323,7 @@ class ReporteconsolidadoopecajaController extends Controller
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
-          $co_actual = consolidadooperaciones($tienda,$request->idagencia,$request->corte);
+          $co_actual = \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte, false);
           $date = Carbon::createFromFormat('Y-m-d', $request->corte);
           $date->subDay(); // Subtracts 1 day
           //$co_anterior = consolidadooperaciones($tienda,$request->idagencia,$date->format('Y-m-d'));

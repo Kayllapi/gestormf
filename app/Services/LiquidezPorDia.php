@@ -5,35 +5,37 @@ namespace App\Services;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
-class LiquidezCvPorDia
+class LiquidezPorDia
 {
-    public static function aplicar(array $consolidado, $agencia, string $corte): array
+    public static function aplicar(array $consolidado, $agencia, string $corte, bool $compraVenta = true): array
     {
         $fecha = Carbon::createFromFormat('Y-m-d', $corte);
-        $movimientos = DB::table('cvmovimientointernodinero as movimiento')
+        $tabla = $compraVenta ? 'cvmovimientointernodinero' : 'movimientointernodinero';
+        $columnaPadre = $compraVenta ? 'idcvmovimientointernodinero' : 'idmovimientointernodinero';
+        $movimientos = DB::table($tabla.' as movimiento')
             ->where('movimiento.idestadoeliminado', 1)
             ->when($agencia !== null && $agencia !== '', fn ($query) => $query->where('movimiento.idtienda', $agencia))
             ->whereBetween('movimiento.fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])
             ->select('movimiento.*')
-            ->selectRaw('exists (select 1 from cvmovimientointernodinero as deposito where deposito.idcvmovimientointernodinero = movimiento.id and deposito.idresponsable <> 0) as deposito_confirmado')
+            ->selectRaw("exists (select 1 from {$tabla} as deposito where deposito.{$columnaPadre} = movimiento.id and deposito.idresponsable <> 0) as deposito_confirmado")
             ->get();
-        $sumar = function ($tipo, $fuente, $banco = null, $confirmado = false) use ($movimientos) {
-            return $movimientos->filter(function ($movimiento) use ($tipo, $fuente, $banco, $confirmado) {
-                return (int) $movimiento->idtipomovimientointerno === $tipo
+        $sumar = function ($tipo, $fuente, $banco = null, $confirmado = false) use ($movimientos, $compraVenta) {
+            return $movimientos->filter(function ($movimiento) use ($tipo, $fuente, $banco, $confirmado, $compraVenta) {
+                return ($tipo === null || (int) $movimiento->idtipomovimientointerno === $tipo)
                     && (int) $movimiento->idfuenteretiro === $fuente
                     && ($banco === null || (int) $movimiento->idbanco === (int) $banco)
-                    && (!$confirmado || ((int) $movimiento->deposito_confirmado !== 0 && (int) $movimiento->idcvarqueocaja_cierre !== 0));
+                    && (!$confirmado || ((int) $movimiento->deposito_confirmado !== 0 && (!$compraVenta || (int) $movimiento->idcvarqueocaja_cierre !== 0)));
             })->sum('monto');
         };
         $deposito = fn ($tipo, $fuente, $banco = null) => $movimientos->filter(fn ($movimiento) =>
-            (int) $movimiento->idtipomovimientointerno === $tipo && (int) $movimiento->idfuenteretiro === $fuente
+            ($tipo === null || (int) $movimiento->idtipomovimientointerno === $tipo) && (int) $movimiento->idfuenteretiro === $fuente
             && (int) $movimiento->idresponsable !== 0 && ($banco === null || (int) $movimiento->idbanco === (int) $banco)
         )->sum('monto');
         $formato = fn ($valor) => number_format($valor, 2, '.', '');
-        $retiroReserva = $sumar(1, 6);
-        $retiroCaja = $sumar(1, 8);
-        $depositoCaja = $deposito(2, 1);
-        $depositoReserva = $deposito(2, 3);
+        $retiroReserva = $sumar($compraVenta ? 1 : null, 6);
+        $retiroCaja = $sumar($compraVenta ? 1 : null, 8);
+        $depositoCaja = $deposito($compraVenta ? 2 : null, 1);
+        $depositoReserva = $deposito($compraVenta ? 2 : null, 3);
         $retiroBanco = $retiroCajaBanco = $depositoBanco = $depositoBancoCaja = $retiroII = $depositoII = 0;
         $bancos = DB::table('banco')->where('estado', 'ACTIVO')->where('idtienda', $agencia)->get();
         $consolidado['ret_banco_caja_bancos'] = $consolidado['ret_caja_banco_bancos'] = $consolidado['ret_banco_reservacf_bancos'] = [];
@@ -43,7 +45,7 @@ class LiquidezCvPorDia
                 $dep = $deposito($tipoDeposito, $fuenteDeposito, $banco->id);
                 $consolidado[$clave][] = [
                     'banco_id' => $banco->id, 'banco_nombre' => $banco->nombre,
-                    'banco_cuenta' => '(******'.substr($banco->cuenta, -4).')',
+                    'banco_cuenta' => '(******'.substr($banco->cuenta, $compraVenta ? -4 : -5).')',
                     'banco' => $formato($ret), 'banco_dep' => $formato($dep),
                 ];
                 if ($clave === 'ret_banco_caja_bancos') { $retiroBanco += $ret; $depositoBanco += $dep; }
@@ -54,6 +56,8 @@ class LiquidezCvPorDia
         foreach ([
             'ret_reservacf_caja_sum' => $retiroReserva, 'ret_banco_caja_sum' => $retiroBanco,
             'ret_caja_reservacf_sum' => $retiroCaja, 'ret_caja_banco_sum' => $retiroCajaBanco,
+            ...($compraVenta ? [] : ['ret_reservacf_caja' => $retiroReserva, 'ret_banco_caja' => $retiroBanco,
+                'ret_caja_reservacf' => $retiroCaja, 'ret_caja_banco' => $retiroCajaBanco]),
             'dep_caja_reservacf' => $depositoCaja, 'dep_caja_banco' => $depositoBanco,
             'dep_reservacf_caja' => $depositoReserva, 'dep_banco_caja' => $depositoBancoCaja,
             'ret_banco_reservacf' => $retiroII, 'ret_banco_reservacf_sum' => $retiroII,

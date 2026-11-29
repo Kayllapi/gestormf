@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Services\LiquidezCvPorDia;
+use App\Services\LiquidezPorDia;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -10,6 +10,37 @@ use Tests\TestCase;
 
 class LiquidezCvPorDiaTest extends TestCase
 {
+    public function test_caja_filtra_el_corte_y_retiros_con_deposito_confirmado(): void
+    {
+        config(['database.default' => 'liquidez_caja_test', 'database.connections.liquidez_caja_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);
+        Schema::create('banco', function (Blueprint $table) {
+            $table->integer('id'); $table->integer('idtienda'); $table->string('estado'); $table->string('nombre'); $table->string('cuenta');
+        });
+        Schema::create('movimientointernodinero', function (Blueprint $table) {
+            $table->integer('id'); $table->integer('idtienda')->default(1); $table->integer('idestadoeliminado')->default(1);
+            $table->dateTime('fecharegistro'); $table->integer('idtipomovimientointerno'); $table->integer('idfuenteretiro');
+            $table->integer('idbanco')->default(1); $table->integer('idresponsable')->default(0);
+            $table->integer('idmovimientointernodinero')->default(0); $table->decimal('monto');
+        });
+        DB::table('banco')->insert(['id' => 1, 'idtienda' => 1, 'estado' => 'ACTIVO', 'nombre' => 'Banco', 'cuenta' => '12345678']);
+        foreach ([
+            [1, '2026-11-28 10:00:00', 1, 6, 100, 0, 0],
+            [2, '2026-11-29 10:00:00', 1, 6, 50, 0, 0],
+            [3, '2026-11-29 11:00:00', 3, 10, 40, 0, 0],
+            [4, '2026-11-29 12:00:00', 4, 5, 40, 5, 3],
+            [5, '2026-11-29 13:00:00', 3, 10, 70, 0, 0],
+        ] as [$id, $fecha, $tipo, $fuente, $monto, $responsable, $padre]) {
+            DB::table('movimientointernodinero')->insert(['id' => $id, 'fecharegistro' => $fecha, 'idtipomovimientointerno' => $tipo, 'idfuenteretiro' => $fuente, 'monto' => $monto, 'idresponsable' => $responsable, 'idmovimientointernodinero' => $padre]);
+        }
+        $resultado = LiquidezPorDia::aplicar(['otro_saldo' => '123.00'], 1, '2026-11-29', false);
+        $this->assertSame('50.00', $resultado['ret_reservacf_caja']);
+        $this->assertSame('50.00', $resultado['habilitacion_gestion_liquidez1']);
+        $this->assertSame('40.00', $resultado['ret_banco_reservacf']);
+        $this->assertSame('40.00', $resultado['ret_banco_reservacf_bancos'][0]['banco']);
+        $this->assertSame('0.00', $resultado['habilitacion_gestion_liquidez2']);
+        $this->assertSame('123.00', $resultado['otro_saldo']);
+    }
+
     public function test_filtra_el_dia_y_aplica_confirmacion_al_total_y_detalle_de_la_seccion_dos(): void
     {
         config(['database.default' => 'liquidez_cv_test', 'database.connections.liquidez_cv_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);
@@ -34,7 +65,7 @@ class LiquidezCvPorDiaTest extends TestCase
         ] as [$id, $fecha, $tipo, $fuente, $monto, $responsable, $padre, $arqueo]) {
             DB::table('cvmovimientointernodinero')->insert(['id' => $id, 'fecharegistro' => $fecha, 'idtipomovimientointerno' => $tipo, 'idfuenteretiro' => $fuente, 'monto' => $monto, 'idresponsable' => $responsable, 'idcvmovimientointernodinero' => $padre, 'idcvarqueocaja_cierre' => $arqueo]);
         }
-        $resultado = LiquidezCvPorDia::aplicar(['otro_saldo' => '123.00'], 1, '2026-11-29');
+        $resultado = LiquidezPorDia::aplicar(['otro_saldo' => '123.00'], 1, '2026-11-29');
         $this->assertSame('50.00', $resultado['ret_reservacf_caja_sum']);
         $this->assertSame('30.00', $resultado['habilitacion_gestion_liquidez1']);
         $this->assertSame('40.00', $resultado['ret_banco_reservacf']);

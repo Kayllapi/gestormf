@@ -255,6 +255,7 @@
     </div>
   </div>
 </div>
+@include('layouts.backoffice.sistema.movimientointernodinero.igualar_formularios_caja')
 <script>
   /// HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )
   lista_movimientointernodinero_retiro1();

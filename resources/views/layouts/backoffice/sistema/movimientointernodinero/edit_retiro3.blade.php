@@ -18,6 +18,7 @@
                   <input type="number" class="form-control" id="monto_retiro3" value="{{$movimientointernodinero->monto}}" step="any" disabled>
                 </div>
               </div>
+              @include('layouts.backoffice.sistema.movimientointernodinero.fecha_regularizacion_detalle')
           </div>
           <div class="col-sm-12 col-md-5">
               <div class="row">

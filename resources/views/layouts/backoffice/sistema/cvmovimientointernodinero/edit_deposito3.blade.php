@@ -12,12 +12,13 @@
                     </select>
                 </div>
               </div>
-              <div class="row" style="margin-bottom:50px;">
+              <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;">Monto S/.:</label>
                 <div class="col-sm-8">
                   <input type="number" class="form-control" id="monto_deposito3" value="{{$movimientointernodinero->monto}}" step="any" disabled>
                 </div>
               </div>
+              @include('layouts.backoffice.sistema.movimientointernodinero.fecha_regularizacion_detalle')
           </div>
           <div class="col-sm-12 col-md-5">
               <div class="row">

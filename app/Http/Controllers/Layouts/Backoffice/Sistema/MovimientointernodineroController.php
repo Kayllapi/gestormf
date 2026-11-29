@@ -1505,7 +1505,11 @@ class MovimientointernodineroController extends Controller
                 ]);
             }
 
-            ExtornoMovimientoInterno::eliminar((int) $id, (int) $idresponsable, true);
+            try {
+                ExtornoMovimientoInterno::eliminar((int) $id, (int) $idresponsable, true);
+            } catch (\DomainException $exception) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $exception->getMessage()]);
+            }
             return response()->json([
               'resultado' => 'CORRECTO',
               'mensaje'   => 'Se ha elimino correctamente.'

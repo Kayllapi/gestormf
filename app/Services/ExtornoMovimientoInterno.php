@@ -15,6 +15,11 @@ class ExtornoMovimientoInterno
 
             $datos = ['fecha_eliminado' => now(), 'idestadoeliminado' => 2, 'idresponsble_eliminado' => $usuario];
             if ($conDepositos) {
+                $depositos = DB::table('movimientointernodinero')->where('idmovimientointernodinero', $id)
+                    ->where('idestadoeliminado', 1)->lockForUpdate()->get();
+                if ((int) $movimiento->idtipomovimientointerno === 5 && $depositos->contains(fn ($deposito) => (int) $deposito->idresponsable !== 0)) {
+                    throw new \DomainException('No se puede eliminar porque ya ha sido confirmado.');
+                }
                 DB::table('movimientointernodinero')->where('idmovimientointernodinero', $id)
                     ->where('idestadoeliminado', 1)->update($datos + ['extorno_agrupado' => true]);
             }

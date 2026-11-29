@@ -39,6 +39,23 @@ class LiquidezCvPorDiaTest extends TestCase
         $this->assertSame('40.00', $resultado['ret_banco_reservacf_bancos'][0]['banco']);
         $this->assertSame('0.00', $resultado['habilitacion_gestion_liquidez2']);
         $this->assertSame('123.00', $resultado['otro_saldo']);
+        foreach ([[6, 5, 6], [7, 6, 1], [8, 5, 8], [9, 6, 3]] as [$id, $tipo, $fuente]) {
+            DB::table('movimientointernodinero')->insert(['id' => $id, 'fecharegistro' => '2026-11-29 14:00:00', 'idtipomovimientointerno' => $tipo, 'idfuenteretiro' => $fuente, 'monto' => 200, 'idresponsable' => 1]);
+        }
+        $liquidez = LiquidezPorDia::aplicar([], 1, '2026-11-29', false);
+        $this->assertSame('50.00', $liquidez['ret_reservacf_caja']);
+        $this->assertSame('0.00', $liquidez['dep_caja_reservacf']);
+        $this->assertSame('0.00', $liquidez['ret_caja_reservacf']);
+        $this->assertSame('0.00', $liquidez['dep_reservacf_caja']);
+        $this->assertSame('50.00', $liquidez['habilitacion_gestion_liquidez1']);
+        $acumulado = LiquidezPorDia::separarAperturas([
+            'ret_reservacf_caja' => 350, 'dep_caja_reservacf' => 200,
+            'ret_caja_reservacf' => 200, 'dep_reservacf_caja' => 200,
+            'habilitacion_gestion_liquidez1' => 150, 'habilitacion_gestion_liquidez2' => '77.00',
+        ], 1, '2026-11-29');
+        $this->assertSame('150.00', $acumulado['ret_reservacf_caja']);
+        $this->assertSame('150.00', $acumulado['habilitacion_gestion_liquidez1']);
+        $this->assertSame('77.00', $acumulado['habilitacion_gestion_liquidez2']);
     }
 
     public function test_filtra_el_dia_y_aplica_confirmacion_al_total_y_detalle_de_la_seccion_dos(): void

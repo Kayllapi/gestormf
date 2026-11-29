@@ -335,11 +335,12 @@ class ReporteconsolidadoopecajaController extends Controller
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
-          $pdf = PDF::loadView(sistema_view().'/reporteconsolidadoopecaja/pdf_reporte',[
+          $html = view(sistema_view().'/reporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
               'co_anterior' => $co_anterior,
               'data_actual' => $data_actual,
-          ]); 
+          ])->render();
+          $pdf = PDF::loadHTML(\App\Services\RedondeoImportesPdf::aplicar($html));
           $pdf->setPaper('A4', 'landscape');
           return $pdf->stream('REPORTE_CONSOLIDADO_OPE_CAJA.pdf');
         }

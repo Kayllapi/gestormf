@@ -7,7 +7,19 @@ use Illuminate\Support\Facades\DB;
 
 class LiquidezPorDia
 {
-    public static function aplicar(array $consolidado, $agencia, string $corte, bool $compraVenta = true): array
+    public static function separarAperturas(array $consolidado, $agencia, string $corte): array
+    {
+        $liquidez = self::aplicar($consolidado, $agencia, $corte, false, false);
+        $total = (float) $consolidado['habilitacion_gestion_liquidez1'];
+        foreach (['ret_reservacf_caja' => 1, 'ret_caja_reservacf' => 1, 'dep_caja_reservacf' => -1, 'dep_reservacf_caja' => -1] as $clave => $signo) {
+            $total += $signo * ((float) $liquidez[$clave] - (float) $consolidado[$clave]);
+            $consolidado[$clave] = $liquidez[$clave];
+        }
+        $consolidado['habilitacion_gestion_liquidez1'] = number_format($total, 2, '.', '');
+        return $consolidado;
+    }
+
+    public static function aplicar(array $consolidado, $agencia, string $corte, bool $compraVenta = true, bool $soloDia = true): array
     {
         $fecha = Carbon::createFromFormat('Y-m-d', $corte);
         $tabla = $compraVenta ? 'cvmovimientointernodinero' : 'movimientointernodinero';
@@ -15,7 +27,8 @@ class LiquidezPorDia
         $movimientos = DB::table($tabla.' as movimiento')
             ->where('movimiento.idestadoeliminado', 1)
             ->when($agencia !== null && $agencia !== '', fn ($query) => $query->where('movimiento.idtienda', $agencia))
-            ->whereBetween('movimiento.fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])
+            ->when($soloDia, fn ($query) => $query->where('movimiento.fecharegistro', '>=', $fecha->copy()->startOfDay()))
+            ->where('movimiento.fecharegistro', '<=', $fecha->copy()->endOfDay())
             ->select('movimiento.*')
             ->selectRaw("exists (select 1 from {$tabla} as deposito where deposito.{$columnaPadre} = movimiento.id and deposito.idresponsable <> 0) as deposito_confirmado")
             ->get();
@@ -32,10 +45,10 @@ class LiquidezPorDia
             && (int) $movimiento->idresponsable !== 0 && ($banco === null || (int) $movimiento->idbanco === (int) $banco)
         )->sum('monto');
         $formato = fn ($valor) => number_format($valor, 2, '.', '');
-        $retiroReserva = $sumar($compraVenta ? 1 : null, 6);
-        $retiroCaja = $sumar($compraVenta ? 1 : null, 8);
-        $depositoCaja = $deposito($compraVenta ? 2 : null, 1);
-        $depositoReserva = $deposito($compraVenta ? 2 : null, 3);
+        $retiroReserva = $sumar(1, 6);
+        $retiroCaja = $sumar(1, 8);
+        $depositoCaja = $deposito(2, 1);
+        $depositoReserva = $deposito(2, 3);
         $retiroBanco = $retiroCajaBanco = $depositoBanco = $depositoBancoCaja = $retiroII = $depositoII = 0;
         $bancos = DB::table('banco')->where('estado', 'ACTIVO')->where('idtienda', $agencia)->get();
         $consolidado['ret_banco_caja_bancos'] = $consolidado['ret_caja_banco_bancos'] = $consolidado['ret_banco_reservacf_bancos'] = [];

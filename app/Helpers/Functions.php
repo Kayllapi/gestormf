@@ -1164,8 +1164,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $validacion_operaciones_cuenta_banco = 'VERIFICADO';
           }
   
-          $efectivo_caja_corte = $saldos_caja;
-          $efectivo_caja_arqueo = 0;
+          $efectivo_caja_corte = round($saldos_caja, 1);
+          $efectivo_caja_arqueo = round($arqueo_caja, 1);
           $resultado = $efectivo_caja_arqueo-$efectivo_caja_corte;
           
           $data = [

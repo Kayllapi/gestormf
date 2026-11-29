@@ -45,7 +45,7 @@ class ReporteconsolidadoopeinstiadminController extends Controller
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
-          $co_actual = consolidadooperaciones($tienda,$request->idagencia,$request->corte);
+          $co_actual = \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
           $date = Carbon::createFromFormat('Y-m-d', $request->corte);
           $date->subDay(); // Subtracts 1 day
           //$co_anterior = consolidadooperaciones($tienda,$request->idagencia,$date->format('Y-m-d'));
@@ -57,11 +57,12 @@ class ReporteconsolidadoopeinstiadminController extends Controller
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
-          $pdf = PDF::loadView(sistema_view().'/reporteconsolidadoopeinstiadmin/pdf_reporte',[
+          $html = view(sistema_view().'/reporteconsolidadoopeinstiadmin/pdf_reporte',[
               'co_actual' => $co_actual,
               'co_anterior' => $co_anterior,
               'data_actual' => $data_actual,
-          ]); 
+          ])->render();
+          $pdf = PDF::loadHTML(\App\Services\RedondeoImportesPdf::aplicar($html));
           $pdf->setPaper('A4', 'landscape');
           return $pdf->stream('REPORTE_CONSOLIDADO_OPE_INST.pdf');
         }

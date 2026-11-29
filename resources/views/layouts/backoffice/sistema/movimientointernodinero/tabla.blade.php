@@ -43,12 +43,18 @@
     <span class="badge d-block" style="margin-top: 10px;text-align:center;">HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )</span>
   </div>
   <div class="row">
-    @if(!$apertura_caja)
+    @if($fechaCierrePendiente || !$apertura_caja || $arqueocaja)
     <div id="bloqueo-apertura-caja" class="modal-body" style="position: absolute; z-index: 100;">
       <div class="alert bg-danger" style="height: 110px;">
         <br>
         <i class="fa fa-warning" style="font-size: 35px;"></i><br>
-        <b>Falta aperturar caja.</b>
+        @if($fechaCierrePendiente)
+          <b>{{ $arqueoPendiente ? 'Falta cerrar caja '.$fechaCierrePendiente.'!!' : 'Falta arquear caja '.$fechaCierrePendiente.'!!' }}</b>
+        @elseif(!$apertura_caja)
+          <b>Falta aperturar caja.</b>
+        @else
+          <b>Ya esta arqueado la caja!!</b>
+        @endif
       </div>
     </div>
     @endif
@@ -173,6 +179,7 @@
                       <td>Monto (S/.)</td>
                       <td>Descripción</td>
                       <td>Fecha</td>
+                      <td>Fecha Regul.</td>
                       <td>Usuario</td>
                     </tr>
                   </thead>
@@ -233,6 +240,7 @@
                       <td>Monto (S/.)</td>
                       <td>Descripción</td>
                       <td>Fecha</td>
+                      <td>Fecha Regul.</td>
                       <td>Usuario</td>
                     </tr>
                   </thead>

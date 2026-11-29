@@ -23,6 +23,12 @@
                   <input type="number" class="form-control" id="monto_retiro3" step="any">
                 </div>
               </div>
+              <div class="row">
+                <label for="fecharegularizacion" class="col-sm-4 col-form-label" style="text-align: right;">Fecha <span style="background-color: #ffc107;">Regul.</span> Cierre:</label>
+                <div class="col-sm-8">
+                  <input type="date" class="form-control" id="fecharegularizacion" @if(!$fechaCierrePendiente) disabled @else min="{{ $fechaCierrePendiente }}" max="{{ $fechaCierrePendiente }}" @endif>
+                </div>
+              </div>
           </div>
           <div class="col-sm-12 col-md-5">
               <div class="row">

@@ -12,15 +12,47 @@ use Carbon\Carbon;
 
 class MovimientointernodineroController extends Controller
 {
-    private function cajaAperturada($idtienda): bool
+    private function cajaAperturada($idtienda, $fecha = null): bool
     {
+        $fecha = $fecha ? Carbon::parse($fecha) : now();
         return DB::table('movimientointernodinero')
             ->where('idtienda', $idtienda)
             ->where('idtipomovimientointerno', 5)
             ->where('idfuenteretiro', 6)
             ->where('idestadoeliminado', 1)
-            ->whereBetween('fecharegistro', [now()->startOfDay(), now()->endOfDay()])
+            ->whereBetween('fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])
             ->exists();
+    }
+
+    private function fechaCierrePendiente($idtienda): ?string
+    {
+        $apertura = DB::table('movimientointernodinero')->where('idtienda', $idtienda)
+            ->where('idtipomovimientointerno', 5)->where('idfuenteretiro', 6)
+            ->where('idestadoeliminado', 1)->orderByDesc('fecharegistro')->first();
+        if (!$apertura || Carbon::parse($apertura->fecharegistro)->isToday()) {
+            return null;
+        }
+        $fecha = Carbon::parse($apertura->fecharegistro);
+        $cerrada = DB::table('movimientointernodinero')->where('idtienda', $idtienda)
+            ->where('idtipomovimientointerno', 5)->where('idfuenteretiro', 8)
+            ->where('idestadoeliminado', 1)
+            ->whereBetween('fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])->exists();
+        return $cerrada ? null : $fecha->toDateString();
+    }
+
+    private function cajaArqueada($idtienda, $fecha): bool
+    {
+        return DB::table('arqueocaja')->where('idagencia', $idtienda)->where('corte', $fecha)
+            ->where('idestado', 1)->exists();
+    }
+
+    private function movimientoCajaExiste($idtienda, $fuente, $fecha): bool
+    {
+        $dia = Carbon::parse($fecha);
+        return DB::table('movimientointernodinero')->where('idtienda', $idtienda)
+            ->where('idtipomovimientointerno', 5)->where('idfuenteretiro', $fuente)
+            ->where('idestadoeliminado', 1)
+            ->whereBetween('fecharegistro', [$dia->copy()->startOfDay(), $dia->copy()->endOfDay()])->exists();
     }
 
     public function __construct()
@@ -32,9 +64,13 @@ class MovimientointernodineroController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
       
         if($request->input('view') == 'tabla'){
+            $fechaCierrePendiente = $this->fechaCierrePendiente($idtienda);
             return view(sistema_view().'/movimientointernodinero/tabla',[
               'tienda' => $tienda,
               'apertura_caja' => $this->cajaAperturada($idtienda),
+              'arqueocaja' => $this->cajaArqueada($idtienda, now()->toDateString()),
+              'fechaCierrePendiente' => $fechaCierrePendiente,
+              'arqueoPendiente' => $fechaCierrePendiente && $this->cajaArqueada($idtienda, $fechaCierrePendiente),
             ]);
         }
             
@@ -78,6 +114,7 @@ class MovimientointernodineroController extends Controller
                 'tienda' => $tienda,
                 'bancos' => $bancos,
                 'fuenteretiros' => $fuenteretiros,
+                'fechaCierrePendiente' => $this->fechaCierrePendiente($idtienda),
             ]);
         }
         elseif($request->view == 'registrar_deposito3') {
@@ -98,14 +135,44 @@ class MovimientointernodineroController extends Controller
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         $view = $request->input('view');
+        $fechaRegularizacion = null;
+        if (in_array($view, ['registrar_retiro3', 'registrar_retiro3_insert'], true) && $request->filled('fecharegularizacion')) {
+            $request->validate(['fecharegularizacion' => 'date_format:Y-m-d|before:today']);
+            $fechaRegularizacion = $request->input('fecharegularizacion');
+            if ($request->idfuenteretiro_retiro3 != 8 || $fechaRegularizacion !== $this->fechaCierrePendiente(user_permiso()->idtienda)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Seleccione la fecha de la apertura pendiente de cierre.']);
+            }
+            if (!$this->cajaArqueada(user_permiso()->idtienda, $fechaRegularizacion)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta arquear caja '.$fechaRegularizacion.'!!']);
+            }
+        }
         if (in_array($view, ['registrar_retiro1', 'registrar_retiro1_insert', 'registrar_retiro3', 'registrar_retiro3_insert'], true)
             && ($view === 'registrar_retiro1' || $view === 'registrar_retiro1_insert' || $request->idfuenteretiro_retiro3 == 8)
-            && !$this->cajaAperturada(user_permiso()->idtienda)) {
+            && !$this->cajaAperturada(user_permiso()->idtienda, $fechaRegularizacion)) {
             return response()->json([
                 'resultado' => 'ERROR',
                 'mensaje' => in_array($view, ['registrar_retiro3', 'registrar_retiro3_insert'], true)
                     ? 'No puede cerrar caja porque no hay apertura de caja.' : 'Falta aperturar caja.',
             ]);
+        }
+        if (in_array($view, ['registrar_retiro1', 'registrar_retiro1_insert'], true)
+            && $this->cajaArqueada(user_permiso()->idtienda, now()->toDateString())) {
+            return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Ya esta arqueado la caja!!']);
+        }
+        if (in_array($view, ['registrar_retiro3', 'registrar_retiro3_insert'], true) && in_array((int) $request->idfuenteretiro_retiro3, [6, 8], true)) {
+            $agencia = user_permiso()->idtienda;
+            $fecha = $fechaRegularizacion ?: now()->toDateString();
+            $fuente = (int) $request->idfuenteretiro_retiro3;
+            if ($fuente === 6 && ($pendiente = $this->fechaCierrePendiente($agencia))) {
+                $mensaje = $this->cajaArqueada($agencia, $pendiente) ? 'Falta cerrar caja '.$pendiente.'!!' : 'Falta arquear caja '.$pendiente.'!!';
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje]);
+            }
+            if ($fuente === 8 && !$this->cajaArqueada($agencia, $fecha)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $fechaRegularizacion ? 'Falta arquear caja '.$fecha.'!!' : 'Falta arquear caja!!']);
+            }
+            if ($this->movimientoCajaExiste($agencia, $fuente, $fecha)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $fuente === 6 ? 'Ya existe operación de Apertura de Caja.' : 'Ya existe operación de Cierre de Caja.']);
+            }
         }
         if($request->input('view') == 'registrar_retiro1') {
             $rules = [
@@ -343,9 +410,12 @@ class MovimientointernodineroController extends Controller
             ]);
         }
         elseif($request->input('view') == 'registrar_retiro3_insert') {    
+
+            $fecharegistro = $fechaRegularizacion ? Carbon::parse($fechaRegularizacion)->setTimeFrom(now()) : now();
+            $fecharegularizacion = $fechaRegularizacion ? now() : null;
           
             // --- RETIRO
-            $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaRegularizacion ?: now()->format('Y-m-d'));
             if($request->idfuenteretiro_retiro3==6){
                 if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro3){
                     return response()->json([
@@ -355,6 +425,9 @@ class MovimientointernodineroController extends Controller
                 }
             }
             elseif($request->idfuenteretiro_retiro3==8){
+                if ($request->monto_retiro3 < $consolidadooperaciones['saldos_caja']) {
+                    return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El saldo contable a retirar para reserva CF es S/. '.$consolidadooperaciones['saldos_caja']]);
+                }
                 if($consolidadooperaciones['saldos_caja']<$request->monto_retiro3){
                     return response()->json([
                         'resultado' => 'ERROR',
@@ -374,7 +447,8 @@ class MovimientointernodineroController extends Controller
             }
           
             $idmovimientointernodinero = DB::table('movimientointernodinero')->insertGetId([
-                'fecharegistro' => now(),
+                'fecharegistro' => $fecharegistro,
+                'fecharegularizacion' => $fecharegularizacion,
                 'codigoprefijo' => 'OACR',
                 'codigo' => $codigo,
                 'monto' => $request->input('monto_retiro3'),
@@ -404,7 +478,8 @@ class MovimientointernodineroController extends Controller
             }
 
             DB::table('movimientointernodinero')->insert([
-                'fecharegistro' => now(),
+                'fecharegistro' => $fecharegistro,
+                'fecharegularizacion' => $fecharegularizacion,
                 'codigoprefijo' => 'OACD',
                 'codigo' => $codigo,
                 'monto' => $request->input('monto_retiro3'),
@@ -635,12 +710,14 @@ class MovimientointernodineroController extends Controller
             $html = '';
             foreach($movimientointernodinero as $key => $value){
                 $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fechaRegul = $value->fecharegularizacion ? date_format(date_create($value->fecharegularizacion), "d-m-Y H:i:s A") : '---';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro3(this)'>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
                               <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
                               <td style='white-space: nowrap;'>{$fecharegistro}</td>
+                              <td style='white-space: nowrap;'>{$fechaRegul}</td>
                               <td style='white-space: nowrap;'>{$value->codigo_responsable}</td>
                           </tr>";
                 $total = $total+$value->monto;
@@ -654,7 +731,7 @@ class MovimientointernodineroController extends Controller
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Total Retiros (S/.)</td>
                   <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total, 2, '.', '').'</td>
-                  <td colspan="3" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
+                  <td colspan="4" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
                 </tr>'; 
           
             return array(
@@ -690,6 +767,7 @@ class MovimientointernodineroController extends Controller
             $html = '';
             foreach($movimientointernodinero as $key => $value){
                 $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fechaRegul = $value->fecharegularizacion ? date_format(date_create($value->fecharegularizacion), "d-m-Y H:i:s A") : '---';
                 $bgcolor = '';
                 if($value->idresponsable==0){
                     $bgcolor = 'style="background-color: #ffb8b8;"';
@@ -700,6 +778,7 @@ class MovimientointernodineroController extends Controller
                               <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
                               <td style='white-space: nowrap;'>{$fecharegistro}</td>
+                              <td style='white-space: nowrap;'>{$fechaRegul}</td>
                               <td style='white-space: nowrap;'>{$value->codigo_responsable}</td>
                           </tr>";
                 $total = $total+$value->monto;
@@ -713,7 +792,7 @@ class MovimientointernodineroController extends Controller
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Total Depósitos (S/.)</td>
                   <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total, 2, '.', '').'</td>
-                  <td colspan="3" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
+                  <td colspan="4" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
                 </tr>'; 
           
             return array(

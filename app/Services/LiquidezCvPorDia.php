@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Services;
+
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+
+class LiquidezCvPorDia
+{
+    public static function aplicar(array $consolidado, $agencia, string $corte): array
+    {
+        $fecha = Carbon::createFromFormat('Y-m-d', $corte);
+        $movimientos = DB::table('cvmovimientointernodinero as movimiento')
+            ->where('movimiento.idestadoeliminado', 1)
+            ->when($agencia !== null && $agencia !== '', fn ($query) => $query->where('movimiento.idtienda', $agencia))
+            ->whereBetween('movimiento.fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])
+            ->select('movimiento.*')
+            ->selectRaw('exists (select 1 from cvmovimientointernodinero as deposito where deposito.idcvmovimientointernodinero = movimiento.id and deposito.idresponsable <> 0) as deposito_confirmado')
+            ->get();
+        $sumar = function ($tipo, $fuente, $banco = null, $confirmado = false) use ($movimientos) {
+            return $movimientos->filter(function ($movimiento) use ($tipo, $fuente, $banco, $confirmado) {
+                return (int) $movimiento->idtipomovimientointerno === $tipo
+                    && (int) $movimiento->idfuenteretiro === $fuente
+                    && ($banco === null || (int) $movimiento->idbanco === (int) $banco)
+                    && (!$confirmado || ((int) $movimiento->deposito_confirmado !== 0 && (int) $movimiento->idcvarqueocaja_cierre !== 0));
+            })->sum('monto');
+        };
+        $deposito = fn ($tipo, $fuente, $banco = null) => $movimientos->filter(fn ($movimiento) =>
+            (int) $movimiento->idtipomovimientointerno === $tipo && (int) $movimiento->idfuenteretiro === $fuente
+            && (int) $movimiento->idresponsable !== 0 && ($banco === null || (int) $movimiento->idbanco === (int) $banco)
+        )->sum('monto');
+        $formato = fn ($valor) => number_format($valor, 2, '.', '');
+        $retiroReserva = $sumar(1, 6);
+        $retiroCaja = $sumar(1, 8);
+        $depositoCaja = $deposito(2, 1);
+        $depositoReserva = $deposito(2, 3);
+        $retiroBanco = $retiroCajaBanco = $depositoBanco = $depositoBancoCaja = $retiroII = $depositoII = 0;
+        $bancos = DB::table('banco')->where('estado', 'ACTIVO')->where('idtienda', $agencia)->get();
+        $consolidado['ret_banco_caja_bancos'] = $consolidado['ret_caja_banco_bancos'] = $consolidado['ret_banco_reservacf_bancos'] = [];
+        foreach ($bancos as $banco) {
+            foreach ([['ret_banco_caja_bancos', 1, 7, 2, 2, false], ['ret_caja_banco_bancos', 1, 9, 2, 4, false], ['ret_banco_reservacf_bancos', 3, 10, 4, 5, true]] as [$clave, $tipoRetiro, $fuenteRetiro, $tipoDeposito, $fuenteDeposito, $confirmado]) {
+                $ret = $sumar($tipoRetiro, $fuenteRetiro, $banco->id, $confirmado);
+                $dep = $deposito($tipoDeposito, $fuenteDeposito, $banco->id);
+                $consolidado[$clave][] = [
+                    'banco_id' => $banco->id, 'banco_nombre' => $banco->nombre,
+                    'banco_cuenta' => '(******'.substr($banco->cuenta, -4).')',
+                    'banco' => $formato($ret), 'banco_dep' => $formato($dep),
+                ];
+                if ($clave === 'ret_banco_caja_bancos') { $retiroBanco += $ret; $depositoBanco += $dep; }
+                elseif ($clave === 'ret_caja_banco_bancos') { $retiroCajaBanco += $ret; $depositoBancoCaja += $dep; }
+                else { $retiroII += $ret; $depositoII += $dep; }
+            }
+        }
+        foreach ([
+            'ret_reservacf_caja_sum' => $retiroReserva, 'ret_banco_caja_sum' => $retiroBanco,
+            'ret_caja_reservacf_sum' => $retiroCaja, 'ret_caja_banco_sum' => $retiroCajaBanco,
+            'dep_caja_reservacf' => $depositoCaja, 'dep_caja_banco' => $depositoBanco,
+            'dep_reservacf_caja' => $depositoReserva, 'dep_banco_caja' => $depositoBancoCaja,
+            'ret_banco_reservacf' => $retiroII, 'ret_banco_reservacf_sum' => $retiroII,
+            'dep_reservacf_banco' => $depositoII,
+            'habilitacion_gestion_liquidez1' => $retiroReserva + $retiroBanco + $retiroCaja + $retiroCajaBanco - $depositoCaja - $depositoBanco - $depositoReserva - $depositoBancoCaja,
+            'habilitacion_gestion_liquidez2' => $retiroII - $depositoII,
+        ] as $clave => $valor) {
+            $consolidado[$clave] = $formato($valor);
+        }
+        return $consolidado;
+    }
+}

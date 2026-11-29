@@ -690,7 +690,7 @@
             <tr>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>I.</b> Ret. de Reserva CF para Caja</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_reservacf_caja']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_reservacf_caja']}}</b></td>
               <td colspan="2" ><b>I.</b> Dep. a Caja desde Reserva CF </td>
               <td style="text-align:right;"><b>{{$co_actual['dep_caja_reservacf']}}</b></td>
               <td></td>
@@ -701,7 +701,7 @@
             <tr>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>II.</b> Ret. de Banco para Caja</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_banco_caja']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_banco_caja']}}</b></td>
               <td colspan="2"><b>II.</b> Dep.  a Caja desde Banco </td>
               <td style="text-align:right;"><b>{{$co_actual['dep_caja_banco']}}</b></td>
               <td></td>
@@ -714,10 +714,10 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="2" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;padding-right:30px;">{{ $value['banco'] }}</td>
+              <td colspan="2" style="text-align:left;white-space:nowrap;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
+              <td style="text-align:right;padding-right:10px;">{{ $value['banco'] }}</td>
               <td style="width:50px;"></td>
-              <td style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
+              <td style="text-align:left;white-space:nowrap;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
               <td style="text-align:right;">{{ $value['banco_dep'] }}</td>
               <td></td>
               <td></td>
@@ -728,7 +728,7 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>III.</b> Ret. de Caja para Reserva CF</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_caja_reservacf']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_caja_reservacf']}}</b></td>
               <td colspan="2"><b>III.</b> Dep.  a Reserva CF desde Caja</td>
               <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_caja']}}</b></td>
               <td></td>
@@ -740,7 +740,7 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>IV.</b> Ret. de Caja para Banco</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_caja_banco']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_caja_banco']}}</b></td>
               <td colspan="2"><b>IV.</b> Dep. a Banco desde Caja</td>
               <td style="text-align:right;"><b>{{$co_actual['dep_banco_caja']}}</b></td>
               <td></td>
@@ -753,10 +753,10 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="2" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;padding-right:30px;">{{ $value['banco'] }}</td>
+              <td colspan="2" style="text-align:left;white-space:nowrap;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
+              <td style="text-align:right;padding-right:10px;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
+              <td style="text-align:left;white-space:nowrap;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
               <td style="text-align:right;">{{ $value['banco_dep'] }}</td>
               <td></td>
               <td></td>
@@ -778,7 +778,7 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>V.</b> Ret. de Banco para Reserva CF</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_banco_reservacf']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_banco_reservacf']}}</b></td>
               <td colspan="2"><b>V.</b> Dep. a Reserva CF desde Banco</td>
               <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_banco']}}</b></td>
               <td></td>
@@ -791,10 +791,10 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="2" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;padding-right:30px;">{{ $value['banco'] }}</td>
+              <td colspan="2" style="text-align:left;white-space:nowrap;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
+              <td style="text-align:right;padding-right:10px;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
+              <td style="text-align:left;white-space:nowrap;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
               <td style="text-align:right;">{{ $value['banco_dep'] }}</td>
               <td></td>
               <td></td>
@@ -816,7 +816,7 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>I*.</b> Ret. de Reserva CF para Caja</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_reservacf_caja_total']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_reservacf_caja_total']}}</b></td>
               <td colspan="2"><b>I.</b> Dep. a Caja desde Reserva CF</td>
               <td style="text-align:right;"><b>{{$co_actual['dep_caja_reservacf_total']}}</b></td>
               <td></td>
@@ -828,7 +828,7 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>III*.</b> Ret. de Caja para Reserva CF</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_caja_reservacf_total']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_caja_reservacf_total']}}</b></td>
               <td colspan="2"><b>III.</b> Dep. a Reserva CF desde Caja</td>
               <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_caja_total']}}</b></td>
               <td></td>

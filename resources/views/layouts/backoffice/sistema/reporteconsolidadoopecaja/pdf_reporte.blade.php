@@ -895,7 +895,7 @@
             <tr>
               <td></td>
               <td></td>
-              <td colspan="4" style="text-align:left;">Efectivo en Caja al Corte (S/.)<b>:</b></td>
+              <td colspan="4" style="text-align:left;">Efectivo <span style="background-color: #E8E585;">Contable</span> en Caja al Corte (S/.)<b>:</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -909,7 +909,7 @@
             <tr>
               <td></td>
               <td></td>
-              <td colspan="4" style="text-align:left;">Efectivo en Caja al Arqueo (S/.)<b>:</b></td>
+              <td colspan="4" style="text-align:left;">Efectivo <span style="background-color: #E8E585;">Físico</span> en Caja al Arqueo (S/.)<b>:</b></td>
               <td></td>
               <td></td>
               <td></td>

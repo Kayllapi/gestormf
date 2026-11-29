@@ -119,16 +119,7 @@
       <h4 align="center">REPORTE CONSOLIDADO DE OPERACIONES ADMINISTRACIÓN</h4>
             <div ><b>AGENCIA: </b>{{ $co_actual['agencia']->nombreagencia }}  </div>
           <?php
-            // Cuenta Banco ya no se muestra ni se cuenta en este reporte: se reconstruyen desde sus
-            // otras partes (sin el componente de saldos_cuentabanco) los totales que la sumaban.
-            // consolidadooperaciones() no se toca: la siguen usando otros reportes y las validaciones
-            // de saldo disponible al registrar operaciones.
-            $total_efectivo_ejercicio = (float) $co_actual['saldos_reserva'] + (float) $co_actual['saldos_caja'] + (float) $co_actual['saldos_creditovigente'];
-            $incremental_capital_asignado = $total_efectivo_ejercicio - (float) $co_actual['saldos_capitalasignada'];
             $indicador_reserva_legal = (float) $co_actual['saldos_caja'];
-
-            $total_efectivo_ejercicio_anterior = $co_anterior ? ((float) $co_anterior->saldos_reserva + (float) $co_anterior->saldos_caja + (float) $co_anterior->saldos_creditovigente) : 0;
-            $incremental_capital_asignado_anterior = $co_anterior ? ($total_efectivo_ejercicio_anterior - (float) $co_anterior->saldos_capitalasignada) : 0;
             $indicador_reserva_legal_anterior = $co_anterior ? (float) $co_anterior->saldos_caja : 0;
           ?>
           <table style="width:100%;">
@@ -149,16 +140,6 @@
             <tr>
               <td style="text-align:left;width:80px;"><b>Saldos</b></td>
               <td style="width:80px;"></td>
-              <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Capital Asignada</td>
-              <td colspan="2" style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['saldos_capitalasignada']}}</b></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_capitalasignada:'0.00'}}</b></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
               <td colspan="4" style="text-align:left;">Reserva CF</td>
               <td colspan="2"></td>
               <td></td>
@@ -970,13 +951,13 @@
             <tr>
               <td></td>
               <td></td>
-              <td colspan="4" style="text-align:left;">Total de Efectivo en Ejercicio (S/.)</td>
+              <td colspan="4" style="text-align:left;">Efectivo <span style="background-color: #E8E585;">Contable</span> en Caja al Corte (S/.)<b>:</b></td>
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ number_format($total_efectivo_ejercicio,2,'.','') }}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['efectivo_caja_corte']}}</b></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ number_format($total_efectivo_ejercicio_anterior,2,'.','') }}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->efectivo_caja_corte:'0.00'}}</b></td>
             </tr>
             <tr>
               <td colspan="11"></td>
@@ -984,13 +965,13 @@
             <tr>
               <td></td>
               <td></td>
-              <td colspan="4" style="text-align:left;">Incremental  del Capital Asignado (S/.)</td>
+              <td colspan="4" style="text-align:left;">Efectivo <span style="background-color: #E8E585;">Físico</span> en Caja al Arqueo (S/.)<b>:</b></td>
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ number_format($incremental_capital_asignado,2,'.','') }}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['efectivo_caja_arqueo']}}</b></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ number_format($incremental_capital_asignado_anterior,2,'.','') }}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->efectivo_caja_arqueo:'0.00'}}</b></td>
             </tr>
             <tr>
               <td colspan="11"></td>

@@ -25,7 +25,7 @@
               </div>
               <div style="display:none;" id="cont_banco_retiro2">
               <div class="row">
-                <label class="col-sm-4 col-form-label" style="text-align: right;">Bancos *:</label>
+                <label class="col-sm-4 col-form-label" style="text-align: right;">Bancos:</label>
                 <div class="col-sm-8">
                     <select id="idbanco_retiro2" class="form-control">
                         <option></option>
@@ -79,11 +79,6 @@
 
     function valid_registro_retiro2(){
       var idfuenteretiro_retiro2 = $('#idfuenteretiro_retiro2').val();
-      if (['10'].includes(idfuenteretiro_retiro2) && !$('#idbanco_retiro2').val()) {
-          const mensaje = 'El campo Bancos es obligatorio.';
-          modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent(mensaje), size: 'modal-sm' });
-          return;
-      }
       callback({
           route: '{{ url('backoffice/'.$tienda->id.'/cvmovimientointernodineroinsti') }}',
           method: 'POST',

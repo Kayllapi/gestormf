@@ -99,12 +99,14 @@ class CvmovimientointernodineroController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'registrar_retiro1') {
             $rules = [
-                'idfuenteretiro_retiro1' => 'required', 
+                'idfuenteretiro_retiro1' => 'required',
+                'idbanco_retiro1' => 'required_if:idfuenteretiro_retiro1,7,9',
                 'monto_retiro1' => 'required', 
                 'descripcion_retiro1' => 'required',        
             ];
           
             $messages = [
+                'idbanco_retiro1.required_if' => 'El campo Bancos es obligatorio.',
                 'idfuenteretiro_retiro1.required' => 'La "Fuente de Retiro" es Obligatorio.',
                 'monto_retiro1.required' => 'El "Monto" es Obligatorio.',
                 'descripcion_retiro1.required' => 'La "Descricpión" es Obligatorio.',
@@ -130,6 +132,12 @@ class CvmovimientointernodineroController extends Controller
             ]);
         }
         elseif($request->input('view') == 'registrar_retiro1_insert') {
+            $this->validate($request, [
+                'idbanco_retiro1' => 'required_if:idfuenteretiro_retiro1,7,9',
+            ], [
+                'idbanco_retiro1.required_if' => 'El campo Bancos es obligatorio.',
+            ]);
+
             // --- RETIRO
             $consolidadooperaciones = cvconsolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
             if($request->idfuenteretiro_retiro1==6){

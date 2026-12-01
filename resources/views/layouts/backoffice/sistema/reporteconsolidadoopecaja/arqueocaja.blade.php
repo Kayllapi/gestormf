@@ -262,7 +262,7 @@
                       </div>
                   </div>
               </div>
-              <div class="col-sm-2">
+              <div class="col-sm-2" style="margin-top: 19px; margin-bottom: 19px;">
                 @if($consolidadooperaciones['validacion_operaciones_cuenta_banco']=='VERIFICADO' ||
                 $consolidadooperaciones['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES')
                     <button type="button" class="btn btn-success" onclick="valid_registro_arqueocaja()">

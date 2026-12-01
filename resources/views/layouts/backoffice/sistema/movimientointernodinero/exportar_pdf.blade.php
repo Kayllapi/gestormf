@@ -227,7 +227,7 @@
               
               </tbody>
             </table>  
-      <h4 align="center" style="font-size:16px;">CIERRE Y APERTURA DE CAJA</h4>
+      <h4 align="center" style="font-size:16px;">APERTURA Y CIERRE DE CAJA</h4>
       <h4 align="center" style="font-size:16px;margin-bottom:0px;">RETIRO</h4>
               
             <table style="width:100%;">

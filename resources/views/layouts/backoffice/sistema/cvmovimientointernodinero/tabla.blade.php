@@ -323,7 +323,7 @@
     pagina({ route:"{{url('backoffice')}}/{{$tienda->id}}/cvmovimientointernodinero/"+id+"/edit?view=editar_deposito1", result:'#form-result-giro_deposito1'});
   }
 
-  /// CIERRE Y APERTURA DE CAJA
+  /// APERTURA Y CIERRE DE CAJA
   lista_movimientointernodinero_retiro3();
   function lista_movimientointernodinero_retiro3(id){
     load_nuevo_movimientointernodinero_retiro3();

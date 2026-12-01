@@ -804,7 +804,7 @@
             <tr>
               <td></td>
               <td></td>
-              <td colspan="4" style="text-align:left;"><b>CIERRE Y APERTURA DE CAJA</b></td>
+              <td colspan="4" style="text-align:left;"><b>APERTURA Y CIERRE DE CAJA</b></td>
               <td colspan="2"></td>
               <td style="text-align:right;border-bottom: 1px solid #000;"><b>{{$co_actual['cierre_caja_apertura']}}</b></td>
               <td></td>

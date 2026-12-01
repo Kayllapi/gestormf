@@ -747,7 +747,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           
           $habilitacion_gestion_liquidez2 = $ret_banco_reservacf-$dep_reservacf_banco;
           
-          // CIERRE Y APERTURA DE CAJA
+          // APERTURA Y CIERRE DE CAJA
           
           $ret_reservacf_caja_total = DB::table('movimientointernodinero')
               ->where('movimientointernodinero.idestadoeliminado',1)
@@ -2740,7 +2740,7 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
     
     $habilitacion_gestion_liquidez2 = $ret_banco_reservacf_sum-$dep_reservacf_banco;
     
-    // CIERRE Y APERTURA DE CAJA
+    // APERTURA Y CIERRE DE CAJA
     
     $where1 = [];
     if($idagencia!=''){

@@ -14,6 +14,17 @@ use PDF;
 
 class CobranzacuotaController extends Controller
 {
+    private function mensajeCajaPendiente($idagencia): ?string
+    {
+        $validacion = validacionDiaria($idagencia, true);
+        if ($validacion['arqueocaja'] && $validacion['cierre_caja']) {
+            return null;
+        }
+
+        $fecha = Carbon::parse($validacion['fechacorte'])->format('d-m-Y');
+        return (!$validacion['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ').$fecha.'!!';
+    }
+
     private function filtrarCarteraAsesor($query, bool $soloCastigados)
     {
         if (!$soloCastigados) {
@@ -70,6 +81,10 @@ class CobranzacuotaController extends Controller
     public function store(Request $request, $idtienda)
     {
         if ($request->input('view') === 'registrar') {
+            if ($mensaje = $this->mensajeCajaPendiente($idtienda)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje]);
+            }
+
             $request->validate(['idcredito' => 'required|integer|min:1']);
 
             return DB::transaction(function () use ($request, $idtienda) {
@@ -2397,6 +2412,9 @@ class CobranzacuotaController extends Controller
             return $data;
         }
         else if($id == 'showlistacreditos'){
+          if ($mensaje = $this->mensajeCajaPendiente(user_permiso()->idtienda)) {
+              return ['mensaje_caja_pendiente' => $mensaje];
+          }
           $cliente = DB::table('users')->whereId($request->idcliente)->select('users.id','users.nombrecompleto','users.identificacion')->first();
 
           $s_listanegra = DB::table('s_listanegra')->where('idcliente',$request->idcliente)->first();

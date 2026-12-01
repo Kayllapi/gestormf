@@ -251,6 +251,20 @@
           solo_castigados: 1
       },
       success: function (res){
+        if (res.mensaje_caja_pendiente) {
+          const mostrarAlertaCaja = () => modal({
+            route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent(res.mensaje_caja_pendiente),
+            size: 'modal-sm'
+          });
+          if ($('#exampleModal').hasClass('show')) {
+            $('#exampleModal').one('hidden.bs.modal', mostrarAlertaCaja);
+          } else {
+            mostrarAlertaCaja();
+          }
+          $('#exampleModal').modal('hide');
+          return;
+        }
+
         
         $('.data-cliente').removeClass('d-none')
         $('#data-cliente-id').val(res.cliente.id);

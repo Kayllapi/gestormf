@@ -1763,6 +1763,9 @@ class CobranzacuotaController extends Controller
 
     public function show(Request $request, $idtienda, $id)
     {
+        if ($id == 'validar_caja_pendiente') {
+            return ['mensaje_caja_pendiente' => $this->mensajeCajaPendiente(user_permiso()->idtienda)];
+        }
         if($id == 'show_cobranzacuota'){
           
           $credito = DB::table('credito')

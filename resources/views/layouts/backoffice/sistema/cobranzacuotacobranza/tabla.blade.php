@@ -1,7 +1,7 @@
 <div class="modal-header">
     <h5 class="modal-title">
       Pago de Préstamos <span style="background-color: #E8E585;">Castigados</span> Agencia
-      <button type="button" class="btn btn-success mb-1" id="idbuscarcliente" data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="buscarcliente()">
+      <button type="button" class="btn btn-success mb-1" id="idbuscarcliente" onclick="buscarcliente()">
         <i class="fa fa-search"></i> Buscar Cliente
       </button>
       <div style="display:none;float: right;margin-left: 5px;" id="cont_irainicio">
@@ -344,11 +344,23 @@
   }
   
   function buscarcliente(){
-      setTimeout(function () { 
-        $('#idclientesearch').select2('open');
-      }, 500);
+    $.ajax({
+      url: "{{url('backoffice/'.$tienda->id.'/cobranzacuota/validar_caja_pendiente')}}",
+      type: 'GET',
+      success: function (res) {
+        if (res.mensaje_caja_pendiente) {
+          modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent(res.mensaje_caja_pendiente), size: 'modal-sm' });
+          return;
+        }
+        $('#exampleModal').modal('show');
+        setTimeout(function () { $('#idclientesearch').select2('open'); }, 500);
+      },
+      error: function () {
+        modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent('No se pudo verificar el estado de caja. Intente nuevamente.'), size: 'modal-sm' });
+      }
+    });
   }
-  
+
     function pagocuota(numerocuota=0){
         $('#cont_pagocuotas').css('display','none');
         var pagocuota = $('#pagocuota:checked').val();

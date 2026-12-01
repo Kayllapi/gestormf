@@ -59,15 +59,15 @@ class CvingresoextraordinarioController extends Controller
       
         if($request->input('view') == 'registrar') {
             $rules = [
+                'sustento_comprobante' => 'required',     
                 'monto' => 'required', 
                 'descripcion' => 'required', 
-                'sustento_comprobante' => 'required',     
             ];
           
             $messages = [
+                'sustento_comprobante.required' => 'El "Sustento Comprobante" es Obligatorio.',
                 'monto.required' => 'El "Monto" es Obligatorio.',
                 'descripcion.required' => 'La "Descricpión" es Obligatorio.',
-                'sustento_comprobante.required' => 'El "Sustento Comprobante" es Obligatorio.',
             ];
             $this->validate($request,$rules,$messages);
           

@@ -66,11 +66,13 @@ class IngresoextraordinarioController extends Controller
           
             if($request->idformapago==2){
                 $rules = [
+                    'sustento_comprobante' => 'required',
                     'idbanco' => 'required',                  
                     'numerooperacion' => 'required',                       
                 ];
 
                 $messages = [
+                    'sustento_comprobante.required' => 'El Campo Sustento Comprobante es Obligatorio.',
                     'idbanco.required' => 'El Campo Banco es Obligatorio.',
                     'numerooperacion.required' => 'El Campo Número de Operación es Obligatorio.',
                 ];

@@ -70,12 +70,14 @@ class CvmovimientointernodineroinstiController extends Controller
             $rules = [
                 'idfuenteretiro_retiro2' => 'required',
                 'idbanco_retiro2' => 'required_if:idfuenteretiro_retiro2,10',
+                'numerooperacion_retiro2' => 'required_if:idfuenteretiro_retiro2,10',
                 'monto_retiro2' => 'required',   
                 'descripcion_retiro2' => 'required',        
             ];
           
             $messages = [
                 'idbanco_retiro2.required_if' => 'El campo Bancos es obligatorio.',
+                'numerooperacion_retiro2.required_if' => 'El campo Nro. de Operación es obligatorio.',
                 'idfuenteretiro_retiro2.required' => 'La "Fuente de Retiro" es Obligatorio.',
                 'monto_retiro2.required' => 'El "Monto" es Obligatorio.',
                 'descripcion_retiro2.required' => 'La "Descricpión" es Obligatorio.',
@@ -103,8 +105,10 @@ class CvmovimientointernodineroinstiController extends Controller
         elseif($request->input('view') == 'registrar_retiro2_insert') {
             $this->validate($request, [
                 'idbanco_retiro2' => 'required_if:idfuenteretiro_retiro2,10',
+                'numerooperacion_retiro2' => 'required_if:idfuenteretiro_retiro2,10',
             ], [
                 'idbanco_retiro2.required_if' => 'El campo Bancos es obligatorio.',
+                'numerooperacion_retiro2.required_if' => 'El campo Nro. de Operación es obligatorio.',
             ]);
 
             // --- RETIRO

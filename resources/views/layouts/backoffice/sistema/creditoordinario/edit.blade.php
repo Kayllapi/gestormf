@@ -69,16 +69,10 @@
                 <option value="INACTIVO">Inactivo</option>
               </select>
             </div>
-          </div>
-          <div class="row mt-1">
-            <label class="col-sm-3"></label>
-            <div class="col-sm-6">
+            <div class="col-sm-3">
               <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> GUARDAR CAMBIOS</button>
-              <!--button type="button" onclick="eliminar_credito()" class="btn btn-danger"><i class="fa-solid fa-trash"></i> ELIMINAR</button-->
             </div>
           </div>
-          
-         
         </div>
       </div>
     </div>

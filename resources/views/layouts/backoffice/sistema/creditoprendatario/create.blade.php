@@ -49,15 +49,10 @@
                 <option value="NO">NO</option>
               </select>
             </div>
-          </div>
-          <div class="row mt-1">
-            <label class="col-sm-3"></label>
-            <div class="col-sm-6">
+            <div class="col-sm-3">
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> GENERAR PRODUCTO</button>
             </div>
           </div>
-          
-         
         </div>
       </div>
     </div>

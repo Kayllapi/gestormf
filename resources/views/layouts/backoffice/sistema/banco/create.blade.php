@@ -33,12 +33,7 @@
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> GUARDAR</button>
             </div>
           </div>
-          
-         
         </div>
       </div>
     </div>
-</form>  
-<script>
-
-</script>    
+</form>

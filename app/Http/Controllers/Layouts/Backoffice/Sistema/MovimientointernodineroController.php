@@ -133,6 +133,33 @@ class MovimientointernodineroController extends Controller
         }
     }
   
+    private function validarSaldoRetiroCaja(Request $request, $tienda, $idtienda, $fechaRegularizacion)
+    {
+        // --- RETIRO
+        $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaRegularizacion ?: now()->format('Y-m-d'));
+        if($request->idfuenteretiro_retiro3==6){
+            if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro3){
+                return response()->json([
+                    'resultado' => 'ERROR',
+                    'mensaje'   => 'No hay saldo suficiente en RESERVA CF.<br><b>Saldo Actual: S/. '.$consolidadooperaciones['saldos_reserva'].'.</b>'
+                ]);
+            }
+        }
+        elseif($request->idfuenteretiro_retiro3==8){
+            if ($request->monto_retiro3 < $consolidadooperaciones['saldos_caja']) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El saldo contable a retirar para reserva CF es S/. '.$consolidadooperaciones['saldos_caja']]);
+            }
+            if($consolidadooperaciones['saldos_caja']<$request->monto_retiro3){
+                return response()->json([
+                    'resultado' => 'ERROR',
+                    'mensaje'   => 'No hay saldo suficiente en CAJA.<br><b>Saldo Actual: S/. '.$consolidadooperaciones['saldos_caja'].'.</b>'
+                ]);
+            }
+        }
+
+        return null;
+    }
+
     public function store(Request $request, $idtienda)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
@@ -422,6 +449,10 @@ class MovimientointernodineroController extends Controller
                 'descripcion_retiro3.required' => 'La "Descricpión" es Obligatorio.',
             ];
             $this->validate($request,$rules,$messages);
+            if ($error = $this->validarSaldoRetiroCaja($request, $tienda, $idtienda, $fechaRegularizacion)) {
+                return $error;
+            }
+
           
           
             return response()->json([
@@ -434,28 +465,10 @@ class MovimientointernodineroController extends Controller
             $fecharegistro = $fechaRegularizacion ? Carbon::parse($fechaRegularizacion)->setTimeFrom(now()) : now();
             $fecharegularizacion = $fechaRegularizacion ? now() : null;
           
-            // --- RETIRO
-            $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaRegularizacion ?: now()->format('Y-m-d'));
-            if($request->idfuenteretiro_retiro3==6){
-                if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro3){
-                    return response()->json([
-                        'resultado' => 'ERROR',
-                        'mensaje'   => 'No hay saldo suficiente en RESERVA CF.<br><b>Saldo Actual: S/. '.$consolidadooperaciones['saldos_reserva'].'.</b>'
-                    ]);
-                }
+            if ($error = $this->validarSaldoRetiroCaja($request, $tienda, $idtienda, $fechaRegularizacion)) {
+                return $error;
             }
-            elseif($request->idfuenteretiro_retiro3==8){
-                if ($request->monto_retiro3 < $consolidadooperaciones['saldos_caja']) {
-                    return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El saldo contable a retirar para reserva CF es S/. '.$consolidadooperaciones['saldos_caja']]);
-                }
-                if($consolidadooperaciones['saldos_caja']<$request->monto_retiro3){
-                    return response()->json([
-                        'resultado' => 'ERROR',
-                        'mensaje'   => 'No hay saldo suficiente en CAJA.<br><b>Saldo Actual: S/. '.$consolidadooperaciones['saldos_caja'].'.</b>'
-                    ]);
-                }
-            }
-          
+
             $movimientointernodinero = DB::table('movimientointernodinero')
                 ->where('movimientointernodinero.idtipomovimientointerno',5)
                 ->orderBy('movimientointernodinero.codigo','desc')

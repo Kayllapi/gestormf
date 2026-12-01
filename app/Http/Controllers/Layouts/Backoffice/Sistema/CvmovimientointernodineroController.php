@@ -336,6 +336,21 @@ class CvmovimientointernodineroController extends Controller
                 'descripcion_retiro3.required' => 'La "Descricpión" es Obligatorio.',
             ];
             $this->validate($request,$rules,$messages);
+            if (in_array((int) $request->idfuenteretiro_retiro3, [6, 8], true)) {
+                $validacionDiaria = validacionDiaria($idtienda);
+                if (!$validacionDiaria['arqueocaja']) {
+                    return response()->json([
+                        'resultado' => 'ERROR',
+                        'mensaje' => 'Falta arquear caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!',
+                    ]);
+                }
+                if ((int) $request->idfuenteretiro_retiro3 === 6 && !$validacionDiaria['cierre_caja']) {
+                    return response()->json([
+                        'resultado' => 'ERROR',
+                        'mensaje' => 'Falta cerrar caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!',
+                    ]);
+                }
+            }
 
             // validar si hay una apertura de caja o cierre de caja en el mismo día
             $fecharegularizacion = now();
@@ -379,7 +394,7 @@ class CvmovimientointernodineroController extends Controller
                 if(!$validacionDiaria['arqueocaja']){
                      return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'Falta arquear caja '.$validacionDiaria['fechacorte'].'!!'
+                        'mensaje'   => 'Falta arquear caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!'
                     ]);
                 }
             }
@@ -432,13 +447,13 @@ class CvmovimientointernodineroController extends Controller
                 if (!$validacionDiaria['arqueocaja']) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'Falta arquear caja '.$validacionDiaria['fechacorte'].'!!'
+                        'mensaje'   => 'Falta arquear caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!'
                     ]);
                 }
                 if (!$validacionDiaria['cierre_caja']) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!'
+                        'mensaje'   => 'Falta cerrar caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!'
                     ]);
                 }
                 if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro3){
@@ -452,7 +467,7 @@ class CvmovimientointernodineroController extends Controller
                 if (!$validacionDiaria['arqueocaja']) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'Falta arquear caja '.$validacionDiaria['fechacorte'].'!!'
+                        'mensaje'   => 'Falta arquear caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!'
                     ]);
                 }
                 if($consolidadooperaciones['saldos_caja']<$request->monto_retiro3){

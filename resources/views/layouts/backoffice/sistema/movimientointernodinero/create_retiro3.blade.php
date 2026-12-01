@@ -26,7 +26,7 @@
               <div class="row">
                 <label for="fecharegularizacion" class="col-sm-4 col-form-label" style="text-align: right;">Fecha <span style="background-color: #ffc107;">Regul.</span> Cierre:</label>
                 <div class="col-sm-8">
-                  <input type="date" class="form-control" id="fecharegularizacion" @if(!$fechaCierrePendiente) disabled @else min="{{ $fechaCierrePendiente }}" max="{{ $fechaCierrePendiente }}" @endif>
+                  <input type="date" class="form-control" id="fecharegularizacion" @if(!$fechaCierrePendiente || !$arqueoPendiente) disabled @else min="{{ $fechaCierrePendiente }}" max="{{ $fechaCierrePendiente }}" @endif>
                 </div>
               </div>
           </div>

@@ -110,11 +110,13 @@ class MovimientointernodineroController extends Controller
               ->where('idtipo',2)
               ->whereIn('id',[6,8])
               ->get();
+            $fechaCierrePendiente = $this->fechaCierrePendiente($idtienda);
             return view(sistema_view().'/movimientointernodinero/create_retiro3',[
                 'tienda' => $tienda,
                 'bancos' => $bancos,
                 'fuenteretiros' => $fuenteretiros,
-                'fechaCierrePendiente' => $this->fechaCierrePendiente($idtienda),
+                'fechaCierrePendiente' => $fechaCierrePendiente,
+                'arqueoPendiente' => $fechaCierrePendiente && $this->cajaArqueada($idtienda, $fechaCierrePendiente),
             ]);
         }
         elseif($request->view == 'registrar_deposito3') {

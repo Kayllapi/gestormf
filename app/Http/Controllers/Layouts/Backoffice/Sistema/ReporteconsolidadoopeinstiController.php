@@ -46,13 +46,36 @@ class ReporteconsolidadoopeinstiController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
           $co_actual = \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
-          $date = Carbon::createFromFormat('Y-m-d', $request->corte);
-          $date->subDay(); // Subtracts 1 day
-          //$co_anterior = consolidadooperaciones($tienda,$request->idagencia,$date->format('Y-m-d'));
-          $co_anterior = DB::table('arqueocaja')
-              ->where('idagencia',$request->idagencia)
-              ->where('corte',$date->format('Y-m-d'))
-              ->first();
+            $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
+            $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
+            $co_anterior = DB::table('arqueocaja')
+                ->where('idagencia', $request->idagencia)
+                ->where('corte', $fechaAnterior)
+                ->orderByDesc('id')
+                ->first();
+            if (!$co_anterior) {
+                $ultimo = DB::table('arqueocaja')
+                    ->where('idagencia', $request->idagencia)
+                    ->orderByDesc('id')
+                    ->first();
+
+                if ($ultimo && $ultimo->corte >= $request->corte) {
+                    $co_anterior = DB::table('arqueocaja')
+                        ->where('idagencia', $request->idagencia)
+                        ->where('corte', '<', $request->corte)
+                        ->orderByDesc('corte')
+                        ->orderByDesc('id')
+                        ->first();
+                } else {
+                    $co_anterior = $ultimo;
+                }
+            }
+
+            if ($co_anterior) {
+                $corteAnterior = $co_anterior->corte;
+                $co_anterior = (object) \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+            }
+
           $data_actual = DB::table('arqueocaja')
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)

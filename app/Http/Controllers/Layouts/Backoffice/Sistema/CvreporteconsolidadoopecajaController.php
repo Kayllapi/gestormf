@@ -465,6 +465,11 @@ class CvreporteconsolidadoopecajaController extends Controller
                 ->where('denominacion','200.00')
                 ->first();
           
+            if ($co_anterior) {
+                $corteAnterior = $co_anterior->corte;
+                $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+            }
+
             $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopecaja/reporte_arqueocaja_pdf',[
                 'tienda' => $tienda,
                 'agencia' => $agencia,

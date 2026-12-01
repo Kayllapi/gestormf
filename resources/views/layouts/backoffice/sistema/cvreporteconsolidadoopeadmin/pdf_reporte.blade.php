@@ -182,7 +182,7 @@
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_cvventa']}}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_ventas:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_cvventa:'0.00'}}</b></td>
             </tr>
             <tr>
               <td></td>
@@ -211,7 +211,7 @@
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_egreso_cvcompra']}}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_compras:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_cvcompra:'0.00'}}</b></td>
             </tr>
             <tr>
               <td></td>
@@ -251,7 +251,7 @@
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_cvventa']}}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_ingreso_ventas:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_ingreso_cvventa:'0.00'}}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_ingreso_cvventas'] as $value)
             <tr>
@@ -270,7 +270,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">0.00</td>
+              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_ingreso_cvventas ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
             </tr>
             @endforeach
             <tr>
@@ -310,7 +310,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">0.00</td>
+              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_ingreso_incrementocapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
             </tr>
             @endforeach
             <tr>
@@ -350,7 +350,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">0.00</td>
+              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_ingreso_ingresosextraordinarios_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
             </tr>
             @endforeach
             <tr>
@@ -370,7 +370,7 @@
               <td style="border-top: 2px solid #000;"></td>
               <td style="border-top: 2px solid #000;text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_cvcompra']}}</b></td>
               <td style="border-top: 2px solid #000;"></td>
-              <td style="border-top: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_egreso_compras:'0.00'}}</b></td>
+              <td style="border-top: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_egreso_cvcompra:'0.00'}}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_egreso_cvcompras'] as $value)
             <tr>
@@ -390,7 +390,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;"><b>0.00</b></td>
+              <td style="text-align:right;"><b>{{ collect($co_anterior->ingresoyegresobanco_egreso_cvcompras ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</b></td>
             </tr>
             @endforeach
             <tr>
@@ -430,7 +430,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">0.00</td>
+              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_egreso_reduccioncapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
             </tr>
             @endforeach
             <tr>
@@ -470,7 +470,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">0.00</td>
+              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_egreso_gastosadministrativosyoperativos_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
             </tr>
             @endforeach
             <tr>

@@ -71,6 +71,11 @@ class CvreporteconsolidadoopeadminController extends Controller
                 }
             }
 
+            if ($co_anterior) {
+                $corteAnterior = $co_anterior->corte;
+                $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+            }
+
             $data_actual = DB::table('cvmovimientointernodinero')
                 ->where('idtienda',$idtienda)
                 ->where('idfuenteretiro',6)

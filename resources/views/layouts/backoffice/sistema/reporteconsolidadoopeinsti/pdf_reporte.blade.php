@@ -131,7 +131,7 @@
               <th style="border-bottom: 2px solid #000;">Arqueo</th>
               <th style="border-bottom: 2px solid #000;">{{ sistema_fecha_pdf($co_actual['corte']) }}</th>
               <th style="border-bottom: 2px solid #000;">Arqueo</th>
-              <th style="border-bottom: 2px solid #000;">{{$co_anterior?date("d/m/Y",strtotime(date($co_anterior->corte))):'0.00'}}</th>
+              <th style="border-bottom: 2px solid #000;">{{$co_anterior?date("d/m/Y",strtotime(date($co_anterior->corte))):'---'}}</th>
             </tr>
             <tr>
               <td style="text-align:left;width:80px;"><b>Saldos</b></td>
@@ -153,6 +153,12 @@
               <td></td>
               <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_cuentabanco:'0.00'}}</b></td>
             </tr>
+            @php
+              $saldosAnteriores = [];
+              foreach ($co_anterior->saldos_cuentabanco_bancos ?? [] as $bancoAnterior) {
+                $saldosAnteriores[$bancoAnterior['banco_nombre'].'-'.$bancoAnterior['banco_cuenta']] = $bancoAnterior['banco'];
+              }
+            @endphp
             @foreach($co_actual['saldos_cuentabanco_bancos'] as $value)
             <tr>
               <td></td>
@@ -163,7 +169,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">0.00</td>
+              <td style="text-align:right;">{{ $saldosAnteriores[$value['banco_nombre'].'-'.$value['banco_cuenta']] ?? '0.00' }}</td>
             </tr>
             @endforeach
             <tr>

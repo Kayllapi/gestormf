@@ -19,7 +19,7 @@
       <div class="row justify-content-center">
         <div class="col-sm-12 col-md-6">
           <div class="row">
-            <label class="col-sm-3 col-form-label">Modalidad de Crédito:</label>
+            <label class="col-sm-4 col-form-label">Modalidad de Crédito:</label>
             <div class="col-sm-6">
               <select class="form-control" id="idforma_credito">
                 <option></option>
@@ -30,14 +30,14 @@
             </div>
           </div>
           <div class="row">
-            <label class="col-sm-3 col-form-label">Producto:</label>
+            <label class="col-sm-4 col-form-label">Producto:</label>
             <div class="col-sm-6">
               <select class="form-control" id="idcredito_prendatario">
               </select>
             </div>
           </div>
           <div class="row">
-            <label class="col-sm-3 col-form-label">Forma de Pago:</label>
+            <label class="col-sm-4 col-form-label">Forma de Pago:</label>
             <div class="col-sm-6">
               <select class="form-control" id="idforma_pago_credito">
                 @foreach($forma_pago_credito as $value)
@@ -47,11 +47,13 @@
             </div>
           </div>
           <div class="row">
-            <label class="col-sm-3 col-form-label">Monto (<=):</label>
+            <label class="col-sm-4 col-form-label">Monto (<=):</label>
             <div class="col-sm-6">
               <input type="number" class="form-control" value="0.00" step="any" id="monto">
             </div>
           </div>
+        </div>
+        <div class="col-sm-12 col-md-6">
            <div class="row">
             <label class="col-sm-3 col-form-label">Cuotas (<=):</label>
             <div class="col-sm-6">
@@ -76,8 +78,6 @@
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> GENERAR TARIFARIO</button>
             </div>
           </div>
-          
-         
         </div>
       </div>
     </div>
@@ -87,27 +87,11 @@
   @include('app.nuevosistema.select2',['input'=>'#idcredito_prendatario'])
   @include('app.nuevosistema.select2',['input'=>'#idforma_pago_credito'])
 
-  // La agencia se lee SIEMPRE del selector #idagencia, nunca del valor con el
-  // que se renderizo este formulario ({{ (int) $agencia->id }}).
-  //
-  // El formulario se vuelve a pedir cada vez que se cambia de agencia y las
-  // peticiones no se cancelan entre si, asi que dos formularios pueden cruzarse:
-  // el de la agencia nueva se dibuja primero y luego llega el de la anterior y
-  // lo pisa. Con la agencia cocida, el catalogo de productos quedaba el de la
-  // agencia anterior mientras la tabla consultaba la nueva, y al elegir un
-  // producto la tabla salia vacia (idagencia 198 con un producto de la 194).
-  // Leyendo el selector, el catalogo siempre es el de la agencia en pantalla.
-  // El valor renderizado queda solo como respaldo si el formulario se pintara
-  // fuera de la pantalla de tarifario, donde no existe #idagencia.
   function idagencia_tarifario(){
     let seleccionada = ($('#idagencia').length) ? $('#idagencia').val() : '';
     return (seleccionada) ? seleccionada : {{ (int) $agencia->id }};
   }
-  
-  // El formulario de ALTA es el que filtra la tabla: elegir un producto y ver sus
-  // tasas es el flujo de trabajo. Se escribe en FILTRO_LISTA_TARIFARIO (definido en
-  // tabla.blade.php) en vez de releer el formulario en lista_tarifario(), para que
-  // el formulario de EDICION no deje la tabla filtrada por su propia tasa.
+
   $("#idforma_credito").on("change", function(e) {
     carga_producto_credito();
     actualizar_nombre_tasa();

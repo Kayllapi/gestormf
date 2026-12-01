@@ -39,10 +39,9 @@
         <div class="card">
           <div class="card-body" style="
             overflow-y: scroll;
-            height: calc(100vh - 450px);
+            height: calc(100vh - 380px);
             padding-top: 0px;
             padding-bottom: 0px;">
-
             <table class="table table-striped table-hover" id="table-lista-credito">
               <thead class="table-dark" style="position: sticky;top: 0;">
                 <tr>

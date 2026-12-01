@@ -22,7 +22,7 @@
         </div>
         <div class="col-sm-12 col-md-6">
           <div class="row">
-            <label class="col-sm-3 col-form-label">Modalidad de Crédito:</label>
+            <label class="col-sm-4 col-form-label">Modalidad de Crédito:</label>
             <div class="col-sm-6">
               <select class="form-control" id="idforma_credito">
                 <option></option>
@@ -33,7 +33,7 @@
             </div>
           </div>
           <div class="row">
-            <label class="col-sm-3 col-form-label">Producto:</label>
+            <label class="col-sm-4 col-form-label">Producto:</label>
             <div class="col-sm-6">
               <select class="form-control" id="idcredito_prendatario">
                  <option value="{{ $tarifario->idcredito_prendatario }}">{{ $tarifario->nombrecredito }}</option>
@@ -41,7 +41,7 @@
             </div>
           </div>
           <div class="row">
-            <label class="col-sm-3 col-form-label">Forma de Pago:</label>
+            <label class="col-sm-4 col-form-label">Forma de Pago:</label>
             <div class="col-sm-6">
               <select class="form-control" id="idforma_pago_credito">
                 @foreach($forma_pago_credito as $value)
@@ -51,11 +51,13 @@
             </div>
           </div>
           <div class="row">
-            <label class="col-sm-3 col-form-label">Monto (<=):</label>
+            <label class="col-sm-4 col-form-label">Monto (<=):</label>
             <div class="col-sm-6">
               <input type="number" class="form-control" id="monto" value="{{ $tarifario->monto }}">
             </div>
           </div>
+        </div>
+        <div class="col-sm-12 col-md-6">
            <div class="row">
             <label class="col-sm-3 col-form-label">Cuotas (<=):</label>
             <div class="col-sm-6">
@@ -77,12 +79,10 @@
           <div class="row mt-1">
             <label class="col-sm-3"></label>
             <div class="col-sm-6">
-              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> GUARDAR CAMBIOS</button>
+              <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> GUARDAR CAMBIOS</button>
               <button type="button" onclick="eliminar_tarifario()" class="btn btn-danger"><i class="fa-solid fa-trash"></i> ELIMINAR</button>
             </div>
           </div>
-          
-         
         </div>
       </div>
     </div>

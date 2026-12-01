@@ -22,7 +22,8 @@ class IngresoextraordinarioController extends Controller
       
         if($request->input('view') == 'tabla'){
             return view(sistema_view().'/ingresoextraordinario/tabla',[
-              'tienda' => $tienda
+              'validacionDiaria' => validacionDiaria($idtienda, true),
+                'tienda' => $tienda
             ]);
         }
             
@@ -53,6 +54,13 @@ class IngresoextraordinarioController extends Controller
         //$request->user()->authorizeRoles($request->path(),$idtienda);
       
         if($request->input('view') == 'registrar') {
+            $validacionDiaria = validacionDiaria(user_permiso()->idtienda, true);
+            if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja']) {
+                $fecha = Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y');
+                $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
+            }
+
             $rules = [
                 'sustento_comprobante' => 'required',
                 'monto' => 'required', 

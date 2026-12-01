@@ -135,6 +135,12 @@ class MovimientointernodineroController extends Controller
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         $view = $request->input('view');
+        if (in_array($view, ['registrar_retiro1', 'registrar_retiro1_insert', 'registrar_deposito1'], true)
+            && ($pendiente = $this->fechaCierrePendiente(user_permiso()->idtienda))) {
+            $fecha = Carbon::parse($pendiente)->format('d-m-Y');
+            $mensaje = $this->cajaArqueada(user_permiso()->idtienda, $pendiente) ? 'Falta cerrar caja ' : 'Falta arquear caja ';
+            return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
+        }
         $fechaRegularizacion = null;
         if (in_array($view, ['registrar_retiro3', 'registrar_retiro3_insert'], true) && $request->filled('fecharegularizacion')) {
             $request->validate(['fecharegularizacion' => 'date_format:Y-m-d|before:today']);
@@ -143,7 +149,7 @@ class MovimientointernodineroController extends Controller
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Seleccione la fecha de la apertura pendiente de cierre.']);
             }
             if (!$this->cajaArqueada(user_permiso()->idtienda, $fechaRegularizacion)) {
-                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta arquear caja '.$fechaRegularizacion.'!!']);
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta arquear caja '.Carbon::parse($fechaRegularizacion)->format('d-m-Y').'!!']);
             }
         }
         if (in_array($view, ['registrar_retiro1', 'registrar_retiro1_insert', 'registrar_retiro3', 'registrar_retiro3_insert'], true)
@@ -164,11 +170,11 @@ class MovimientointernodineroController extends Controller
             $fecha = $fechaRegularizacion ?: now()->toDateString();
             $fuente = (int) $request->idfuenteretiro_retiro3;
             if ($fuente === 6 && ($pendiente = $this->fechaCierrePendiente($agencia))) {
-                $mensaje = $this->cajaArqueada($agencia, $pendiente) ? 'Falta cerrar caja '.$pendiente.'!!' : 'Falta arquear caja '.$pendiente.'!!';
+                $mensaje = $this->cajaArqueada($agencia, $pendiente) ? 'Falta cerrar caja '.Carbon::parse($pendiente)->format('d-m-Y').'!!' : 'Falta arquear caja '.Carbon::parse($pendiente)->format('d-m-Y').'!!';
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje]);
             }
             if ($fuente === 8 && !$this->cajaArqueada($agencia, $fecha)) {
-                return response()->json(['resultado' => 'ERROR', 'mensaje' => $fechaRegularizacion ? 'Falta arquear caja '.$fecha.'!!' : 'Falta arquear caja!!']);
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $fechaRegularizacion ? 'Falta arquear caja '.Carbon::parse($fecha)->format('d-m-Y').'!!' : 'Falta arquear caja!!']);
             }
             if ($this->movimientoCajaExiste($agencia, $fuente, $fecha)) {
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => $fuente === 6 ? 'Ya existe operación de Apertura de Caja.' : 'Ya existe operación de Cierre de Caja.']);

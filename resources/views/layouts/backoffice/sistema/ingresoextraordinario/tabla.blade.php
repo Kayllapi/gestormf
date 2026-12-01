@@ -12,6 +12,15 @@
 
 <div class="modal-body">
   <div class="row">
+    @if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'])
+      <div class="modal-body" style="position: absolute; z-index: 100;">
+        <div class="alert bg-danger" style="height: 180px;">
+          <br><br>
+          <i class="fa fa-warning" style="font-size: 35px;"></i><br>
+          <b>{{ !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ' }}{{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!</b>
+        </div>
+      </div>
+    @endif
       <div class="col-sm-12">
         <div class="card">
           <div class="card-body p-2" id="form-result-giro">

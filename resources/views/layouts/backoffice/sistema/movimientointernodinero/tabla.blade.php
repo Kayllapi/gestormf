@@ -49,7 +49,7 @@
         <br>
         <i class="fa fa-warning" style="font-size: 35px;"></i><br>
         @if($fechaCierrePendiente)
-          <b>{{ $arqueoPendiente ? 'Falta cerrar caja '.$fechaCierrePendiente.'!!' : 'Falta arquear caja '.$fechaCierrePendiente.'!!' }}</b>
+          <b>{{ $arqueoPendiente ? 'Falta cerrar caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' : 'Falta arquear caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' }}</b>
         @elseif(!$apertura_caja)
           <b>Falta aperturar caja.</b>
         @else

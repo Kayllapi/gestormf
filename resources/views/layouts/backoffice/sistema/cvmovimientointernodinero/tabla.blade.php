@@ -48,7 +48,7 @@
                     <div class="alert bg-danger" style="height: 110px;">
                     <br>
                     <i class="fa fa-warning" style="font-size: 35px;"></i> <br>
-                    <b>Falta arquear caja {{ $validacionDiaria['fechacorte'] }}!!</b>
+                    <b>Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!</b>
                     </div>
                 </div>
             @elseif(!$validacionDiaria['cierre_caja'])
@@ -56,7 +56,7 @@
                     <div class="alert bg-danger" style="height: 110px;">
                     <br>
                     <i class="fa fa-warning" style="font-size: 35px;"></i> <br>
-                    <b>Falta cerrar caja {{ $validacionDiaria['fechacorte'] }}!!</b>
+                    <b>Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!</b>
                     </div>
                 </div>
             @elseif (!$apertura_caja)

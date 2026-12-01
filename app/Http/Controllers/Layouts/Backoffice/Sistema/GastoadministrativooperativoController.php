@@ -22,7 +22,8 @@ class GastoadministrativooperativoController extends Controller
       
         if($request->input('view') == 'tabla'){
             return view(sistema_view().'/gastoadministrativooperativo/tabla',[
-              'tienda' => $tienda
+              'tienda' => $tienda,
+              'validacionDiaria' => validacionDiaria($idtienda, true)
             ]);
         }
             
@@ -54,6 +55,13 @@ class GastoadministrativooperativoController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
       
         if($request->input('view') == 'registrar') {
+            $validacionDiaria = validacionDiaria(user_permiso()->idtienda, true);
+            if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja']) {
+                $fecha = Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y');
+                $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
+            }
+
             $rules = [
                 'monto' => 'required', 
                 //'fechapago' => 'required', 

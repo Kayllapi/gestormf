@@ -22,7 +22,8 @@ class MovimientointernodineroinstiController extends Controller
       
         if($request->input('view') == 'tabla'){
             return view(sistema_view().'/movimientointernodineroinsti/tabla',[
-              'tienda' => $tienda
+              'tienda' => $tienda,
+              'validacionDiaria' => validacionDiaria($idtienda, true)
             ]);
         }
             
@@ -61,6 +62,14 @@ class MovimientointernodineroinstiController extends Controller
     public function store(Request $request, $idtienda)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
+        if (in_array($request->input('view'), ['registrar_retiro2', 'registrar_retiro2_insert', 'registrar_deposito2'], true)) {
+            $validacionDiaria = validacionDiaria(user_permiso()->idtienda, true);
+            if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja']) {
+                $fecha = Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y');
+                $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
+            }
+        }
         if($request->input('view') == 'registrar_retiro2') {
             $rules = [
                 'monto_retiro2' => 'required',   

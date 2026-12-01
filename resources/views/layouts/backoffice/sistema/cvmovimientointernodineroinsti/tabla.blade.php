@@ -75,7 +75,7 @@
       </div>
     @endif
     <div class="col-md-6">
-      <div class="mb-1 mt-1">
+      <div class="mb-1 mt-2">
       <h5 class="modal-title text-center">
         RETIRO
         <a href="javascript:;" 
@@ -120,7 +120,7 @@
       </div>
     </div>
     <div class="col-md-6">
-      <div class="mb-1">
+      <div class="mb-1 mt-2">
       <h5 class="modal-title text-center">
         DEPÓSITO
       </h5>

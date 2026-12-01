@@ -471,6 +471,13 @@ class DesembolsoController extends Controller
     public function update(Request $request, $idtienda, $id)
     {
         if ($request->input('view') === 'realizar_desembolo') {
+            $validacionDiaria = validacionDiaria($idtienda, true);
+            if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja']) {
+                $fecha = Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y');
+                $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
+            }
+
             $propuesta = DB::table('credito')->where('id', $id)->first();
             if ($propuesta && ($propuesta->es_refinanciamiento_castigado ?? false)) {
                 if (!(int) $propuesta->refinanciamiento_castigado_responsable) {

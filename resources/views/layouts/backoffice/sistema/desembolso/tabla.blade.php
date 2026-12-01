@@ -95,8 +95,21 @@
         modal({ route:"{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje="+mensaje, size: 'modal-sm' });
         return false;
       }
-      let url = "{{ url('backoffice/'.$tienda->id) }}/desembolso/"+idcredito+"/edit?view=desembolsar";
-      modal({ route: url, size: 'modal-fullscreen' })
+      $.ajax({
+        url: "{{url('backoffice/'.$tienda->id.'/cobranzacuota/validar_caja_pendiente')}}",
+        type: 'GET',
+        success: function (res) {
+          if (res.mensaje_caja_pendiente) {
+            modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent(res.mensaje_caja_pendiente), size: 'modal-sm' });
+            return;
+          }
+          let url = "{{ url('backoffice/'.$tienda->id) }}/desembolso/"+idcredito+"/edit?view=desembolsar";
+          modal({ route: url, size: 'modal-fullscreen' });
+        },
+        error: function () {
+          modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent('No se pudo verificar el estado de caja.'), size: 'modal-sm' });
+        }
+      });
    }
 
 </script>  

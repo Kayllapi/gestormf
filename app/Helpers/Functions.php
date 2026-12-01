@@ -1339,16 +1339,18 @@ function cvcierre($idagencia){
         ->first();
     return $cierre_caja;
 }
-function validacionDiaria($idagencia){
+function validacionDiaria($idagencia, $normal = false){
+    $movimientos = $normal ? 'movimientointernodinero' : 'cvmovimientointernodinero';
+    $arqueos = $normal ? 'arqueocaja' : 'cvarqueocaja';
     $datenow = now()->format('Y-m-d');
 
-    $aperturacaja_existe_ultima = DB::table('cvmovimientointernodinero')
-        ->where('cvmovimientointernodinero.idestadoeliminado',1)
-        ->where('cvmovimientointernodinero.idfuenteretiro',1)
-        ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-        ->where('cvmovimientointernodinero.idresponsable','<>',0)
-        ->where('cvmovimientointernodinero.idtienda',$idagencia)
-        ->orderByDesc('cvmovimientointernodinero.fecharegistro')
+    $aperturacaja_existe_ultima = DB::table($movimientos)
+        ->where($movimientos.'.idestadoeliminado',1)
+        ->where($movimientos.'.idfuenteretiro',1)
+        ->where($movimientos.'.idtipomovimientointerno',6)
+        ->where($movimientos.'.idresponsable','<>',0)
+        ->where($movimientos.'.idtienda',$idagencia)
+        ->orderByDesc($movimientos.'.fecharegistro')
         ->first();
 
     $arqueocaja = true;
@@ -1359,21 +1361,21 @@ function validacionDiaria($idagencia){
         $fechacorte = date('Y-m-d', strtotime($aperturacaja_existe_ultima->fecharegistro));
 
         if ($fechacorte != $datenow) {
-            $arqueocaja = DB::table('cvarqueocaja')
+            $arqueocaja = DB::table($arqueos)
                 ->where('idagencia',$idagencia)
                 ->where('corte',$fechacorte)
-                ->where('idestadoeliminado', 1)
+                ->when(!$normal, fn ($query) => $query->where('idestadoeliminado', 1))
                 ->exists();
 
             if ($arqueocaja) {
-                $cierre_caja = DB::table('cvmovimientointernodinero')
-                    ->where('cvmovimientointernodinero.idestadoeliminado',1)
-                    ->where('cvmovimientointernodinero.idfuenteretiro',3)
-                    ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-                    ->where('cvmovimientointernodinero.idresponsable','<>',0)
-                    ->where('cvmovimientointernodinero.fecharegistro','>=',$fechacorte.' 00:00:00')
-                    ->where('cvmovimientointernodinero.fecharegistro','<=',$fechacorte.' 23:59:59')
-                    ->where('cvmovimientointernodinero.idtienda',$idagencia)
+                $cierre_caja = DB::table($movimientos)
+                    ->where($movimientos.'.idestadoeliminado',1)
+                    ->where($movimientos.'.idfuenteretiro',3)
+                    ->where($movimientos.'.idtipomovimientointerno',6)
+                    ->where($movimientos.'.idresponsable','<>',0)
+                    ->where($movimientos.'.fecharegistro','>=',$fechacorte.' 00:00:00')
+                    ->where($movimientos.'.fecharegistro','<=',$fechacorte.' 23:59:59')
+                    ->where($movimientos.'.idtienda',$idagencia)
                     ->exists();
             }
         }
@@ -1387,63 +1389,65 @@ function validacionDiaria($idagencia){
     ];
     return $data;
 }
-function validacionArqueoCaja($idagencia,$fechacorte){
+function validacionArqueoCaja($idagencia,$fechacorte, $normal = false){
+    $movimientos = $normal ? 'movimientointernodinero' : 'cvmovimientointernodinero';
+    $asignaciones = $normal ? 'asignacioncapital' : 'cvasignacioncapital';
     $datenow = now()->format('Y-m-d');
 
-    $cvasignacioncapital_falta_recepcionar = DB::table('cvasignacioncapital')
-        ->where('cvasignacioncapital.idestadoeliminado',1)
-        ->where('cvasignacioncapital.idresponsable_recfinal', 0)
-        ->where('cvasignacioncapital.fecharegistro','<=',$fechacorte.' 23:59:59')
-        ->where('cvasignacioncapital.idtienda',$idagencia)
+    $cvasignacioncapital_falta_recepcionar = DB::table($asignaciones)
+        ->where($asignaciones.'.idestadoeliminado',1)
+        ->where($asignaciones.'.idresponsable_recfinal', 0)
+        ->where($asignaciones.'.fecharegistro','<=',$fechacorte.' 23:59:59')
+        ->where($asignaciones.'.idtienda',$idagencia)
         ->exists();
 
-    $aperturacaja_existe_dia = DB::table('cvmovimientointernodinero')
-        ->where('cvmovimientointernodinero.idestadoeliminado',1)
-        ->where('cvmovimientointernodinero.idfuenteretiro',1)
-        ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-        ->where('cvmovimientointernodinero.idresponsable','<>',0)
-        ->where('cvmovimientointernodinero.fecharegistro','>=',$fechacorte.' 00:00:00')
-        ->where('cvmovimientointernodinero.fecharegistro','<=',$fechacorte.' 23:59:59')
-        ->where('cvmovimientointernodinero.idtienda',$idagencia)
+    $aperturacaja_existe_dia = DB::table($movimientos)
+        ->where($movimientos.'.idestadoeliminado',1)
+        ->where($movimientos.'.idfuenteretiro',1)
+        ->where($movimientos.'.idtipomovimientointerno',6)
+        ->where($movimientos.'.idresponsable','<>',0)
+        ->where($movimientos.'.fecharegistro','>=',$fechacorte.' 00:00:00')
+        ->where($movimientos.'.fecharegistro','<=',$fechacorte.' 23:59:59')
+        ->where($movimientos.'.idtienda',$idagencia)
         ->exists();
-    $aperturacaja_falta_confirmar = DB::table('cvmovimientointernodinero')
-        ->where('cvmovimientointernodinero.idestadoeliminado',1)
-        ->where('cvmovimientointernodinero.idfuenteretiro',1)
-        ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-        ->where('cvmovimientointernodinero.idresponsable', 0)
-        ->where('cvmovimientointernodinero.fecharegistro','<=',$fechacorte.' 23:59:59')
-        ->where('cvmovimientointernodinero.idtienda',$idagencia)
+    $aperturacaja_falta_confirmar = DB::table($movimientos)
+        ->where($movimientos.'.idestadoeliminado',1)
+        ->where($movimientos.'.idfuenteretiro',1)
+        ->where($movimientos.'.idtipomovimientointerno',6)
+        ->where($movimientos.'.idresponsable', 0)
+        ->where($movimientos.'.fecharegistro','<=',$fechacorte.' 23:59:59')
+        ->where($movimientos.'.idtienda',$idagencia)
         ->exists();
-    $cierrecaja_falta_confirmar = DB::table('cvmovimientointernodinero')
-        ->where('cvmovimientointernodinero.idestadoeliminado',1)
-        ->where('cvmovimientointernodinero.idfuenteretiro',3)
-        ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-        ->where('cvmovimientointernodinero.idresponsable', 0)
-        ->where('cvmovimientointernodinero.fecharegistro','<=',$fechacorte.' 23:59:59')
-        ->where('cvmovimientointernodinero.idtienda',$idagencia)
+    $cierrecaja_falta_confirmar = DB::table($movimientos)
+        ->where($movimientos.'.idestadoeliminado',1)
+        ->where($movimientos.'.idfuenteretiro',3)
+        ->where($movimientos.'.idtipomovimientointerno',6)
+        ->where($movimientos.'.idresponsable', 0)
+        ->where($movimientos.'.fecharegistro','<=',$fechacorte.' 23:59:59')
+        ->where($movimientos.'.idtienda',$idagencia)
         ->exists();
 
-    // $ret_caja_reservacf_total = DB::table('cvmovimientointernodinero')
-    //     ->where('cvmovimientointernodinero.idestadoeliminado',1)
-    //     ->where('cvmovimientointernodinero.idfuenteretiro',8)
-    //     ->where('cvmovimientointernodinero.idtipomovimientointerno',5)
+    // $ret_caja_reservacf_total = DB::table($movimientos)
+    //     ->where($movimientos.'.idestadoeliminado',1)
+    //     ->where($movimientos.'.idfuenteretiro',8)
+    //     ->where($movimientos.'.idtipomovimientointerno',5)
     //     ->where($where)
-    //     ->sum('cvmovimientointernodinero.monto');
+    //     ->sum($movimientos.'.monto');
     
-    // $dep_caja_reservacf_total = DB::table('cvmovimientointernodinero')
-    //     ->where('cvmovimientointernodinero.idestadoeliminado',1)
-    //     ->where('cvmovimientointernodinero.idfuenteretiro',1)
-    //     ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-    //     ->where('cvmovimientointernodinero.idresponsable','<>',0)
+    // $dep_caja_reservacf_total = DB::table($movimientos)
+    //     ->where($movimientos.'.idestadoeliminado',1)
+    //     ->where($movimientos.'.idfuenteretiro',1)
+    //     ->where($movimientos.'.idtipomovimientointerno',6)
+    //     ->where($movimientos.'.idresponsable','<>',0)
     //     ->where($where)
-    //     ->sum('cvmovimientointernodinero.monto');
-    // $dep_reservacf_caja_total = DB::table('cvmovimientointernodinero')
-    //     ->where('cvmovimientointernodinero.idestadoeliminado',1)
-    //     ->where('cvmovimientointernodinero.idfuenteretiro',3)
-    //     ->where('cvmovimientointernodinero.idtipomovimientointerno',6)
-    //     ->where('cvmovimientointernodinero.idresponsable','<>',0)
+    //     ->sum($movimientos.'.monto');
+    // $dep_reservacf_caja_total = DB::table($movimientos)
+    //     ->where($movimientos.'.idestadoeliminado',1)
+    //     ->where($movimientos.'.idfuenteretiro',3)
+    //     ->where($movimientos.'.idtipomovimientointerno',6)
+    //     ->where($movimientos.'.idresponsable','<>',0)
     //     ->where($where)
-    //     ->sum('cvmovimientointernodinero.monto');
+    //     ->sum($movimientos.'.monto');
 
     $data = [
         'cvasignacioncapital_falta_recepcionar' => $cvasignacioncapital_falta_recepcionar,

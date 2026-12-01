@@ -363,6 +363,8 @@ class ReporteconsolidadoopecajaController extends Controller
             $agencias = DB::table('tienda')->get();
             $agencia = DB::table('tienda')->whereId($request->idagencia)->first();
             $consolidadooperaciones = consolidadooperaciones($tienda,$request->idagencia,$request->corte);
+            $validacionArqueoCaja = validacionArqueoCaja($request->idagencia, $request->corte, true);
+            $validacionDiaria = validacionDiaria($request->idagencia, true);
             $arqueocaja = DB::table('arqueocaja')->where('idagencia',$request->idagencia)->where('corte',$request->corte)->first();
             $resposanble = DB::table('users')->where('id',$arqueocaja?$arqueocaja->idresponsable:0)->first();
             return view(sistema_view().'/reporteconsolidadoopecaja/arqueocaja',[
@@ -371,6 +373,8 @@ class ReporteconsolidadoopecajaController extends Controller
                 'agencia' => $agencia,
                 'corte' => $request->corte,
                 'consolidadooperaciones' => $consolidadooperaciones,
+                'validacionArqueoCaja' => $validacionArqueoCaja,
+                'validacionDiaria' => $validacionDiaria,
                 'arqueocaja' => $arqueocaja,
                 'resposanble' => $resposanble,
             ]);

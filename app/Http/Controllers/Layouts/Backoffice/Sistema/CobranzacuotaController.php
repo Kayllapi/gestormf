@@ -17,12 +17,12 @@ class CobranzacuotaController extends Controller
     private function mensajeCajaPendiente($idagencia): ?string
     {
         $validacion = validacionDiaria($idagencia, true);
-        if ($validacion['arqueocaja'] && $validacion['cierre_caja']) {
-            return null;
+        if (!$validacion['arqueocaja'] || !$validacion['cierre_caja']) {
+            $fecha = Carbon::parse($validacion['fechacorte'])->format('d-m-Y');
+            return (!$validacion['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ').$fecha.'!!';
         }
 
-        $fecha = Carbon::parse($validacion['fechacorte'])->format('d-m-Y');
-        return (!$validacion['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ').$fecha.'!!';
+        return $validacion['apertura_hoy'] ? null : 'Falta aperturar caja.';
     }
 
     private function filtrarCarteraAsesor($query, bool $soloCastigados)

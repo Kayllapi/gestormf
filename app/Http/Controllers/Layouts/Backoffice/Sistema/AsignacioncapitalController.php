@@ -120,6 +120,9 @@ class AsignacioncapitalController extends Controller
                 $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
             }
+            if (!$validacionDiaria['apertura_hoy']) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta aperturar caja.']);
+            }
 
             $rules = [
                 'idagencia' => 'required', 
@@ -217,6 +220,9 @@ class AsignacioncapitalController extends Controller
                 $fecha = Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y');
                 $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
+            }
+            if (!$validacionDiaria['apertura_hoy']) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta aperturar caja.']);
             }
 
             

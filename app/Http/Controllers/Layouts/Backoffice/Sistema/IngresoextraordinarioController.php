@@ -60,6 +60,9 @@ class IngresoextraordinarioController extends Controller
                 $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
             }
+            if (!$validacionDiaria['apertura_hoy']) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta aperturar caja.']);
+            }
 
             $rules = [
                 'sustento_comprobante' => 'required',

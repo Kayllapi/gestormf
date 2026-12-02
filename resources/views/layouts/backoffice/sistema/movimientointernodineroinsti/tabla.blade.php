@@ -43,11 +43,17 @@
           </div>
   </div>
   <div class="row">
-    @if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'])
+    @if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'] || !$validacionDiaria['apertura_hoy'])
       <div class="modal-body" style="position: absolute; z-index: 100;">
         <div class="alert bg-danger" style="height: 110px;">
           <br><i class="fa fa-warning" style="font-size: 35px;"></i><br>
-          <b>{{ !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ' }}{{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!</b>
+          <b>@if (!$validacionDiaria['arqueocaja'])
+            Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+          @elseif (!$validacionDiaria['cierre_caja'])
+            Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+          @else
+            Falta aperturar caja.
+          @endif</b>
         </div>
       </div>
     @endif

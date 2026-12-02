@@ -1383,6 +1383,13 @@ function validacionDiaria($idagencia, $normal = false){
 
     $data = [
         'aperturacaja_existe_ultima' => $aperturacaja_existe_ultima,
+        'apertura_hoy' => !$normal || DB::table('movimientointernodinero')
+            ->where('idtienda', $idagencia)
+            ->where('idtipomovimientointerno', 5)
+            ->where('idfuenteretiro', 6)
+            ->where('idestadoeliminado', 1)
+            ->whereBetween('fecharegistro', [now()->startOfDay(), now()->endOfDay()])
+            ->exists(),
         'arqueocaja' => $arqueocaja,
         'cierre_caja' => $cierre_caja,
         'fechacorte' => $fechacorte,

@@ -477,6 +477,9 @@ class DesembolsoController extends Controller
                 $mensaje = !$validacionDiaria['arqueocaja'] ? 'Falta arquear caja ' : 'Falta cerrar caja ';
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => $mensaje.$fecha.'!!']);
             }
+            if (!$validacionDiaria['apertura_hoy']) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Falta aperturar caja.']);
+            }
 
             $propuesta = DB::table('credito')->where('id', $id)->first();
             if ($propuesta && ($propuesta->es_refinanciamiento_castigado ?? false)) {

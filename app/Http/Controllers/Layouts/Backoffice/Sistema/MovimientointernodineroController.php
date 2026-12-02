@@ -34,7 +34,9 @@ class MovimientointernodineroController extends Controller
         }
         $fecha = Carbon::parse($apertura->fecharegistro);
         $cerrada = DB::table('movimientointernodinero')->where('idtienda', $idtienda)
-            ->where('idtipomovimientointerno', 5)->where('idfuenteretiro', 8)
+            ->where('idtipomovimientointerno', 6)->where('idfuenteretiro', 3)
+            ->where('idresponsable', '<>', 0)
+            ->where('idresponsable', '<>', 0)
             ->where('idestadoeliminado', 1)
             ->whereBetween('fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])->exists();
         return $cerrada ? null : $fecha->toDateString();

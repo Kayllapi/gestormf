@@ -201,7 +201,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="4">C. SS/Desgrav., Cargo</td>
+              <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
               <td></td>
               <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_desgravcargo']}}</td>
               <td></td>
@@ -212,7 +212,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="4">Tenen. CxC, Ic, IM. </td>
+              <td colspan="4">P. Cust., CxC, IC, IM.</td>
               <td></td>
               <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_tenencxc']}}</td>
               <td></td>
@@ -255,7 +255,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="4">C. SS/Desgrav., Cargo</td>
+              <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
               <td></td>
               <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_desgravcargo']}}</td>
               <td></td>
@@ -266,7 +266,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="4">Tenen. CxC, Ic, IM. </td>
+              <td colspan="4">P. Cust., CxC, IC, IM. </td>
               <td></td>
               <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_tenencxc']}}</td>
               <td></td>
@@ -477,7 +477,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="4">C. SS/Desgrav., Cargo</td>
+              <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco_desgravcargo'] }}</td>
               <td></td>
@@ -488,7 +488,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td colspan="4">Tenen. CxC, Ic, IM. </td>
+              <td colspan="4">P. Cust., CxC, IC, IM. </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco_tenencxc'] }}</td>
               <td></td>

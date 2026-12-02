@@ -1452,7 +1452,14 @@ class CvmovimientointernodineroController extends Controller
                 ]);
             }
 
-            $data = DB::table('cvmovimientointernodinero')->whereId($id)->first();
+            return DB::transaction(function () use ($id, $idtienda, $request) {
+            $data = DB::table('cvmovimientointernodinero')
+                ->where('id', $id)->where('idtienda', $idtienda)
+                ->where('idtipomovimientointerno', 6)->where('idestadoeliminado', 1)
+                ->where('idresponsable', 0)->lockForUpdate()->first();
+            if (!$data || !in_array((int) $data->idfuenteretiro, [1, 3], true)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El depósito no está pendiente de confirmación.']);
+            }
             if ($data->idfuenteretiro == 1 && $data->idtipomovimientointerno == 6) { // cuando aperturan caja
                 DB::table('cvmovimientointernodinero')->whereId($id)->update([
                     'idresponsable' => $request->idresponsable,
@@ -1462,8 +1469,15 @@ class CvmovimientointernodineroController extends Controller
                 // congelando resultado
                 $arqueo = DB::table('cvarqueocaja')
                     ->where('idcvmovimientointernodinero_cierre', 0)
+                    ->where('idagencia', $data->idtienda)
+                    ->where('corte', Carbon::parse($data->fecharegistro)->toDateString())
+                    ->lockForUpdate()
                     ->orderByDesc('id')
                     ->first();
+
+                if (!$arqueo) {
+                    return response()->json(['resultado' => 'ERROR', 'mensaje' => 'No existe un arqueo pendiente para la agencia y fecha del cierre.']);
+                }
 
                 $resultado_congelado = 0;
                 if ($arqueo) {
@@ -1585,6 +1599,7 @@ class CvmovimientointernodineroController extends Controller
               'resultado' => 'CORRECTO',
               'mensaje'   => 'Se ha validado correctamente.'
             ]);
+            });
         }
         elseif($request->input('view') == 'valid_reporte_retiro'){
             $rules = [

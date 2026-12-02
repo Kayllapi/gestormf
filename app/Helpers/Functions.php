@@ -1307,25 +1307,14 @@ function cvarqueocaja($idagencia){
     return $arqueocaja;
 }
 function updatearqueocaja($id){
-    $arqueocaja = DB::table('cvarqueocaja')->where('id',$id)->first();
-    DB::table('cvasignacioncapital')->where('idcvarqueocaja_cierre',0)->update([
-        'idcvarqueocaja_cierre' => $arqueocaja->id,
-    ]);
-    DB::table('cvcompra')->where('idcvarqueocaja_cierre',0)->update([
-        'idcvarqueocaja_cierre' => $arqueocaja->id,
-    ]);
-    DB::table('cvventa')->where('idcvarqueocaja_cierre',0)->update([
-        'idcvarqueocaja_cierre' => $arqueocaja->id,
-    ]);
-    DB::table('cvgastoadministrativooperativo')->where('idcvarqueocaja_cierre',0)->update([
-        'idcvarqueocaja_cierre' => $arqueocaja->id,
-    ]);
-    DB::table('cvingresoextraordinario')->where('idcvarqueocaja_cierre',0)->update([
-        'idcvarqueocaja_cierre' => $arqueocaja->id,
-    ]);
-    DB::table('cvmovimientointernodinero')->where('idcvarqueocaja_cierre',0)->update([
-        'idcvarqueocaja_cierre' => $arqueocaja->id,
-    ]);
+    $arqueocaja = DB::table('cvarqueocaja')->where('id', $id)->firstOrFail();
+    foreach (['cvasignacioncapital', 'cvcompra', 'cvventa', 'cvgastoadministrativooperativo', 'cvingresoextraordinario', 'cvmovimientointernodinero'] as $tabla) {
+        DB::table($tabla)
+            ->where('idcvarqueocaja_cierre', 0)
+            ->where('idtienda', $arqueocaja->idagencia)
+            ->where('fecharegistro', '<=', $arqueocaja->corte.' 23:59:59')
+            ->update(['idcvarqueocaja_cierre' => $arqueocaja->id]);
+    }
 }
 function cvcierre($idagencia){
     $datenow = now()->format('Y-m-d');
@@ -1385,9 +1374,10 @@ function validacionDiaria($idagencia, $normal = false){
         'aperturacaja_existe_ultima' => $aperturacaja_existe_ultima,
         'apertura_hoy' => !$normal || DB::table('movimientointernodinero')
             ->where('idtienda', $idagencia)
-            ->where('idtipomovimientointerno', 5)
-            ->where('idfuenteretiro', 6)
+            ->where('idtipomovimientointerno', 6)
+            ->where('idfuenteretiro', 1)
             ->where('idestadoeliminado', 1)
+            ->where('idresponsable', '<>', 0)
             ->whereBetween('fecharegistro', [now()->startOfDay(), now()->endOfDay()])
             ->exists(),
         'arqueocaja' => $arqueocaja,

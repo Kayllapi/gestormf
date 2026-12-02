@@ -17,9 +17,10 @@ class MovimientointernodineroController extends Controller
         $fecha = $fecha ? Carbon::parse($fecha) : now();
         return DB::table('movimientointernodinero')
             ->where('idtienda', $idtienda)
-            ->where('idtipomovimientointerno', 5)
-            ->where('idfuenteretiro', 6)
+            ->where('idtipomovimientointerno', 6)
+            ->where('idfuenteretiro', 1)
             ->where('idestadoeliminado', 1)
+            ->where('idresponsable', '<>', 0)
             ->whereBetween('fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])
             ->exists();
     }
@@ -35,7 +36,6 @@ class MovimientointernodineroController extends Controller
         $fecha = Carbon::parse($apertura->fecharegistro);
         $cerrada = DB::table('movimientointernodinero')->where('idtienda', $idtienda)
             ->where('idtipomovimientointerno', 6)->where('idfuenteretiro', 3)
-            ->where('idresponsable', '<>', 0)
             ->where('idresponsable', '<>', 0)
             ->where('idestadoeliminado', 1)
             ->whereBetween('fecharegistro', [$fecha->copy()->startOfDay(), $fecha->copy()->endOfDay()])->exists();
@@ -1357,10 +1357,26 @@ class MovimientointernodineroController extends Controller
                 ]);
             }
           
-            DB::table('movimientointernodinero')->whereId($id)->update([
-                'idresponsable' => $request->idresponsable,
-                'idresponsable_permiso' => $request->idresponsable_permiso,
-            ]);
+            $deposito = DB::table('movimientointernodinero')
+                ->where('id', $id)->where('idtienda', $idtienda)
+                ->where('idtipomovimientointerno', 6)->where('idestadoeliminado', 1)
+                ->where('idresponsable', 0)->first();
+            if (!$deposito || !in_array((int) $deposito->idfuenteretiro, [1, 3], true)) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El depósito no está pendiente de confirmación.']);
+            }
+            if ((int) $deposito->idfuenteretiro === 3 && !$this->cajaArqueada($deposito->idtienda, Carbon::parse($deposito->fecharegistro)->toDateString())) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'No existe un arqueo para la agencia y fecha del cierre.']);
+            }
+
+            $confirmado = DB::table('movimientointernodinero')->whereId($id)
+                ->where('idtienda', $idtienda)->where('idestadoeliminado', 1)->where('idresponsable', 0)
+                ->update([
+                    'idresponsable' => $request->idresponsable,
+                    'idresponsable_permiso' => $request->idresponsable_permiso,
+                ]);
+            if (!$confirmado) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El depósito no está pendiente de confirmación.']);
+            }
           
             return response()->json([
               'resultado' => 'CORRECTO',

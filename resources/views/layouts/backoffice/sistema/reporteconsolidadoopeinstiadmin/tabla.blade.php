@@ -31,8 +31,11 @@
                                 </div>
                               </div>
                             </div>  
-                            <div class="col-sm-12 col-md-1">
+                            <div class="col-sm-12 col-md-2">
                                 <button type="button" class="btn btn-success" onclick="verpdf()"><i class="fa-solid fa-search"></i> FILTRAR</button>
+                            </div>
+                            <div class="col-sm-12 col-md-3" style="text-align: right;">
+                                <button type="button" class="btn btn-primary" onclick="arqueocaja()">ARQUEO DE CAJA</button>
                             </div>
                         </div>
                     </div>
@@ -80,6 +83,12 @@
             + '#zoom=100'
         );
     }, 100);
+  }
+  function arqueocaja(){
+    let corte = $('#corte').val();
+    let idagencia = $('#idagencia').val();
+    let url = "{{ url('backoffice/'.$tienda->id) }}/reporteconsolidadoopecaja/0/edit?view=arqueocaja&corte="+encodeURIComponent(corte)+"&idagencia="+encodeURIComponent(idagencia);
+    modal({ route: url });
   }
 </script>  
 

@@ -979,6 +979,20 @@
             <tr>
               <td></td>
               <td></td>
+              <td colspan="4" style="text-align:left;">Resultado:</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['resultado']}}</b></td>
+              <td></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->resultado:'0.00'}}</b></td>
+            </tr>
+            <tr>
+              <td colspan="11"></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
               <td colspan="4" style="border-bottom: 2px solid #000;"></td>
               <td colspan="2" style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;"></td>
@@ -1038,15 +1052,15 @@
             </tr>
           </table>
           @if($data_actual)
-          <br><br><br>
-          <?php $resposanble = DB::table('users')->where('id',$data_actual->idresponsable_registro)->first(); ?>
-          <?php $permiso = DB::table('permiso')->where('id',$data_actual->idresponsable_registro_idpermiso)->first(); ?>
+          <br><br>
+          <?php $resposanble = DB::table('users')->where('id',$data_actual->idresponsable)->first(); ?>
+          <?php $permiso = DB::table('permiso')->where('id',$data_actual->idresponsable_permiso)->first(); ?>
           <table class="tabla_informativa" style="text-align:center;margin-left:560px;">
               <tr>
                   <td>______________________________<br>
-                    {{ strtoupper($permiso->nombre) }}<br>
-                    {{ strtoupper($resposanble->nombrecompleto) }}<br>
-                    {{ strtoupper($resposanble->codigo) }}
+                    {{ strtoupper($permiso->nombre ?? '') }}<br>
+                    {{ strtoupper($resposanble->nombrecompleto ?? '') }}<br>
+                    {{ strtoupper($resposanble->codigo ?? '') }}
                   </td>
               </tr>
           </table> 

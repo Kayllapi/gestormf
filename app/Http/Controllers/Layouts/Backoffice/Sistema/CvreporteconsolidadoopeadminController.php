@@ -76,9 +76,24 @@ class CvreporteconsolidadoopeadminController extends Controller
                 $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
             }
 
-            $data_actual = DB::table('cvmovimientointernodinero')
-                ->where('idtienda',$idtienda)
-                ->where('idfuenteretiro',6)
+            $data_actual = DB::table('cvmovimientointernodinero as apertura')
+                ->where('apertura.idtienda', $request->idagencia)
+                ->where('apertura.idtipomovimientointerno', 5)
+                ->where('apertura.idfuenteretiro', 6)
+                ->where('apertura.idestadoeliminado', 1)
+                ->whereBetween('apertura.fecharegistro', [$request->corte.' 00:00:00', $request->corte.' 23:59:59'])
+                ->whereExists(function ($query) use ($request) {
+                    $query->selectRaw('1')
+                        ->from('cvmovimientointernodinero as deposito')
+                        ->whereColumn('deposito.idcvmovimientointernodinero', 'apertura.id')
+                        ->whereColumn('deposito.idtienda', 'apertura.idtienda')
+                        ->where('deposito.idtipomovimientointerno', 6)
+                        ->where('deposito.idfuenteretiro', 1)
+                        ->where('deposito.idestadoeliminado', 1)
+                        ->where('deposito.idresponsable', '<>', 0)
+                        ->whereBetween('deposito.fecharegistro', [$request->corte.' 00:00:00', $request->corte.' 23:59:59']);
+                })
+                ->select('apertura.*')
                 ->first();
 
             $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopeadmin/pdf_reporte', compact(

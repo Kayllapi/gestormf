@@ -749,9 +749,9 @@
           <table class="tabla_informativa" style="text-align:center;margin-left:560px; margin-top:-2px;">
               <tr>
                   <td>______________________________<br>
-                    {{ strtoupper($permiso->nombre) }}<br>
-                    {{ strtoupper($resposanble->nombrecompleto) }}<br>
-                    {{ strtoupper($resposanble->codigo) }}
+                    {{ strtoupper($permiso->nombre ?? '') }}<br>
+                    {{ strtoupper($resposanble->nombrecompleto ?? '') }}<br>
+                    {{ strtoupper($resposanble->codigo ?? '') }}
                   </td>
               </tr>
           </table> 

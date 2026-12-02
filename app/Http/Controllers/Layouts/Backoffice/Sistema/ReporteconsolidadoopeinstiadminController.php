@@ -76,9 +76,12 @@ class ReporteconsolidadoopeinstiadminController extends Controller
                 $co_anterior = (object) \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
             }
 
-          $data_actual = DB::table('arqueocaja')
-              ->where('idagencia',$request->idagencia)
-              ->where('corte',$request->corte)
+          $data_actual = DB::table('movimientointernodinero')
+              ->where('idtienda', $request->idagencia)
+              ->where('idtipomovimientointerno', 5)
+              ->where('idfuenteretiro', 6)
+              ->where('idestadoeliminado', 1)
+              ->whereBetween('fecharegistro', [$request->corte.' 00:00:00', $request->corte.' 23:59:59'])
               ->first();
           $html = view(sistema_view().'/reporteconsolidadoopeinstiadmin/pdf_reporte',[
               'co_actual' => $co_actual,

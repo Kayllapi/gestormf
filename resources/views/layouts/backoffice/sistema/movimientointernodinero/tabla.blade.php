@@ -331,6 +331,7 @@
     pagina({ route:"{{url('backoffice/'.$tienda->id.'/movimientointernodinero/create?view=registrar_retiro3')}}", result:'#form-result-giro_retiro3'});
   }
   function show_data_retiro3(e) {
+    load_nuevo_movimientointernodinero_deposito3();
     let id = $(e).attr('data-valor-columna');
     $('tr.selected').removeClass('selected');
     $(e).addClass('selected');
@@ -357,6 +358,7 @@
     pagina({ route:"{{url('backoffice/'.$tienda->id.'/movimientointernodinero/create?view=registrar_deposito3')}}", result:'#form-result-giro_deposito3'});
   }
   function show_data_deposito3(e) {
+    load_nuevo_movimientointernodinero_retiro3();
     let id = $(e).attr('data-valor-columna');
     $('tr.selected').removeClass('selected');
     $(e).addClass('selected');

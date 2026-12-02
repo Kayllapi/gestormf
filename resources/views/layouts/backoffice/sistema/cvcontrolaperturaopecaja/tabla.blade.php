@@ -102,7 +102,7 @@
         modal({ route:"{{ url('backoffice/'.$tienda->id) }}/cvcontrolaperturaopecaja/0/edit?view=cierre&fecha_corte="+fecha_corte,  size: 'modal-sm' });
     }
    function reporte(){
-      let url = "{{ url('backoffice/'.$tienda->id) }}/cvcontrolaperturaopecaja/0/edit?view=reporte";
+      let url = "{{ url('backoffice/'.$tienda->id) }}/cvcontrolaperturaopecaja/0/edit?view=reporte&fecha_corte_reporte="+encodeURIComponent($('#fecha_corte').val());
       modal({ route: url,size:'modal-fullscreen' })
    }
 </script>  

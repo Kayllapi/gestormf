@@ -39,11 +39,8 @@ class CvcontrolaperturaopecajaController extends Controller
     {
     }
 
-    public function show(Request $request, $idtienda, $id)
+    private function tablaControlCaja($fecha)
     {
-
-        if($id == 'showtable'){
-
           $tiendas = DB::table('tienda')
               ->orderBy('tienda.id','asc')
               ->get();
@@ -77,8 +74,8 @@ class CvcontrolaperturaopecajaController extends Controller
                   ->where('cvmovimientointernodinero.idestadoeliminado',1)
                   ->where('cvmovimientointernodinero.idfuenteretiro',6)
                   ->where('cvmovimientointernodinero.idtipomovimientointerno',5)
-                  ->where('cvmovimientointernodinero.fecharegistro','>=',$request->fecha.' 00:00:00')
-                  ->where('cvmovimientointernodinero.fecharegistro','<=',$request->fecha.' 23:59:59')
+                  ->where('cvmovimientointernodinero.fecharegistro','>=',$fecha.' 00:00:00')
+                  ->where('cvmovimientointernodinero.fecharegistro','<=',$fecha.' 23:59:59')
                   ->where('cvmovimientointernodinero.idtienda',$value->id)
                   ->first();
             
@@ -93,7 +90,7 @@ class CvcontrolaperturaopecajaController extends Controller
             
               $arqueocaja = DB::table('cvarqueocaja')
                   ->where('idagencia',$value->id)
-                  ->where('corte',$request->fecha)
+                  ->where('corte',$fecha)
                   ->first();
             
               $efectivo_arqueocaja = 0;
@@ -108,8 +105,8 @@ class CvcontrolaperturaopecajaController extends Controller
                   ->where('cvmovimientointernodinero.idestadoeliminado',1)
                   ->where('cvmovimientointernodinero.idfuenteretiro',8)
                   ->where('cvmovimientointernodinero.idtipomovimientointerno',5)
-                  ->where('cvmovimientointernodinero.fecharegistro','>=',$request->fecha.' 00:00:00')
-                  ->where('cvmovimientointernodinero.fecharegistro','<=',$request->fecha.' 23:59:59')
+                  ->where('cvmovimientointernodinero.fecharegistro','>=',$fecha.' 00:00:00')
+                  ->where('cvmovimientointernodinero.fecharegistro','<=',$fecha.' 23:59:59')
                   ->where('cvmovimientointernodinero.idtienda',$value->id)
                   ->select(
                       'cvmovimientointernodinero.*',
@@ -144,7 +141,7 @@ class CvcontrolaperturaopecajaController extends Controller
             
               $html .= '<tr id="show_data_select" idtienda="{$value->id}">
                             <td style="text-align:center;">'.$i.'</td>
-                            <td>'.$value->nombreagencia.'</td>
+                            <td>'.e($value->nombreagencia).'</td>
                             <td>'.$estado_apertura.'</td>
                             <td style="text-align:right;">'.number_format($efectivo_apertura,2,'.','').'</td>
                             <td style="text-align:center;">'.$fechahora_apertura.'</td>
@@ -152,8 +149,8 @@ class CvcontrolaperturaopecajaController extends Controller
                             <td style="text-align:center;">'.$fechahora_arqueocaja.'</td>
                             <td style="background-color: '.$color.'">'.$estado_cierre.'</td>
                             <td style="text-align:center;">'.$fechahora_cierre.'</td>
-                            <td>'.$responsable_cierre.'</td>
-                            <td>'.$usuario_cierre.'</td>
+                            <td>'.e($responsable_cierre).'</td>
+                            <td>'.e($usuario_cierre).'</td>
                         </tr>';
              $i++;     
           }
@@ -162,6 +159,16 @@ class CvcontrolaperturaopecajaController extends Controller
           }
               $html .= '</tbody>
             </table>';
+
+        return $html;
+    }
+
+    public function show(Request $request, $idtienda, $id)
+    {
+
+        if($id == 'showtable'){
+
+          $html = $this->tablaControlCaja($request->fecha);
 
             $cierre_insitucional = DB::table('cvcierre_insitucional')
                 ->where('cvcierre_insitucional.fechacorte',$request->fecha)
@@ -304,6 +311,7 @@ class CvcontrolaperturaopecajaController extends Controller
             $pdf = PDF::loadView(sistema_view().'/cvcontrolaperturaopecaja/reporte_pdf',[
                 'tienda' => $tienda,
                 'fecha_corte' => $request->fecha_corte_reporte,
+                'tabla_control' => $this->tablaControlCaja($request->fecha_corte_reporte),
                 'cierre_insitucional' => $cierre_insitucional,
             ]); 
             $pdf->setPaper('A4', 'landscape');

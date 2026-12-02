@@ -18,6 +18,8 @@ class MasterController extends Controller
         abort_unless($permiso, 403, 'No tiene un cargo asignado.');
         $idtienda = $permiso->idtienda;
 
+        \App\Services\VencimientoOperacionesDiarias::aplicar();
+
         // Validación automática al abrir el sistema: los clientes con atraso mayor a 120 días
         // (clasificación PÉRDIDA) pasan a lista negra.
         \App\Services\CastigoCredito::actualizarListaNegra((int) $idtienda, Auth::user()->id);

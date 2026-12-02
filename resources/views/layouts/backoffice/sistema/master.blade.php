@@ -733,9 +733,31 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
           document.addEventListener(evt, function(){ ultimaActividad = Date.now(); }, {passive:true});
       });
 
+      var cerrandoSesionPorInactividad = false;
+      var urlLogin = @json(url('/login'));
+
+      function irAlLogin() {
+          window.location.replace(urlLogin);
+      }
+
+      $(document).ajaxError(function(event, xhr) {
+          if (xhr.status === 401 || xhr.status === 419) {
+              irAlLogin();
+          }
+      });
+
       setInterval(function(){
-          if (Date.now() - ultimaActividad >= timeLimit * 60000) {
-              document.getElementById('logout-form-sistema').submit();
+          if (!cerrandoSesionPorInactividad && Date.now() - ultimaActividad >= timeLimit * 60000) {
+              cerrandoSesionPorInactividad = true;
+              var formulario = $('#logout-form-sistema');
+              $.ajax({
+                  url: formulario.attr('action'),
+                  method: 'POST',
+                  data: formulario.serialize(),
+                  global: false,
+                  timeout: 10000,
+                  complete: irAlLogin
+              });
           }
       }, 15000);
          /* fechaactual();

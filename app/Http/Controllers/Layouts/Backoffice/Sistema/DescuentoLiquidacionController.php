@@ -461,12 +461,14 @@ class DescuentoLiquidacionController extends Controller
           
         }
         else if($id == 'show_descuentodecuotas'){
+            \App\Services\VencimientoOperacionesDiarias::aplicar();
             $where = [];
             //if($request->idestado==1){
                 $where[] = ['credito_descuentocuota.idestadocredito_descuentocuota',1];
             //}
           $credito_descuentocuotas = DB::table('credito_descuentocuota')
                 ->where('credito_descuentocuota.idcredito',$request->idcredito)
+                ->where('credito_descuentocuota.fecharegistro', '>=', Carbon::today())
                 ->where($where)
                 ->orderBy('credito_descuentocuota.numerocuota','asc')
                 ->get();
@@ -502,11 +504,6 @@ class DescuentoLiquidacionController extends Controller
           $i = 1;
           
           foreach($credito_descuentocuotas as $value){
-                if (Carbon::parse($value->fecharegistro)->lt(Carbon::today())) {
-                    DB::table('credito_descuentocuota')
-                        ->where('id', $value->id)
-                        ->delete();
-                } else {
                     $fecharegistro = date_format(date_create($value->fecharegistro),'d-m-Y H:i:s A');
                     $html .= "<tr data-valor-columna='{$value->id}' onclick='show_select_descuentodecuotas(this)'>
                                     <td style='text-align:center'>{$fecharegistro}</td>
@@ -530,7 +527,6 @@ class DescuentoLiquidacionController extends Controller
                     $total_compensatorio = $total_compensatorio+$value->compensatorio;
                     $total_total = $total_total+$value->total;
                     $i = $i+1;
-                }
           }
           $html .= '</tbody>
               <thead>

@@ -355,7 +355,7 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
         <script src="https://cdn.datatables.net/select/1.3.3/js/dataTables.select.min.js"></script>
         <script src="https://cdn.datatables.net/keytable/2.6.4/js/dataTables.keyTable.min.js"></script>
       
-        <script src="{{ url('public/nuevosistema/librerias/app/app.js') }}"></script>
+        <script src="{{ url('public/nuevosistema/librerias/app/app.js') }}?v={{ filemtime(public_path('nuevosistema/librerias/app/app.js')) }}"></script>
         <script src="{{ url('public/nuevosistema/librerias/app/scripts.js') }}"></script>
 
 

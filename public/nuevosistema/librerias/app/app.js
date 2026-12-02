@@ -410,6 +410,20 @@ function pagina(param) {
     });
 }	
 
+document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || event.isComposing) return;
+
+    var modalesVisibles = document.querySelectorAll('.modal.show');
+    var modalSuperior = modalesVisibles[modalesVisibles.length - 1];
+    if (!modalSuperior || !modalSuperior.querySelector('[data-cerrar-con-escape]')) return;
+
+    var instancia = bootstrap.Modal.getInstance(modalSuperior);
+    if (!instancia) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    instancia.hide();
+}, true);
+
 function modal(param) {
     // var key = $('.modal').length;
     var key = Date.now();
@@ -448,6 +462,7 @@ function modal(param) {
         },
         success:function(dato){
             $('#mx-modal-cuerpo'+key).html(dato);
+
             //plugins_popover();
             //plugins_mayuscula();
         }

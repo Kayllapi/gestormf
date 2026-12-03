@@ -291,6 +291,7 @@
     pagina({ route:"{{url('backoffice/'.$tienda->id.'/cvmovimientointernodinero/create?view=registrar_retiro1')}}", result:'#form-result-giro_retiro1'});
   }
   function show_data_retiro1(e) {
+    load_nuevo_movimientointernodinero_deposito1();
     let id = $(e).attr('data-valor-columna');
     $('tr.selected').removeClass('selected');
     $(e).addClass('selected');
@@ -317,6 +318,7 @@
     pagina({ route:"{{url('backoffice/'.$tienda->id.'/cvmovimientointernodinero/create?view=registrar_deposito1')}}", result:'#form-result-giro_deposito1'});
   }
   function show_data_deposito1(e) {
+    load_nuevo_movimientointernodinero_retiro1();
     let id = $(e).attr('data-valor-columna');
     $('tr.selected').removeClass('selected');
     $(e).addClass('selected');

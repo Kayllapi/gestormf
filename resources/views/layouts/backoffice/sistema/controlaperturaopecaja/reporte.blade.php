@@ -6,7 +6,7 @@
           <div class="row">
               <label for="fecha_inicio" class="col-sm-2 col-form-label">FECHA:</label>
               <div class="col-sm-3">
-                  <input type="date" class="form-control" value="{{now()->format('Y-m-d')}}" id="fecha_corte_reporte">
+                  <input type="date" class="form-control" value="{{ $fecha_corte ?: now()->format('Y-m-d') }}" id="fecha_corte_reporte">
               </div>
               <div class="col-sm-2">
                   <button type="button" class="btn btn-success" onclick="reporte_pdf()"><i class="fa-solid fa-search"></i> FILTRAR</button>
@@ -15,7 +15,7 @@
           <div class="col-sm-12">
             <div class="card">
             <iframe id="iframe_reporte" frameborder="0" width="100%" 
-        style="height: calc(100vh - 85px)"></iframe>
+        style="height: calc(100vh - 62px)"></iframe>
             </div>
           </div>
     </div>

@@ -85,6 +85,7 @@
         border:solid 1px #888888;    
       }
       
+      .table { width: 100%; }
       .table, .table th, .table td {
         border: 1px solid #888888;
         border-collapse: collapse;
@@ -93,9 +94,7 @@
       .table > thead > tr > th{
         background-color: #fff !important;color: #000 !important;text-align: center;
       }
-      .table > tbody > tr > td{
-        background-color: #fff !important;
-      }
+
       .subtable{
         padding-left:10px;
       }
@@ -121,70 +120,8 @@
           
               
             
-              <?php 
-      
-      
-          $cierre_insitucionaldetalle = DB::table('cierre_insitucionaldetalle')
-              ->join('cierre_insitucional','cierre_insitucional.id','cierre_insitucionaldetalle.idcierre_insitucional')
-              ->join('users as responsable','responsable.id','cierre_insitucionaldetalle.idresponsable')
-              ->join('tienda','tienda.id','cierre_insitucional.idtienda')
-              ->where('cierre_insitucional.fechacorte',$fecha_corte)
-              ->select(
-                  'cierre_insitucionaldetalle.*',
-                  'tienda.nombreagencia as nombreagencia',
-                  'responsable.nombrecompleto as nombrecompleto_responsable',
-                  'responsable.codigo as usuario_responsable',
-              )
-              ->orderBy('cierre_insitucionaldetalle.id','asc')
-              ->get();
-          
-          $html = '<table style="width:100%;border-bottom: 2px solid #000;">
-              <thead>
-                <tr>
-                  <td rowspan="2" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">N°</td>
-                  <td rowspan="2" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Agencia</td>
-                  <td colspan="3" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">APERTURA DE CAJA</td>
-                  <td colspan="2" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">ARQUEO DE CAJA</td>
-                  <td colspan="2" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">CIERRE DE CAJA</td>
-                  <td rowspan="2" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Administrador de Agencia  (A. y N.)</td>
-                  <td rowspan="2" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Usuario</td>
-                </tr>
-                <tr>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Estado</td>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Efectivo (S/.)</td>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Fecha y Hora</td>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Efectivo (S/.)</td>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Fecha y Hora</td>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Estado</td>
-                  <td style="border-bottom: 2px solid #000;text-align:center;font-weight: bold;">Fecha y Hora</td>
-                </tr>
-              </thead>
-              <tbody>';
-          $i = 1;
-          foreach($cierre_insitucionaldetalle as $value){
-
-              $html .= '<tr>
-                            <td style="text-align:center;">'.$i.'</td>
-                            <td>'.$value->nombreagencia.'</td>
-                            <td>'.$value->apertura_estado.'</td>
-                            <td style="text-align:right;">'.$value->apertura_efectivo.'</td>
-                            <td style="text-align:center;">'.date_format(date_create($value->apertura_fecha),"d/m/Y H:i:s A").'</td>
-                            <td style="text-align:right;">'.$value->arqueo_efectivo.'</td>
-                            <td style="text-align:center;">'.date_format(date_create($value->arqueo_fecha),"d/m/Y H:i:s A").'</td>
-                            <td>'.$value->cierre_estado.'</td>
-                            <td style="text-align:center;">'.date_format(date_create($value->cierre_fecha),"d/m/Y H:i:s A").'</td>
-                            <td>'.$value->nombrecompleto_responsable.'</td>
-                            <td>'.$value->usuario_responsable.'</td>
-                        </tr>';
-             $i++;     
-          }
-          if(count($cierre_insitucionaldetalle)==0){
-              $html.= '<tr><td colspan="11" style="text-align: center;font-weight: bold;">No hay ningún dato!!</td></tr>';
-          }
-              $html .= '</tbody>
-            </table><br>';
-            echo $html;
-          ?>
+          {!! $tabla_control !!}
+          <br>
           @if($cierre_insitucional)
            <?php
               $html1 = '<table style="margin-left:350px;">

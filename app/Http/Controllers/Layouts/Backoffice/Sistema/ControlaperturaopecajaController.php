@@ -17,100 +17,97 @@ class ControlaperturaopecajaController extends Controller
     }
     public function index(Request $request,$idtienda)
     {
-      
+
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
-      
+
         if($request->input('view') == 'tabla'){
-            
+
             $agencias = DB::table('tienda')->get();
-          
+
             return view(sistema_view().'/controlaperturaopecaja/tabla',[
               'tienda' => $tienda,
               'agencias' => $agencias,
             ]);
         }
-            
+
     }
-  
+
     public function create(Request $request,$idtienda)
     {
     }
-  
+
     public function store(Request $request, $idtienda)
     {
     }
 
-    public function show(Request $request, $idtienda, $id)
+    private function tablaControlCaja($fecha)
     {
-
-        if($id == 'showtable'){
-
           $tiendas = DB::table('tienda')
               ->orderBy('tienda.id','asc')
               ->get();
-          
-          $html = '<table class="table table-hover table-bordered" id="table-lista-credito">
+
+          $html = '<table class="table table-hover" id="table-lista-credito">
               <thead class="table-dark" style="position: sticky;top: 0;">
                 <tr>
-                  <td rowspan="2" style="text-align:center">N°</td>
-                  <td rowspan="2" style="text-align:center">Agencia</td>
-                  <td colspan="3" style="text-align:center">APERTURA DE CAJA</td>
-                  <td colspan="2" style="text-align:center">ARQUEO DE CAJA</td>
-                  <td colspan="2" style="text-align:center">CIERRE DE CAJA</td>
-                  <td rowspan="2" style="text-align:center">Administrador de Agencia  (A. y N.)</td>
-                  <td rowspan="2" style="text-align:center">Usuario</td>
+                  <td rowspan="2" style="text-align:center; font-weight: bold;">N°</td>
+                  <td rowspan="2" style="text-align:center; font-weight: bold;">Agencia</td>
+                  <td colspan="3" style="text-align:center; font-weight: bold;">APERTURA DE CAJA</td>
+                  <td colspan="2" style="text-align:center; font-weight: bold;">ARQUEO DE CAJA</td>
+                  <td colspan="4" style="text-align:center; font-weight: bold;">CIERRE DE CAJA</td>
                 </tr>
                 <tr>
-                  <td style="text-align:center">Estado</td>
-                  <td style="text-align:center">Efectivo (S/.)</td>
-                  <td style="text-align:center">Fecha y Hora</td>
-                  <td style="text-align:center">Efectivo (S/.)</td>
-                  <td style="text-align:center">Fecha y Hora</td>
-                  <td style="text-align:center">Estado</td>
-                  <td style="text-align:center">Fecha y Hora</td>
+                  <td style="text-align:center; font-weight: bold;">Estado</td>
+                  <td style="text-align:center; font-weight: bold;">Efectivo (S/.)</td>
+                  <td style="text-align:center; font-weight: bold;">Fecha y Hora</td>
+                  <td style="text-align:center; font-weight: bold;">Efectivo (S/.)</td>
+                  <td style="text-align:center; font-weight: bold;">Fecha y Hora</td>
+                  <td style="text-align:center; font-weight: bold;">Estado</td>
+                  <td style="text-align:center; font-weight: bold;">Fecha y Hora</td>
+                  <td style="text-align:center; font-weight: bold;">Administrador de Agencia  (A. y N.)</td>
+                  <td style="text-align:center; font-weight: bold;">Usuario</td>
                 </tr>
               </thead>
               <tbody>';
           $i = 1;
           foreach($tiendas as $value){
-            
+
               $ret_reservacf_caja_total = DB::table('movimientointernodinero')
                   ->where('movimientointernodinero.idestadoeliminado',1)
                   ->where('movimientointernodinero.idfuenteretiro',6)
                   ->where('movimientointernodinero.idtipomovimientointerno',5)
-                  ->where('movimientointernodinero.fecharegistro','>=',$request->fecha.' 00:00:00')
-                  ->where('movimientointernodinero.fecharegistro','<=',$request->fecha.' 23:59:59')
+                  ->where('movimientointernodinero.fecharegistro','>=',$fecha.' 00:00:00')
+                  ->where('movimientointernodinero.fecharegistro','<=',$fecha.' 23:59:59')
                   ->where('movimientointernodinero.idtienda',$value->id)
                   ->first();
-            
-              $estado_apertura = 'NO ABIERTO';
+
+              $estado_apertura = 'SIN APERTURA';
               $efectivo_apertura = 0;
-              $fechahora_apertura = '';
+              $fechahora_apertura = '-.-';
               if($ret_reservacf_caja_total){
-                  $estado_apertura = 'ABIERTO';    
+                  $estado_apertura = 'CON APERTURA';
                   $efectivo_apertura = $ret_reservacf_caja_total->monto;
-                  $fechahora_apertura = date_format(date_create($ret_reservacf_caja_total->fecharegistro),"d-m-Y H:i:s A");            
+                  $fechahora_apertura = date_format(date_create($ret_reservacf_caja_total->fecharegistro),"d-m-Y h:i:s A");
               }
-            
+
               $arqueocaja = DB::table('arqueocaja')
                   ->where('idagencia',$value->id)
-                  ->where('corte',$request->fecha)
+                  ->where('corte',$fecha)
                   ->first();
-            
+
               $efectivo_arqueocaja = 0;
-              $fechahora_arqueocaja = '';
+              $fechahora_arqueocaja = '-.-';
               if($arqueocaja && $ret_reservacf_caja_total){
                   $efectivo_arqueocaja = $arqueocaja->total;
-                  $fechahora_arqueocaja = $arqueocaja->fecharegistro;
+                  $fechahora_arqueocaja = date_format(date_create($arqueocaja->fecharegistro),"d-m-Y h:i:s A");
               }
-            
+
               $ret_caja_reservacf_total = DB::table('movimientointernodinero')
                 ->join('users as responsable','responsable.id','movimientointernodinero.idresponsable')
                   ->where('movimientointernodinero.idestadoeliminado',1)
                   ->where('movimientointernodinero.idfuenteretiro',8)
                   ->where('movimientointernodinero.idtipomovimientointerno',5)
-                  ->where('movimientointernodinero.fecharegistro','>=',$request->fecha.' 00:00:00')
-                  ->where('movimientointernodinero.fecharegistro','<=',$request->fecha.' 23:59:59')
+                  ->where('movimientointernodinero.fecharegistro','>=',$fecha.' 00:00:00')
+                  ->where('movimientointernodinero.fecharegistro','<=',$fecha.' 23:59:59')
                   ->where('movimientointernodinero.idtienda',$value->id)
                   ->select(
                       'movimientointernodinero.*',
@@ -118,60 +115,85 @@ class ControlaperturaopecajaController extends Controller
                       'responsable.codigo as usuario_responsable',
                   )
                   ->first();
-            
-              $fechahora_cierre = '';
-              $responsable_cierre = '';
-              $usuario_cierre = '';
+
+              $fechahora_cierre = '-.-';
+              $responsable_cierre = '-.-';
+              $usuario_cierre = '-.-';
               if($ret_caja_reservacf_total && $ret_reservacf_caja_total){
-                  $fechahora_cierre = date_format(date_create($ret_caja_reservacf_total->fecharegistro),"d-m-Y H:i:s A");
                   $responsable_cierre = $ret_caja_reservacf_total->nombrecompleto_responsable;
                   $usuario_cierre = $ret_caja_reservacf_total->usuario_responsable;
+                  $fechahora_cierre = $ret_caja_reservacf_total->fecharegularizacion!='' ? date_format(date_create($ret_caja_reservacf_total->fecharegularizacion),"d-m-Y h:i:s A") : date_format(date_create($ret_caja_reservacf_total->fecharegistro),"d-m-Y h:i:s A");
               }
-            
+
               $estado_cierre = '';
               if(!$ret_reservacf_caja_total){
-                  $estado_cierre = 'SIN APERTURA';
+                    $color = "#fce092";
+                    $estado_cierre = 'SIN APERTURA';
               }
-              elseif(($ret_reservacf_caja_total && !$arqueocaja) || 
+              elseif(($ret_reservacf_caja_total && !$arqueocaja) ||
                      ($ret_reservacf_caja_total && !$ret_caja_reservacf_total)){
-                  $estado_cierre = 'PENDIENTE';
+                    $color = "#ffc9ca";
+                    $estado_cierre = 'PENDIENTE';
               }
               elseif($ret_reservacf_caja_total && $arqueocaja && $ret_caja_reservacf_total){
-                  $estado_cierre = 'CERRADA';
+                    $color = "#3cd48d";
+                    $estado_cierre = 'CERRADA';
               }
-            
+
               $html .= '<tr id="show_data_select" idtienda="{$value->id}">
                             <td style="text-align:center;">'.$i.'</td>
-                            <td>'.$value->nombreagencia.'</td>
+                            <td>'.e($value->nombreagencia).'</td>
                             <td>'.$estado_apertura.'</td>
                             <td style="text-align:right;">'.number_format($efectivo_apertura,2,'.','').'</td>
                             <td style="text-align:center;">'.$fechahora_apertura.'</td>
                             <td style="text-align:right;">'.number_format($efectivo_arqueocaja,2,'.','').'</td>
                             <td style="text-align:center;">'.$fechahora_arqueocaja.'</td>
-                            <td style="background-color: #b8e79f;">'.$estado_cierre.'</td>
+                            <td style="background-color: '.$color.'">'.$estado_cierre.'</td>
                             <td style="text-align:center;">'.$fechahora_cierre.'</td>
-                            <td>'.$responsable_cierre.'</td>
-                            <td>'.$usuario_cierre.'</td>
+                            <td>'.e($responsable_cierre).'</td>
+                            <td>'.e($usuario_cierre).'</td>
                         </tr>';
-             $i++;     
+             $i++;
           }
           if(count($tiendas)==0){
               $html.= '<tr><td colspan="11" style="text-align: center;font-weight: bold;">No hay ningún dato!!</td></tr>';
           }
               $html .= '</tbody>
             </table>';
+
+        return $html;
+    }
+
+    public function show(Request $request, $idtienda, $id)
+    {
+
+        if($id == 'showtable'){
+
+          $html = $this->tablaControlCaja($request->fecha);
+
+            $cierre_insitucional = DB::table('cierre_insitucional')
+                ->where('cierre_insitucional.fechacorte',$request->fecha)
+                ->first();
+            $estado_cierre_institucional = '';
+            if($cierre_insitucional){
+                $estado_cierre_institucional = 'EXISTE';
+            }else{
+                $estado_cierre_institucional = 'NOEXISTE';
+            }
+
           return array(
             'html' => $html,
-            'html1' => ''
+            'html1' => '',
+            'estado_cierre_institucional' => $estado_cierre_institucional,
           );
-          
+
         }
 
     }
 
     public function edit(Request $request, $idtienda, $id)
     {
-        $tienda = DB::table('tienda')->whereId($idtienda)->first(); 
+        $tienda = DB::table('tienda')->whereId($idtienda)->first();
 
         if($request->input('view') == 'cierre') {
 
@@ -182,7 +204,7 @@ class ControlaperturaopecajaController extends Controller
                 ->where('users_permiso.idtienda',$idtienda)
                 ->select('users.*','permiso.id as idpermiso','permiso.nombre as nombrepermiso')
                 ->get();
-          
+
           $tiendas = DB::table('tienda')
               ->orderBy('tienda.id','asc')
               ->get();
@@ -200,14 +222,14 @@ class ControlaperturaopecajaController extends Controller
                     ->where('movimientointernodinero.fecharegistro','<=',$request->fecha_corte.' 23:59:59')
                     ->where('movimientointernodinero.idtienda',$value->id)
                     ->first();
-            
+
                 if($ret_reservacf_caja_total){
                     $cierre_insitucionaldetalle_1 = DB::table('cierre_insitucionaldetalle')
                         ->where('cierre_insitucionaldetalle.idaperturacaja',$ret_reservacf_caja_total->id)
                         ->first();
                     if(!$cierre_insitucionaldetalle_1){
-                        $valid_apertura++; 
-                    }           
+                        $valid_apertura++;
+                    }
                 }
 
                 $arqueocaja = DB::table('arqueocaja')
@@ -220,7 +242,7 @@ class ControlaperturaopecajaController extends Controller
                         ->where('cierre_insitucionaldetalle.idarqueocaja',$arqueocaja->id)
                         ->first();
                     if(!$cierre_insitucionaldetalle_2){
-                        $valid_arqueo++; 
+                        $valid_arqueo++;
                     }
                 }
 
@@ -238,11 +260,11 @@ class ControlaperturaopecajaController extends Controller
                         ->where('cierre_insitucionaldetalle.idcierrecaja',$ret_caja_reservacf_total->id)
                         ->first();
                     if(!$cierre_insitucionaldetalle_3){
-                        $valid_cierre++; 
+                        $valid_cierre++;
                     }
-                }    
+                }
             }
-          
+
             $estado_cierre_institucional = '';
             if($valid_apertura>0 && $valid_cierre==0){
                 $estado_cierre_institucional = 'PENDIENTE';
@@ -251,14 +273,17 @@ class ControlaperturaopecajaController extends Controller
             }elseif($valid_apertura==0){
                 $estado_cierre_institucional = 'NOEXISTE';
             }
+            $estado_cierre_institucionalGlobal = DB::table('cierre_insitucional')->where('fechacorte', $request->fecha_corte)->exists() ? 'EXISTE' : 'NOEXISTE';
+
             return view(sistema_view().'/controlaperturaopecaja/cierre',[
                 'tienda' => $tienda,
                 'usuarios' => $usuarios,
                 'fecha_corte' => $request->fecha_corte,
                 'estado_cierre_institucional' => $estado_cierre_institucional,
+                'estado_cierre_institucionalGlobal' => $estado_cierre_institucionalGlobal,
             ]);
         }
-        
+
         else if($request->input('view') == 'reporte') {
             return view(sistema_view().'/controlaperturaopecaja/reporte',[
                 'tienda' => $tienda,
@@ -278,25 +303,26 @@ class ControlaperturaopecajaController extends Controller
                     'permiso.nombre as nombre_permiso',
                 )
                 ->first();
-          
+
             $pdf = PDF::loadView(sistema_view().'/controlaperturaopecaja/reporte_pdf',[
                 'tienda' => $tienda,
                 'fecha_corte' => $request->fecha_corte_reporte,
+                'tabla_control' => $this->tablaControlCaja($request->fecha_corte_reporte),
                 'cierre_insitucional' => $cierre_insitucional,
-            ]); 
+            ]);
             $pdf->setPaper('A4', 'landscape');
             return $pdf->stream('REPORTE_CONTROL_APERTURA_CIERRE_CAJA.pdf');
-        }  
+        }
     }
 
     public function update(Request $request, $idtienda, $id)
     {
-        
-        
+
+
         if($request->input('view') == 'validar'){
             $rules = [
-                'idresponsable' => 'required',          
-                'responsableclave' => 'required',              
+                'idresponsable' => 'required',
+                'responsableclave' => 'required',
             ];
 
             $messages = [
@@ -319,7 +345,11 @@ class ControlaperturaopecajaController extends Controller
                     'mensaje'   => 'El usuario y/o la contraseña es incorrecta!!.'
                 ]);
             }
-          
+
+            if (DB::table('cierre_insitucional')->where('fechacorte', $request->fecha_corte)->exists()) {
+                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El cierre institucional ya se realizó!!']);
+            }
+
             $idcierre_insitucional = DB::table('cierre_insitucional')->insertGetId([
                 'fecharegistro' => now(),
                 'fechacorte' => $request->fecha_corte,
@@ -328,11 +358,11 @@ class ControlaperturaopecajaController extends Controller
                 'idtienda' => user_permiso()->idtienda,
                 'idestado' => 1
             ]);
-          
+
             $tiendas = DB::table('tienda')
               ->orderBy('tienda.id','asc')
               ->get();
-          
+
             foreach($tiendas as $value){
 
                 $ret_reservacf_caja_total = DB::table('movimientointernodinero')
@@ -349,12 +379,12 @@ class ControlaperturaopecajaController extends Controller
                 $efectivo_apertura = 0;
                 $fechahora_apertura = '';
                 if($ret_reservacf_caja_total){
-                    $estado_apertura = 'ABIERTO';   
-                    $id_apertura = $ret_reservacf_caja_total->id; 
+                    $estado_apertura = 'ABIERTO';
+                    $id_apertura = $ret_reservacf_caja_total->id;
                     $efectivo_apertura = $ret_reservacf_caja_total->monto;
-                    $fechahora_apertura = $ret_reservacf_caja_total->fecharegistro;    
+                    $fechahora_apertura = $ret_reservacf_caja_total->fecharegistro;
                 }
-              
+
                 $arqueocaja = DB::table('arqueocaja')
                         ->where('idagencia',$value->id)
                         ->where('corte',$request->fecha_corte)
@@ -386,12 +416,12 @@ class ControlaperturaopecajaController extends Controller
                     $efectivo_cierre = $ret_caja_reservacf_total->monto;
                     $fechahora_cierre = $ret_caja_reservacf_total->fecharegistro;
                 }
-            
+
                 $estado_cierre = '';
                 if(!$ret_reservacf_caja_total){
                     $estado_cierre = 'SIN APERTURA';
                 }
-                elseif(($ret_reservacf_caja_total && !$arqueocaja) || 
+                elseif(($ret_reservacf_caja_total && !$arqueocaja) ||
                        ($ret_reservacf_caja_total && !$ret_caja_reservacf_total)){
                     $estado_cierre = 'PENDIENTE';
                 }
@@ -417,11 +447,11 @@ class ControlaperturaopecajaController extends Controller
                     'idcierre_insitucional' => $idcierre_insitucional,
                     'idtienda' => user_permiso()->idtienda,
                     'idestado' => 1
-                ]); 
-                  
+                ]);
+
                 }
             }
-          
+
             /*DB::table('movimientointernodinero')
                 ->where('movimientointernodinero.idestadoeliminado',1)
                 ->whereIn('movimientointernodinero.idfuenteretiro',[6,8])
@@ -431,13 +461,13 @@ class ControlaperturaopecajaController extends Controller
                 ->update([
                 'idcierre_insitucional' => $idcierre_insitucional,
             ]);
-          
+
             DB::table('arqueocaja')
                 ->where('arqueocaja.corte',$request->fecha_corte)
                 ->update([
                 'idcierre_insitucional' => $idcierre_insitucional,
             ]);*/
-          
+
             return response()->json([
               'resultado' => 'CORRECTO',
               'mensaje'   => 'Se ha validado correctamente.',
@@ -448,6 +478,6 @@ class ControlaperturaopecajaController extends Controller
 
     public function destroy(Request $request, $idtienda, $id)
     {
-      
+
     }
 }

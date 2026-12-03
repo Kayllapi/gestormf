@@ -209,7 +209,7 @@
     valida_input_vacio();
     sistema_select2({ input:'#idcliente' });
     sistema_select2({ input:'#numero_cuotas' });
-    $('#idbuscarcliente').click();
+    buscarcliente(true);
     
     //pagocuota();
   
@@ -345,23 +345,7 @@
     })
   }
   
-  function buscarcliente(){
-    $.ajax({
-      url: "{{url('backoffice/'.$tienda->id.'/cobranzacuota/validar_caja_pendiente')}}",
-      type: 'GET',
-      success: function (res) {
-        if (res.mensaje_caja_pendiente) {
-          modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent(res.mensaje_caja_pendiente), size: 'modal-sm' });
-          return;
-        }
-        $('#exampleModal').modal('show');
-        setTimeout(function () { $('#idclientesearch').select2('open'); }, 500);
-      },
-      error: function () {
-        modal({ route: "{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje=" + encodeURIComponent('No se pudo verificar el estado de caja. Intente nuevamente.'), size: 'modal-sm' });
-      }
-    });
-  }
+  @include('layouts.backoffice.sistema.cobranzacuota.validacion_busqueda')
 
     function pagocuota(numerocuota=0){
         $('#cont_pagocuotas').css('display','none');

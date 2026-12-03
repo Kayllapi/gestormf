@@ -52,7 +52,7 @@ class ReporteconsolidadoopeinstiadminController extends Controller
             $limite = (float) $tienda->compra_limitemaximo_reserva;
             $mensaje = null;
             if ($saldo > $limite) {
-                $excedente = number_format($saldo - $limite, 2, '.', '');
+                $excedente = number_format(round($saldo - $limite, 1), 2, '.', '');
                 $mensaje = 'El saldo de Reserva CF excede el límite máximo permitido. Depositar a Banco: '.$excedente;
             }
 

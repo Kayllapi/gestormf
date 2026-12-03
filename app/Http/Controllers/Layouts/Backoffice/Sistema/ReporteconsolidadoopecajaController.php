@@ -322,7 +322,21 @@ class ReporteconsolidadoopecajaController extends Controller
     public function edit(Request $request, $idtienda, $id)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
-        if(in_array($request->input('view'), ['pdf_reporte', 'pdf_reporte_institucional'], true)){
+        if ($request->input('view') == 'validar_limites') {
+            $request->validate(['corte' => 'required|date_format:Y-m-d']);
+            abort_if(!$tienda, 404);
+            $consolidado = consolidadooperaciones($tienda, $idtienda, $request->corte);
+            $saldo = (float) $consolidado['saldos_caja'];
+            $limite = (float) $tienda->compra_limitemaximo_caja;
+            $mensaje = null;
+            if ($saldo > $limite) {
+                $excedente = number_format(round($saldo - $limite, 1), 2, '.', '');
+                $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF: '.$excedente;
+            }
+
+            return response()->json(['mensaje' => $mensaje]);
+        }
+        else if(in_array($request->input('view'), ['pdf_reporte', 'pdf_reporte_institucional'], true)){
           $co_actual = \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte, false);
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');

@@ -60,7 +60,7 @@
                 <label>TIPO EMPRESA *</label>
                 <input type="text" class="form-control" id="tipo_empresa" value="{{ $tienda->tipo_empresa }}">
             </div>
-            <div class="mt-2 bg-primary subtitulo">LIMITES DE FONDOS DE CRÉDITO (S/.)</div>
+            <div class="mt-2 bg-primary subtitulo">LIMITES DE FONDOS MODULO CRÉDITOS (S/.)</div>
             <div class="mb-1">
                 <label>CAJA *</label>
                 <input type="number" class="form-control" id="compra_limitemaximo_caja" value="{{ $tienda->compra_limitemaximo_caja }}">
@@ -101,7 +101,7 @@
                 <label>DIRECCIÓN *</label>
                 <input type="text" class="form-control" id="ticket_direccion" value="{{ $tienda->ticket_direccion }}">
             </div>
-            <div class="mt-2 bg-primary subtitulo">LIMITES DE FONDOS DE VENTAS (S/.)</div>
+            <div class="mt-2 bg-primary subtitulo">LIMITES DE FONDOS MODULO VENTAS (S/.)</div>
             <div class="mb-1">
                 <label>CAJA *</label>
                 <input type="number" class="form-control" id="credito_limitemaximo_caja" value="{{ $tienda->credito_limitemaximo_caja }}">

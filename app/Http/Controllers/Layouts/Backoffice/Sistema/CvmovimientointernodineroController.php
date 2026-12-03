@@ -97,6 +97,12 @@ class CvmovimientointernodineroController extends Controller
     public function store(Request $request, $idtienda)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
+        if (in_array($request->input('view'), ['registrar_retiro3', 'registrar_retiro3_insert'], true) && $request->filled('fecharegularizacion')) {
+            $request->validate(['fecharegularizacion' => 'date_format:Y-m-d|before:today'], [
+                'fecharegularizacion.date_format' => 'Fecha de Regularización debe tener un formato de fecha válido.',
+                'fecharegularizacion.before' => 'Fecha de Regularización debe ser una fecha anterior a la de hoy.',
+            ]);
+        }
         if($request->input('view') == 'registrar_retiro1') {
             $rules = [
                 'idfuenteretiro_retiro1' => 'required',

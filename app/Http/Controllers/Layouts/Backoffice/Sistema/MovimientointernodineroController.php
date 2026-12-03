@@ -174,7 +174,10 @@ class MovimientointernodineroController extends Controller
         }
         $fechaRegularizacion = null;
         if (in_array($view, ['registrar_retiro3', 'registrar_retiro3_insert'], true) && $request->filled('fecharegularizacion')) {
-            $request->validate(['fecharegularizacion' => 'date_format:Y-m-d|before:today']);
+            $request->validate(['fecharegularizacion' => 'date_format:Y-m-d|before:today'], [
+                'fecharegularizacion.date_format' => 'Fecha de Regularización debe tener un formato de fecha válido.',
+                'fecharegularizacion.before' => 'Fecha de Regularización debe ser una fecha anterior a la de hoy.',
+            ]);
             $fechaRegularizacion = $request->input('fecharegularizacion');
             if ($request->idfuenteretiro_retiro3 != 8 || $fechaRegularizacion !== $this->fechaCierrePendiente(user_permiso()->idtienda)) {
                 return response()->json(['resultado' => 'ERROR', 'mensaje' => 'Seleccione la fecha de la apertura pendiente de cierre.']);

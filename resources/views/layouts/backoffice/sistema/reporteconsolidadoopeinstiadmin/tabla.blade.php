@@ -56,10 +56,12 @@
   </div>
 </div>
 <script>
+  var solicitudLimiteReserva;
   verpdf();
   function verpdf(){
     let corte = $('#corte').val();
     let idagencia = $('#idagencia').val();
+    validarLimiteReserva(corte);
 
     load('#cont_loading');
     $('#iframe_acta_aprobacion').addClass('d-none');
@@ -83,6 +85,19 @@
             + '#zoom=100'
         );
     }, 100);
+  }
+  function validarLimiteReserva(corte){
+    if (solicitudLimiteReserva) solicitudLimiteReserva.abort();
+    solicitudLimiteReserva = $.ajax({
+      url: "{{ url('backoffice/'.$tienda->id.'/reporteconsolidadoopeinstiadmin/0/edit?view=validar_limites') }}",
+      type: 'GET',
+      data: { corte: corte },
+      success: function (res) {
+        if (res.mensaje) {
+          modal({ route: "{{ url('backoffice/'.$tienda->id.'/inicio/create?view=alerta') }}&mensaje=" + encodeURIComponent(res.mensaje), size: 'modal-sm' });
+        }
+      }
+    });
   }
   function arqueocaja(){
     let corte = $('#corte').val();

@@ -44,7 +44,21 @@ class ReporteconsolidadoopeinstiadminController extends Controller
     public function edit(Request $request, $idtienda, $id)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
-        if($request->input('view') == 'pdf_reporte'){
+        if ($request->input('view') == 'validar_limites') {
+            $request->validate(['corte' => 'required|date_format:Y-m-d']);
+            abort_if(!$tienda, 404);
+            $consolidado = consolidadooperaciones($tienda, $idtienda, $request->corte);
+            $saldo = (float) $consolidado['saldos_reserva'];
+            $limite = (float) $tienda->compra_limitemaximo_reserva;
+            $mensaje = null;
+            if ($saldo > $limite) {
+                $excedente = number_format($saldo - $limite, 2, '.', '');
+                $mensaje = 'El saldo de Reserva CF excede el límite máximo permitido. Depositar a Banco: '.$excedente;
+            }
+
+            return response()->json(['mensaje' => $mensaje]);
+        }
+        else if($request->input('view') == 'pdf_reporte'){
           $co_actual = \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');

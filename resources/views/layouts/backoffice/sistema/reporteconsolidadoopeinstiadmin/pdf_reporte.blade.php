@@ -118,10 +118,7 @@
     <div class="container">
       <h4 align="center">REPORTE CONSOLIDADO DE OPERACIONES ADMINISTRACIÓN</h4>
             <div style="margin-top:-5px;"><b>AGENCIA: </b>{{ $co_actual['agencia']->nombreagencia }}  </div>
-          <?php
-            $indicador_reserva_legal = (float) $co_actual['saldos_caja'];
-            $indicador_reserva_legal_anterior = $co_anterior ? (float) $co_anterior->saldos_caja : 0;
-          ?>
+
           <table style="width:100%;">
             <tr>
               <th colspan="6" rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;">Saldos y Operaciones de Efectivo</th>
@@ -826,39 +823,6 @@
               <td style="border-bottom: 2px solid #000;"></td>
             </tr>
             <tr><td colspan="11"></td></tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td colspan="4" style="text-align:left;">Spread Financiero Proyectado (S/.)</td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['spread_financiero_proyectado']}}</b></td>
-              <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->spread_financiero_proyectado:'0.00'}}</b></td>
-            </tr>
-            <tr><td colspan="11"></td></tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td colspan="4" style="text-align:left;">Indicador de Reserva Legal (Encaje bancario) (%)</td>
-              <td>5.00%</td>
-              <td></td>
-              <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ number_format($indicador_reserva_legal,2,'.','') }}</b></td>
-              <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ number_format($indicador_reserva_legal_anterior,2,'.','') }}</b></td>
-            </tr>
-            <tr>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td colspan="4" style="border-bottom: 2px solid #000;"></td>
-              <td colspan="2" style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;"></td>
-            </tr>
           </table>
           @if($data_actual)
           <br><br>

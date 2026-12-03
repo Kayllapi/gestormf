@@ -322,7 +322,7 @@ class ReporteconsolidadoopecajaController extends Controller
     public function edit(Request $request, $idtienda, $id)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
-        if($request->input('view') == 'pdf_reporte'){
+        if(in_array($request->input('view'), ['pdf_reporte', 'pdf_reporte_institucional'], true)){
           $co_actual = \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte, false);
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
@@ -360,6 +360,7 @@ class ReporteconsolidadoopecajaController extends Controller
               ->first();
           $html = view(sistema_view().'/reporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
+              'detalle_crediticio' => $request->input('view') === 'pdf_reporte_institucional',
               'co_anterior' => $co_anterior,
               'data_actual' => $data_actual,
           ])->render();

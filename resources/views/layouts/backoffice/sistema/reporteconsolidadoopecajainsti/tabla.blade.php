@@ -85,14 +85,14 @@
 
         setTimeout(function(){
             $('#iframe_acta_aprobacion').attr('src',
-                '{{ url('/backoffice/'.$tienda->id.'/reporteconsolidadoopecaja/0/edit?view=pdf_reporte') }}'
+                '{{ url('/backoffice/'.$tienda->id.'/reporteconsolidadoopecaja/0/edit?view=pdf_reporte_institucional') }}'
                 + '&corte=' + corte
                 + '&idagencia=' + idagencia
                 + '#zoom=100'
             );
         }, 100);
 
-        // $('#cont_iframe_acta_aprobacion').html(' <iframe id="iframe_acta_aprobacion" src="{{ url('/backoffice/'.$tienda->id.'/reporteconsolidadoopecaja/0/edit?view=pdf_reporte') }}&corte='+corte+'&idagencia='+idagencia+'#zoom=100" frameborder="0" width="100%" style="height: calc(100vh - 200px);"></iframe>');
+        // $('#cont_iframe_acta_aprobacion').html(' <iframe id="iframe_acta_aprobacion" src="{{ url('/backoffice/'.$tienda->id.'/reporteconsolidadoopecaja/0/edit?view=pdf_reporte_institucional') }}&corte='+corte+'&idagencia='+idagencia+'#zoom=100" frameborder="0" width="100%" style="height: calc(100vh - 200px);"></iframe>');
     }
     function arqueocaja(){
         let corte = $('#corte').val();

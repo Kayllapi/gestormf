@@ -350,99 +350,11 @@
               <td></td>
               <td></td>
               <td></td>
-              <td style="width:50px;"></td>
-              <td colspan="4">Capital</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_capital']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_capital:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Interés</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_interes']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_interes:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_desgravcargo']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_desgravcargo:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">P. Cust., CxC, IC, IM.</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_tenencxc']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_tenencxc:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
               <td colspan="5" style="text-align:left;">CP</td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp']}}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp:'0.00'}}</b></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td style="width:50px;"></td>
-              <td colspan="4">Capital</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_capital']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_capital:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Interés</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_interes']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_interes:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_desgravcargo']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_desgravcargo:'0.00'}}</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">P. Cust., CxC, IC, IM. </td>
-              <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_tenencxc']}}</td>
-              <td></td>
-              <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_tenencxc:'0.00'}}</td>
             </tr>
             <tr>
               <td></td>
@@ -582,7 +494,7 @@
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_gastosadministrativosyoperativos:'0.00'}}</b></td>
             </tr>
             <tr>
-              <td rowspan="3" style="text-align:left;"><b>Ingreso y Egreso por Cuenta 
+              <td rowspan="{{ count($co_actual['ingresoyegresobanco_ingreso_crediticio_cnpcps_bancos']) ? 2 : 1 }}" style="text-align:left;"><b>Ingreso y Egreso por Cuenta
                 <span style="border-bottom: 1px solid #000;">Banco</span></b></td>
               <td style="text-align:left;"><b>Ingreso</b></td>
               <td colspan="4" style="text-align:left;">Oper. Crediticia (CNP, CP)</td>
@@ -607,52 +519,6 @@
               <td style="text-align:right;"><b>{{ $value['banco'] }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>0.00</b></td>
-            </tr>
-            <tr>
-              @if($i>0)
-              <td></td>
-              @endif
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Capital</td>
-              <td></td>
-              <td style="text-align:right;">{{ $value['banco_capital'] }}</td>
-              <td></td>
-              <td style="text-align:right;">0.00</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Interés</td>
-              <td></td>
-              <td style="text-align:right;">{{ $value['banco_interes'] }}</td>
-              <td></td>
-              <td style="text-align:right;">0.00</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
-              <td></td>
-              <td style="text-align:right;">{{ $value['banco_desgravcargo'] }}</td>
-              <td></td>
-              <td style="text-align:right;">0.00</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td colspan="4">P. Cust., CxC, IC, IM. </td>
-              <td></td>
-              <td style="text-align:right;">{{ $value['banco_tenencxc'] }}</td>
-              <td></td>
-              <td style="text-align:right;">0.00</td>
             </tr>
             <?php $i++ ?>
             @endforeach

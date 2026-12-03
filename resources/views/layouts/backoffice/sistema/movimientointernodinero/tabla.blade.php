@@ -73,7 +73,7 @@
       <div class="row">
           <div class="col-sm-12">
             <div class="card">
-              <div class="card-body p-2" id="form-result-giro_retiro1">
+              <div class="card-body p-2" id="form-result-giro_retiro1" style="height: 128px; overflow-y: auto;">
               </div>
             </div>
           </div>
@@ -112,7 +112,7 @@
       <div class="row">
           <div class="col-sm-12">
             <div class="card">
-              <div class="card-body p-2" id="form-result-giro_deposito1">
+              <div class="card-body p-2" id="form-result-giro_deposito1" style="height: 128px; overflow-y: auto;">
               </div>
             </div>
           </div>

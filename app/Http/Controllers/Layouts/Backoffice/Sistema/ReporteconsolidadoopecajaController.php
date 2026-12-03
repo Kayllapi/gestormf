@@ -331,7 +331,7 @@ class ReporteconsolidadoopecajaController extends Controller
             $mensaje = null;
             if ($saldo > $limite) {
                 $excedente = number_format(round($saldo - $limite, 1), 2, '.', '');
-                $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF: '.$excedente;
+                $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF o Bancos: '.$excedente;
             }
 
             return response()->json(['mensaje' => $mensaje]);

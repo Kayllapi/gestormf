@@ -64,12 +64,10 @@
 </div>
 <script>
     // sistema_select2({ input:'#idagencia',val:'{{$tienda->id}}' });
-    var solicitudLimiteCaja;
     verpdf();
     function verpdf(){
         let corte = $('#corte').val();
         let idagencia = $('#idagencia').val();
-        validarLimiteCaja(corte);
 
         $('#cont_iframe_acta_aprobacion').html('<iframe id="iframe_acta_aprobacion" src="" frameborder="0" width="100%" style="height: calc(100vh - 200px);"></iframe>');
 
@@ -97,19 +95,6 @@
         }, 100);
 
         // $('#cont_iframe_acta_aprobacion').html(' <iframe id="iframe_acta_aprobacion" src="{{ url('/backoffice/'.$tienda->id.'/reporteconsolidadoopecaja/0/edit?view=pdf_reporte') }}&corte='+corte+'&idagencia='+idagencia+'#zoom=100" frameborder="0" width="100%" style="height: calc(100vh - 200px);"></iframe>');
-    }
-    function validarLimiteCaja(corte){
-        if (solicitudLimiteCaja) solicitudLimiteCaja.abort();
-        solicitudLimiteCaja = $.ajax({
-            url: "{{ url('backoffice/'.$tienda->id.'/reporteconsolidadoopecaja/0/edit?view=validar_limites') }}",
-            type: 'GET',
-            data: { corte: corte },
-            success: function (res) {
-                if (res.mensaje) {
-                    modal({ route: "{{ url('backoffice/'.$tienda->id.'/inicio/create?view=alerta') }}&mensaje=" + encodeURIComponent(res.mensaje), size: 'modal-sm' });
-                }
-            }
-        });
     }
     function arqueocaja(){
         let corte = $('#corte').val();

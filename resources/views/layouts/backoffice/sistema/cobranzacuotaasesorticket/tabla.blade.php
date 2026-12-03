@@ -208,7 +208,7 @@
     valida_input_vacio();
     sistema_select2({ input:'#idcliente' });
     sistema_select2({ input:'#numero_cuotas' });
-    buscarcliente(true);
+    buscarcliente();
     
     //pagocuota();
   

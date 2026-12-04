@@ -83,6 +83,11 @@
                   <b>Ya esta arqueado la CAJA!!</b>
                 </div>
               @else
+                @if($depositoLiquidezPendiente)
+                  <div class="alert alert-danger">
+                    <b>Falta confirmar, HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )!!</b>
+                  </div>
+                @endif
                 @if (!$validacionDiaria['cierre_caja'])
                   <div class="alert alert-danger">
                     <b>Falta cerrar caja {{ $validacionDiaria['fechacorte'] }}!!</b>
@@ -103,7 +108,7 @@
                 @else
                   @if($consolidadooperaciones['validacion_operaciones_cuenta_banco']=='VERIFICADO' ||
                     $consolidadooperaciones['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES')
-                      @if($consolidadooperaciones['habilitacion_gestion_liquidez1']>0)
+                      @if(!$depositoLiquidezPendiente && $consolidadooperaciones['habilitacion_gestion_liquidez1']>0)
                         <div class="alert alert-danger">
                           <b>Falta confirmar, HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )!!</b>
                         </div>
@@ -118,7 +123,7 @@
                           <b>Falta confirmar, APERTURA Y CIERRE DE CAJA!!</b>
                         </div>
                       @endif
-                      @if($consolidadooperaciones['habilitacion_gestion_liquidez1']==0 &&
+                      @if(!$depositoLiquidezPendiente && $consolidadooperaciones['habilitacion_gestion_liquidez1']==0 &&
                           $consolidadooperaciones['habilitacion_gestion_liquidez2']==0 &&
                           $consolidadooperaciones['cierre_caja_apertura']==0)
                         <div style="float:left;width:48%;">
@@ -263,8 +268,8 @@
                   </div>
               </div>
               <div class="col-sm-2" style="margin-top: 19px; margin-bottom: 19px;">
-                @if($consolidadooperaciones['validacion_operaciones_cuenta_banco']=='VERIFICADO' ||
-                $consolidadooperaciones['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES')
+                @if(!$depositoLiquidezPendiente && ($consolidadooperaciones['validacion_operaciones_cuenta_banco']=='VERIFICADO' ||
+                $consolidadooperaciones['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES'))
                     <button type="button" class="btn btn-success" onclick="valid_registro_arqueocaja()">
                       REGISTRAR</button>
                 @endif

@@ -11,6 +11,20 @@ use PDF;
 
 class ReporteconsolidadoopecajaController extends Controller
 {
+    private function depositoLiquidezPendiente($idagencia, $corte): bool
+    {
+        return DB::table('movimientointernodinero as deposito')
+            ->join('movimientointernodinero as retiro', 'retiro.id', '=', 'deposito.idmovimientointernodinero')
+            ->where('deposito.idtienda', $idagencia)
+            ->where('deposito.fecharegistro', '<=', $corte.' 23:59:59')
+            ->where('deposito.idtipomovimientointerno', 2)
+            ->where('deposito.idestadoeliminado', 1)
+            ->where('deposito.idresponsable', 0)
+            ->where('retiro.idtipomovimientointerno', 1)
+            ->where('retiro.idestadoeliminado', 1)
+            ->exists();
+    }
+
     public function index(Request $request,$idtienda)
     {
         //$request->user()->authorizeRoles($request->path(),$idtienda);
@@ -35,6 +49,13 @@ class ReporteconsolidadoopecajaController extends Controller
     public function store(Request $request, $idtienda)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
+        if (in_array($request->input('view'), ['valid_registro_arqueocaja', 'submit_registro_arqueocaja'], true)
+            && $this->depositoLiquidezPendiente($request->idagencia_arqueocaja, $request->corte_arqueocaja)) {
+            return response()->json([
+                'resultado' => 'ERROR',
+                'mensaje' => 'Falta confirmar, HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )!!',
+            ]);
+        }
         if($request->input('view') == 'valid_registro_arqueocaja') {
             $rules = [
                 'moneda_1' => 'required',          
@@ -413,6 +434,7 @@ class ReporteconsolidadoopecajaController extends Controller
                 'consolidadooperaciones' => $consolidadooperaciones,
                 'validacionArqueoCaja' => $validacionArqueoCaja,
                 'validacionDiaria' => $validacionDiaria,
+                'depositoLiquidezPendiente' => $this->depositoLiquidezPendiente($request->idagencia, $request->corte),
                 'arqueocaja' => $arqueocaja,
                 'resposanble' => $resposanble,
             ]);

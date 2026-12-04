@@ -41,7 +41,6 @@ class CvmovimientointernodineroController extends Controller
             $bancos = DB::table('banco')->where('estado','ACTIVO')->where('idtienda',$idtienda)->get();
             $fuenteretiros= DB::table('credito_fuenteretiro')
               ->where('idtipo',2)
-              ->whereIn('id',[6,7,8,9])
               ->get();
             $apertura_caja = cvapertura($idtienda);
             return view(sistema_view().'/cvmovimientointernodinero/create_retiro1',[

@@ -516,6 +516,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           $ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion = '';
           $validacion_0 = '';
           $ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion_cantidad = 0;
+          $gastos_bancos_validados = 0;
 
           // Agregado por banco en una sola consulta (antes: 1 consulta por banco).
           $ingresoyegresobanco_egreso_gastosadministrativosyoperativos_porbanco = DB::table('gastoadministrativooperativo')
@@ -525,7 +526,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               ->select(
                   'gastoadministrativooperativo.idbanco',
                   DB::raw('SUM(gastoadministrativooperativo.monto) as monto'),
-                  DB::raw('MAX(gastoadministrativooperativo.validar_estado) as validar_estado'),
+                  DB::raw('MIN(COALESCE(gastoadministrativooperativo.validar_estado, 0)) as validar_estado'),
                   DB::raw('COUNT(*) as cantidad'),
               )
               ->groupBy('gastoadministrativooperativo.idbanco')
@@ -539,8 +540,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $ingresoyegresocaja_egreso_gastosadministrativosyoperativos_monto = $agg->monto ?? 0;
               $validacion_1 = ($agg && $agg->validar_estado==1) ? 'CHECK' : '';
 
-              if($validacion_1=='CHECK' && $validacion_0 == ''){
-                  $validacion_0 = 'CHECK';
+              if($validacion_1=='CHECK'){
+                  $gastos_bancos_validados += 1;
                   $validacion_operaciones_cuenta_banco_cant += 1;
               }
 
@@ -558,7 +559,10 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   'validacion' => $validacion_1,
               ];
           }
-          $ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion = $validacion_0;
+          if ($ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion_cantidad > 0 &&
+              $gastos_bancos_validados === $ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion_cantidad) {
+              $ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion = 'CHECK';
+          }
   
           // HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )
           $valid_habilitacion = 0;

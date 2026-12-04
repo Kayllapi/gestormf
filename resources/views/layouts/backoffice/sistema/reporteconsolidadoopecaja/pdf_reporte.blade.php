@@ -692,6 +692,8 @@
               <td>
                 @if($value['validacion']=='CHECK')
                 <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
+                @elseif($value['banco']>0)
+                <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
                 @endif
               </td>
               <td></td>
@@ -881,7 +883,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:center;"><b>
+              <td style="text-align:center; background-color: {{ $co_actual['validacion_operaciones_cuenta_banco'] == 'PENDIENTE' ? '#ff8a8a' : ($co_actual['validacion_operaciones_cuenta_banco'] == 'VERIFICADO' ? '#aaffa7' : ($co_actual['validacion_operaciones_cuenta_banco'] == 'SIN OPERACIONES' ? '#fce092' : 'transparent')) }};"><b>
                 @if($co_actual['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES')
                 SIN OPERAC.
                 @else

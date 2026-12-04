@@ -1147,12 +1147,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           //dd($validacion_operaciones_cuenta_banco_cant);
           if($validacion_operaciones_cuenta_banco_cant==0 && 
               $validacion_cantidad==0){
-              //dd($valid_habilitacion);
-              if($valid_habilitacion>0){
-                  $validacion_operaciones_cuenta_banco = 'PENDIENTE';
-              }else{
-                  $validacion_operaciones_cuenta_banco = 'SIN OPERACIONES';
-              }
+              $validacion_operaciones_cuenta_banco = 'SIN OPERACIONES';
           }
           /*elseif(($validacion_operaciones_cuenta_banco_cant>0 && 
                  $validacion_operaciones_cuenta_banco_cant<$validacion_cantidad) ||

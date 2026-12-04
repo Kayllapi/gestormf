@@ -86,6 +86,7 @@ class MovimientointernodineroController extends Controller
             $bancos = DB::table('banco')->where('estado','ACTIVO')->where('idtienda',$idtienda)->get();
             $fuenteretiros= DB::table('credito_fuenteretiro')
               ->where('idtipo',2)
+              ->whereIn('id',[6,7,8,9])
               ->get();
             return view(sistema_view().'/movimientointernodinero/create_retiro1',[
                 'tienda' => $tienda,

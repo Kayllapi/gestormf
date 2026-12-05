@@ -358,7 +358,7 @@ class AsignacioncapitalController extends Controller
                               <td>{$numerooperacion}</td>
                               <td>{$value->descripcion}</td>
                               <td>{$value->codigo_responsable}</td>
-                              <td>{$value->codigo_responsable_recfinal}</td>
+                              <td style='".($value->codigo_responsable_recfinal == '' ? 'background-color: #ffd374ff !important;' : '')."'>{$value->codigo_responsable_recfinal}</td>
                           </tr>";
                 $total = $total+$value->monto;
                 if($value->idtipooperacion==1 or $value->idtipooperacion==4){

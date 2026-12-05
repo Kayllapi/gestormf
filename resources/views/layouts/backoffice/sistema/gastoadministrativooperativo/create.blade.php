@@ -84,7 +84,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;"></label>
                 <div class="col-sm-8">
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Registrar</button>
+                    <button type="submit" class="btn btn-primary accion-operacion"><i class="fa-solid fa-floppy-disk"></i> Registrar</button>
                 </div>
               </div>
             

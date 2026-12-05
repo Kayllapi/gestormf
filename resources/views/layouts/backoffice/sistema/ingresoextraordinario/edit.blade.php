@@ -63,7 +63,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;"></label>
                 <div class="col-sm-8">
-                    <button type="button" onclick="eliminar_ingresoextraordinario()" class="btn btn-danger"><i class="fa-solid fa-trash"></i> ELIMINAR</button>
+                    <button type="button" onclick="eliminar_ingresoextraordinario()" class="btn btn-danger accion-operacion"><i class="fa-solid fa-trash"></i> ELIMINAR</button>
                 </div>
               </div>
               @endif

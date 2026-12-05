@@ -75,7 +75,7 @@
               <div class="row">
                 <label class="col-sm-5 col-form-label" style="text-align: right;"></label>
                 <div class="col-sm-7">
-                    <button type="button" class="btn btn-success" onclick="valid_registro()"><i class="fa-solid fa-floppy-disk"></i> Registrar</button>
+                    <button type="button" class="btn btn-success registrar-operacion" onclick="valid_registro()"><i class="fa-solid fa-floppy-disk"></i> Registrar</button>
                 </div>
               </div>
           </div>

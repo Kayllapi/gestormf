@@ -45,7 +45,7 @@
   <div class="row">
 @if($fechaCierrePendiente || !$apertura_caja || $arqueocaja)
     <div class="col-12">
-      <div class="alert bg-danger text-center py-2 mb-1" role="alert">
+      <div class="alert bg-danger text-center py-2 mb-1" role="alert" style="font-size: calc(1em + 2px);">
         <i class="fa fa-warning"></i> <b>@if($fechaCierrePendiente)
           {{ $arqueoPendiente ? 'Falta cerrar caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' : 'Falta arquear caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' }}
         @elseif(!$apertura_caja)

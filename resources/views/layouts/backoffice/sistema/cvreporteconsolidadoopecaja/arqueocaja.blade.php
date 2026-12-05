@@ -95,7 +95,7 @@
                 @endif
                 @if ($validacionArqueoCaja['cvasignacioncapital_falta_recepcionar'])
                   <div class="alert alert-danger">
-                    <b>Para arqueo de caja, debe recepcionar los fondos!!</b>
+                    <b>Para arqueo de caja, debe recepcionar los fondos de Capital!!</b>
                   </div>
                 @elseif (!$validacionArqueoCaja['aperturacaja_existe_dia'])
                   <div class="alert alert-danger">

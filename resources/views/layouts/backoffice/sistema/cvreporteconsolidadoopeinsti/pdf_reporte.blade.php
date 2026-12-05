@@ -296,7 +296,11 @@
               <td style="text-align:left;"><b>Ingreso</b></td>
               <td colspan="4" style="text-align:left;">Venta de Bienes</td>
               <td></td>
-              <td></td>
+              <td>
+                @if($co_actual['ingresoyegresobanco_ingreso_cvventa_validacion_cantidad']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_cvventa_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_cvventa']}}</b></td>
               <td></td>
@@ -307,7 +311,11 @@
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td></td>
+              <td>
+                @if($value['banco']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
@@ -319,7 +327,11 @@
               <td></td>
               <td colspan="4" style="text-align:left;">Incremento de Capital</td>
               <td></td>
-              <td></td>
+              <td>
+                @if($co_actual['ingresoyegresobanco_ingreso_incrementocapital_validacion_cantidad']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_incrementocapital_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_incrementocapital']}}</b></td>
               <td></td>
@@ -331,7 +343,11 @@
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td></td>
+              <td>
+                @if($value['banco']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
@@ -343,7 +359,11 @@
               <td></td>
               <td colspan="4" style="text-align:left;">Ingresos Extraordinarios</td>
               <td></td>
-              <td></td>
+              <td>
+                @if($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion_cantidad']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios']}}</b></td>
               <td></td>
@@ -355,7 +375,11 @@
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td></td>
+              <td>
+                @if($value['banco']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
@@ -366,7 +390,12 @@
               <td></td>
               <td style="border-top: 2px solid #000;text-align:left;"><b>Egreso</b></td>
               <td colspan="4" style="border-top: 2px solid #000;text-align:left;">Compra de Bienes</td>
-              <td colspan="2" style="border-top: 2px solid #000;"></td>
+              <td style="border-top: 2px solid #000;"></td>
+              <td style="border-top: 2px solid #000;">
+                @if($co_actual['ingresoyegresobanco_egreso_cvcompra_validacion_cantidad']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_cvcompra_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td style="border-top: 2px solid #000;"></td>
               <td style="border-top: 2px solid #000;text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_cvcompra']}}</b></td>
               <td style="border-top: 2px solid #000;"></td>
@@ -378,7 +407,11 @@
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td></td>
+              <td>
+                @if($value['banco']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
@@ -390,7 +423,11 @@
               <td></td>
               <td colspan="4" style="text-align:left;">Reducción de Capital</td>
               <td></td>
-              <td></td>
+              <td>
+                @if($co_actual['ingresoyegresobanco_egreso_reduccioncapital_validacion_cantidad']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_reduccioncapital_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_reduccioncapital']}}</b></td>
               <td></td>
@@ -402,7 +439,11 @@
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td></td>
+              <td>
+                @if($value['banco']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
@@ -414,7 +455,11 @@
               <td></td>
               <td colspan="4" style="text-align:left;">Gastos administrativos y operativos</td>
               <td></td>
-              <td></td>
+              <td>
+                @if($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion_cantidad']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos']}}</b></td>
               <td></td>
@@ -426,7 +471,11 @@
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td></td>
+              <td>
+                @if($value['banco']>0)
+                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
+                @endif
+              </td>
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>

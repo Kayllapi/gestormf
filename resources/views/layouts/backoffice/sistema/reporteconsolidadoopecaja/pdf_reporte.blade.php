@@ -548,6 +548,8 @@
               <td>
                 @if($value['validacion']=='CHECK')
                 <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
+                @elseif($value['banco']>0)
+                <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
                 @endif
               </td>
               <td></td>
@@ -584,6 +586,8 @@
               <td>
                 @if($value['validacion']=='CHECK')
                 <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
+                @elseif($value['banco']>0)
+                <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
                 @endif
               </td>
               <td></td>
@@ -656,6 +660,8 @@
               <td>
                 @if($value['validacion']=='CHECK')
                 <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
+                @elseif($value['banco']>0)
+                <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
                 @endif
               </td>
               <td></td>

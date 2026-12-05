@@ -282,6 +282,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           $ingresoyegresobanco_ingreso_incrementocapital_validacion = '';
           $validacion_0 = '';
           $ingresoyegresobanco_ingreso_incrementocapital_validacion_cantidad = 0;
+          $bancos_validados = 0;
 
           // Agregado por banco en una sola consulta (antes: 1 consulta por banco).
           $ingresoyegresobanco_ingreso_incrementocapital_porbanco = DB::table('asignacioncapital')
@@ -292,7 +293,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               ->select(
                   'asignacioncapital.idbanco',
                   DB::raw('SUM(asignacioncapital.monto) as monto'),
-                  DB::raw('MAX(asignacioncapital.validar_estado) as validar_estado'),
+                  DB::raw('MIN(COALESCE(asignacioncapital.validar_estado, 0)) as validar_estado'),
                   DB::raw('COUNT(*) as cantidad'),
               )
               ->groupBy('asignacioncapital.idbanco')
@@ -306,8 +307,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $ingresoyegresobanco_ingreso_incrementocapital_monto = $agg->monto ?? 0;
               $validacion_1 = ($agg && $agg->validar_estado==1) ? 'CHECK' : '';
 
-              if($validacion_1=='CHECK' && $validacion_0 == ''){
-                  $validacion_0 = 'CHECK';
+              if($validacion_1=='CHECK'){
+                  $bancos_validados += 1;
                   $validacion_operaciones_cuenta_banco_cant += 1;
               }
 
@@ -325,7 +326,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   'validacion' => $validacion_1
               ];
           }
-          $ingresoyegresobanco_ingreso_incrementocapital_validacion = $validacion_0;
+          $ingresoyegresobanco_ingreso_incrementocapital_validacion = $ingresoyegresobanco_ingreso_incrementocapital_validacion_cantidad > 0 && $bancos_validados === $ingresoyegresobanco_ingreso_incrementocapital_validacion_cantidad ? 'CHECK' : '';
           
           $where = [];
           if($idagencia!=''){
@@ -340,6 +341,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           $ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion = '';
           $validacion_0 = '';
           $ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion_cantidad = 0;
+          $bancos_validados = 0;
 
           // Agregado por banco en una sola consulta (antes: 1 consulta por banco).
           $ingresoyegresobanco_ingreso_ingresosextraordinarios_porbanco = DB::table('ingresoextraordinario')
@@ -349,7 +351,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               ->select(
                   'ingresoextraordinario.idbanco',
                   DB::raw('SUM(ingresoextraordinario.monto) as monto'),
-                  DB::raw('MAX(ingresoextraordinario.validar_estado) as validar_estado'),
+                  DB::raw('MIN(COALESCE(ingresoextraordinario.validar_estado, 0)) as validar_estado'),
                   DB::raw('COUNT(*) as cantidad'),
               )
               ->groupBy('ingresoextraordinario.idbanco')
@@ -363,8 +365,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $ingresoyegresobanco_ingreso_ingresosextraordinarios_monto = $agg->monto ?? 0;
               $validacion_1 = ($agg && $agg->validar_estado==1) ? 'CHECK' : '';
 
-              if($validacion_1=='CHECK' && $validacion_0 == ''){
-                  $validacion_0 = 'CHECK';
+              if($validacion_1=='CHECK'){
+                  $bancos_validados += 1;
                   $validacion_operaciones_cuenta_banco_cant += 1;
               }
 
@@ -382,7 +384,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   'validacion' => $validacion_1
               ];
           }
-          $ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion = $validacion_0;
+          $ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion = $ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion_cantidad > 0 && $bancos_validados === $ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion_cantidad ? 'CHECK' : '';
           
           //-------
           
@@ -458,6 +460,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           $ingresoyegresobanco_egreso_reduccioncapital_validacion = '';
           $validacion_0 = '';
           $ingresoyegresobanco_egreso_reduccioncapital_validacion_cantidad = 0;
+          $bancos_validados = 0;
 
           // Agregado por banco en una sola consulta (antes: 1 consulta por banco).
           $ingresoyegresobanco_egreso_reduccioncapital_porbanco = DB::table('asignacioncapital')
@@ -468,7 +471,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               ->select(
                   'asignacioncapital.idbanco',
                   DB::raw('SUM(asignacioncapital.monto) as monto'),
-                  DB::raw('MAX(asignacioncapital.validar_estado) as validar_estado'),
+                  DB::raw('MIN(COALESCE(asignacioncapital.validar_estado, 0)) as validar_estado'),
                   DB::raw('COUNT(*) as cantidad'),
               )
               ->groupBy('asignacioncapital.idbanco')
@@ -482,8 +485,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $ingresoyegresobanco_egreso_reduccioncapital_monto = $agg->monto ?? 0;
               $validacion_1 = ($agg && $agg->validar_estado==1) ? 'CHECK' : '';
 
-              if($validacion_1=='CHECK' && $validacion_0 == ''){
-                  $validacion_0 = 'CHECK';
+              if($validacion_1=='CHECK'){
+                  $bancos_validados += 1;
                   $validacion_operaciones_cuenta_banco_cant += 1;
               }
 
@@ -501,7 +504,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   'validacion' => $validacion_1,
               ];
           }
-          $ingresoyegresobanco_egreso_reduccioncapital_validacion = $validacion_0;
+          $ingresoyegresobanco_egreso_reduccioncapital_validacion = $ingresoyegresobanco_egreso_reduccioncapital_validacion_cantidad > 0 && $bancos_validados === $ingresoyegresobanco_egreso_reduccioncapital_validacion_cantidad ? 'CHECK' : '';
           
           $where = [];
           if($idagencia!=''){
@@ -2067,10 +2070,8 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
         
         $validacion_1 = '';
         $compra_ingresoyegresobanco_egreso_cvventa = 0;
+        $validacion_1 = $db_cvventa->isNotEmpty() && !$db_cvventa->contains(fn ($item) => $item->validar_estado != 1) ? 'CHECK' : '';
         foreach($db_cvventa as $valueventa){
-            if($valueventa->validar_estado==1 && $validacion_1 == ''){
-                $validacion_1 = 'CHECK';
-            }
             $compra_ingresoyegresobanco_egreso_cvventa += $valueventa->venta_montoventa;
         }
 
@@ -2129,10 +2130,8 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
 
         $validacion_1 = '';
         $compra_ingresoyegresobanco_egreso_cvcompra = 0;
+        $validacion_1 = $db_cvcompra->isNotEmpty() && !$db_cvcompra->contains(fn ($item) => $item->validar_estado != 1) ? 'CHECK' : '';
         foreach($db_cvcompra as $valuecompra){
-            if($valuecompra->validar_estado==1 && $validacion_1 == ''){
-                $validacion_1 = 'CHECK';
-            }
             $compra_ingresoyegresobanco_egreso_cvcompra += $valuecompra->valorcompra;
         }
 
@@ -2190,10 +2189,8 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
     
         $validacion_1 = '';
         $ingresoyegresobanco_ingreso_incrementocapital_monto = 0;
+        $validacion_1 = $db_ingresoyegresobanco_ingreso_incrementocapital->isNotEmpty() && !$db_ingresoyegresobanco_ingreso_incrementocapital->contains(fn ($item) => $item->validar_estado != 1) ? 'CHECK' : '';
         foreach($db_ingresoyegresobanco_ingreso_incrementocapital as $valuecrediticio){
-            if($valuecrediticio->validar_estado==1 && $validacion_1 == ''){
-                $validacion_1 = 'CHECK';
-            }
             $ingresoyegresobanco_ingreso_incrementocapital_monto += $valuecrediticio->monto;
         }
 
@@ -2247,10 +2244,8 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
     
         $validacion_1 = '';
         $ingresoyegresobanco_ingreso_ingresosextraordinarios_monto = 0;
+        $validacion_1 = $db_ingresoyegresobanco_ingreso_ingresosextraordinarios->isNotEmpty() && !$db_ingresoyegresobanco_ingreso_ingresosextraordinarios->contains(fn ($item) => $item->validar_estado != 1) ? 'CHECK' : '';
         foreach($db_ingresoyegresobanco_ingreso_ingresosextraordinarios as $valuecrediticio){
-            if($valuecrediticio->validar_estado==1 && $validacion_1 == ''){
-                $validacion_1 = 'CHECK';
-            }
             $ingresoyegresobanco_ingreso_ingresosextraordinarios_monto += $valuecrediticio->monto;
         }
 
@@ -2361,10 +2356,8 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
     
         $validacion_1 = '';
         $ingresoyegresobanco_egreso_reduccioncapital_monto = 0;
+        $validacion_1 = $db_ingresoyegresobanco_egreso_reduccioncapital->isNotEmpty() && !$db_ingresoyegresobanco_egreso_reduccioncapital->contains(fn ($item) => $item->validar_estado != 1) ? 'CHECK' : '';
         foreach($db_ingresoyegresobanco_egreso_reduccioncapital as $valuecrediticio){
-            if($valuecrediticio->validar_estado==1 && $validacion_1 == ''){
-                $validacion_1 = 'CHECK';
-            }
             $ingresoyegresobanco_egreso_reduccioncapital_monto += $valuecrediticio->monto;
         }
 
@@ -2419,10 +2412,8 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
     
         $validacion_1 = '';
         $ingresoyegresocaja_egreso_gastosadministrativosyoperativos_monto = 0;
+        $validacion_1 = $db_ingresoyegresocaja_egreso_gastosadministrativosyoperativos->isNotEmpty() && !$db_ingresoyegresocaja_egreso_gastosadministrativosyoperativos->contains(fn ($item) => $item->validar_estado != 1) ? 'CHECK' : '';
         foreach($db_ingresoyegresocaja_egreso_gastosadministrativosyoperativos as $valuecrediticio){
-            if($valuecrediticio->validar_estado==1 && $validacion_1 == ''){
-                $validacion_1 = 'CHECK';
-            }
             $ingresoyegresocaja_egreso_gastosadministrativosyoperativos_monto += $valuecrediticio->monto;
         }
 

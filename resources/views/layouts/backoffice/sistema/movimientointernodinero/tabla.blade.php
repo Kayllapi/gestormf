@@ -43,20 +43,19 @@
     <span class="badge d-block" style="margin-top: 10px;text-align:center;">HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )</span>
   </div>
   <div class="row">
-    @if($fechaCierrePendiente || !$apertura_caja || $arqueocaja)
-    <div id="bloqueo-apertura-caja" class="modal-body" style="position: absolute; z-index: 100;">
-      <div class="alert bg-danger" style="height: 110px;">
-        <br>
-        <i class="fa fa-warning" style="font-size: 35px;"></i><br>
-        @if($fechaCierrePendiente)
-          <b>{{ $arqueoPendiente ? 'Falta cerrar caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' : 'Falta arquear caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' }}</b>
+@if($fechaCierrePendiente || !$apertura_caja || $arqueocaja)
+    <div class="col-12">
+      <div class="alert alert-danger text-center py-2 mb-1" role="alert">
+        <i class="fa fa-warning"></i> <b>@if($fechaCierrePendiente)
+          {{ $arqueoPendiente ? 'Falta cerrar caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' : 'Falta arquear caja '.\Carbon\Carbon::parse($fechaCierrePendiente)->format('d-m-Y').'!!' }}
         @elseif(!$apertura_caja)
-          <b>Falta aperturar caja.</b>
+          Falta aperturar caja.
         @else
-          <b>Ya esta arqueado la caja!!</b>
-        @endif
+          Ya esta arqueado la caja!!
+        @endif</b>
       </div>
     </div>
+    <style>#form-result-giro_retiro1 .registrar-retiro { display: none; }</style>
     @endif
     <div class="col-md-6">
       <div class="mb-1">

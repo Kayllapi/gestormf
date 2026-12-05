@@ -43,36 +43,21 @@
           </div>
   </div>
   <div class="row">
-      @if(!$validacionDiaria['arqueocaja'])
-            <div class="modal-body" style="position: absolute; z-index: 100;">
-                <div class="alert bg-danger" style="height: 110px;">
-                <br>
-                <i class="fa fa-warning" style="font-size: 35px;"></i> <br>
-                <b>Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!</b>
-                </div>
-            </div>
+      @if(!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'] || !$apertura_caja || $arqueocaja)
+    <div class="col-12">
+      <div class="alert alert-danger text-center py-2 mb-1" role="alert">
+        <i class="fa fa-warning"></i> <b>@if(!$validacionDiaria['arqueocaja'])
+          Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
         @elseif(!$validacionDiaria['cierre_caja'])
-            <div class="modal-body" style="position: absolute; z-index: 100;">
-                <div class="alert bg-danger" style="height: 110px;">
-                <br>
-                <i class="fa fa-warning" style="font-size: 35px;"></i> <br>
-                <b>Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!</b>
-                </div>
-            </div>
-        @elseif (!$apertura_caja)
-      <div class="modal-body" style="position: absolute; z-index: 100;">
-        <div class="alert bg-danger" style="height: 110px;">
-          <i class="fa fa-warning" style="font-size: 35px;"></i> <br>
-          <b>Falta aperturar caja.</b>
-        </div>
+          Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+        @elseif(!$apertura_caja)
+          Falta aperturar caja.
+        @else
+          Ya esta arqueado la caja!!
+        @endif</b>
       </div>
-    @elseif($arqueocaja)
-      <div class="modal-body" style="position: absolute; z-index: 100;">
-        <div class="alert bg-danger" style="height: 110px;">
-        <i class="fa fa-warning" style="font-size: 35px;"></i> <br>
-        <b>Ya esta arqueado la caja!!</b>
-        </div>
-      </div>
+    </div>
+    <style>#form-result-giro_retiro2 .registrar-retiro { display: none; }</style>
     @endif
     <div class="col-md-6">
       <div class="mb-1 mt-2">

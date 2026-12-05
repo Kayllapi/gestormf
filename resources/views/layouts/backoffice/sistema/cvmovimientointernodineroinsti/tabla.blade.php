@@ -45,7 +45,7 @@
   <div class="row">
       @if(!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'] || !$apertura_caja || $arqueocaja)
     <div class="col-12">
-      <div class="alert alert-danger text-center py-2 mb-1" role="alert">
+      <div class="alert bg-danger text-center py-2 mb-1" role="alert">
         <i class="fa fa-warning"></i> <b>@if(!$validacionDiaria['arqueocaja'])
           Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
         @elseif(!$validacionDiaria['cierre_caja'])

@@ -2013,12 +2013,7 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
             $banco_tenencxc += $value->total_pagar_tenencia+$value->total_pagar_penalidad+$value->total_pagar_compensatorio;
         }
             
-        if($validacion_1=='CHECK'){
-            $validacion_operaciones_cuenta_banco_cant += 1;
-        }
-    
         if(count($bancosdatas)>0){
-            $validacion_cantidad += 1;
             $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion_cantidad += 1;
         }
     
@@ -2091,11 +2086,12 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
             'banco_cuenta' => '(******'.substr($valuebancos->cuenta, -4).')',
             'banco' => number_format($compra_ingresoyegresobanco_egreso_cvventa, 2, '.', ''),
             'validacion' => $validacion_1,
+            'tiene_operaciones' => $db_cvventa->isNotEmpty(),
         ];
     }
     $faltantes = array_filter(
         $ingresoyegresobanco_ingreso_cvventas,
-        fn($b) => $b['banco'] > 0 && $b['validacion'] !== 'CHECK'
+        fn($b) => $b['tiene_operaciones'] && $b['validacion'] !== 'CHECK'
     );
     if (!empty($faltantes)) {
         $validacion_0 = '';
@@ -2153,11 +2149,12 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
             'banco_cuenta' => '(******'.substr($valuebancos->cuenta, -4).')',
             'banco' => number_format($compra_ingresoyegresobanco_egreso_cvcompra, 2, '.', ''),
             'validacion' => $validacion_1,
+            'tiene_operaciones' => $db_cvcompra->isNotEmpty(),
         ];
     }
     $faltantes = array_filter(
         $ingresoyegresobanco_egreso_cvcompras,
-        fn($b) => $b['banco'] > 0 && $b['validacion'] !== 'CHECK'
+        fn($b) => $b['tiene_operaciones'] && $b['validacion'] !== 'CHECK'
     );
     if (!empty($faltantes)) {
         $validacion_0 = '';
@@ -2312,12 +2309,7 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
             $desembolsos_ingresoyegresobanco_egreso_crediticio += $valuecrediticio->monto_solicitado;
         }
             
-        if($validacion_1=='CHECK'){
-            $validacion_operaciones_cuenta_banco_cant += 1;
-        }
-    
         if(count($db_desembolsos_ingresoyegresobanco_egreso_crediticio)>0){
-            $validacion_cantidad += 1;
             $ingresoyegresobanco_egreso_crediticio_validacion_cantidad += 1;
         }
     

@@ -312,7 +312,7 @@
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
               <td>
-                @if($value['banco']>0)
+                @if($value['tiene_operaciones'])
                   <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
                 @endif
               </td>
@@ -408,7 +408,7 @@
               <td></td>
               <td colspan="4" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
               <td>
-                @if($value['banco']>0)
+                @if($value['tiene_operaciones'])
                   <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($value['validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="20px">
                 @endif
               </td>

@@ -211,7 +211,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           $ingresoyegresobanco_ingreso_crediticio_cnpcp = 0;
           $ingresoyegresobanco_ingreso_crediticio_cnpcps_bancos = [];
           $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion = '';
-          $validacion_0 = '';
+          $bancos_validados = 0;
           $validacion_cantidad = 0;
           $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion_cantidad = 0;
 
@@ -228,7 +228,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   DB::raw('SUM(credito_cobranzacuota.total_pagar_interes) as banco_interes'),
                   DB::raw('SUM(credito_cobranzacuota.total_pagar_comision + credito_cobranzacuota.total_pagar_cargo) as banco_desgravcargo'),
                   DB::raw('SUM(credito_cobranzacuota.total_pagar_tenencia + credito_cobranzacuota.total_pagar_penalidad + credito_cobranzacuota.total_pagar_compensatorio) as banco_tenencxc'),
-                  DB::raw('MAX(credito_cobranzacuota.validar_estado) as validar_estado'),
+                  DB::raw('MIN(COALESCE(credito_cobranzacuota.validar_estado, 0)) as validar_estado'),
                   DB::raw('COUNT(*) as cantidad'),
               )
               ->groupBy('credito_cobranzacuota.idbanco')
@@ -244,8 +244,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $banco_tenencxc = $bancodatas_agg->banco_tenencxc ?? 0;
               $validacion_1 = ($bancodatas_agg && $bancodatas_agg->validar_estado==1) ? 'CHECK' : '';
 
-              if($validacion_1=='CHECK' && $validacion_0 == ''){
-                  $validacion_0 = 'CHECK';
+              if($validacion_1=='CHECK'){
+                  $bancos_validados += 1;
                   $validacion_operaciones_cuenta_banco_cant += 1;
               }
 
@@ -264,10 +264,11 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   'banco_desgravcargo' => number_format($banco_desgravcargo, 2, '.', ''),
                   'banco_tenencxc' => number_format($banco_tenencxc, 2, '.', ''),
                   'banco' => number_format($banco_capital+$banco_interes+$banco_desgravcargo+$banco_tenencxc, 2, '.', ''),
-                  'validacion' => $validacion_1
+                  'validacion' => $validacion_1,
+                  'tiene_operaciones' => $bancodatas_agg && $bancodatas_agg->cantidad > 0,
               ];
           }
-          $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion = $validacion_0;
+          $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion = $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion_cantidad > 0 && $bancos_validados === $ingresoyegresobanco_ingreso_crediticio_cnpcps_validacion_cantidad ? 'CHECK' : '';
           
           $where = [];
           if($idagencia!=''){
@@ -399,7 +400,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
           $ingresoyegresobanco_egreso_crediticio = 0;
           $ingresoyegresobanco_egreso_crediticio_bancos = [];
           $ingresoyegresobanco_egreso_crediticio_validacion = '';
-          $validacion_0 = '';
+          $bancos_validados = 0;
           $ingresoyegresobanco_egreso_crediticio_validacion_cantidad = 0;
 
           // Agregado por banco en una sola consulta (antes: 1 consulta por banco).
@@ -412,7 +413,7 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               ->select(
                   'credito_formapago.idbanco',
                   DB::raw('SUM(credito.monto_solicitado) as monto_solicitado'),
-                  DB::raw('MAX(credito.validar_estado) as validar_estado'),
+                  DB::raw('MIN(COALESCE(credito.validar_estado, 0)) as validar_estado'),
                   DB::raw('COUNT(*) as cantidad'),
               )
               ->groupBy('credito_formapago.idbanco')
@@ -426,8 +427,8 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
               $desembolsos_ingresoyegresobanco_egreso_crediticio = $agg->monto_solicitado ?? 0;
               $validacion_1 = ($agg && $agg->validar_estado==1) ? 'CHECK' : '';
 
-              if($validacion_1=='CHECK' && $validacion_0 == ''){
-                  $validacion_0 = 'CHECK';
+              if($validacion_1=='CHECK'){
+                  $bancos_validados += 1;
                   $validacion_operaciones_cuenta_banco_cant += 1;
               }
 
@@ -443,9 +444,10 @@ function consolidadooperaciones($tienda,$idagencia,$fechacorte){
                   'banco_cuenta' => '(******'.substr($valuebancos->cuenta, -5).')',
                   'banco' => number_format($desembolsos_ingresoyegresobanco_egreso_crediticio, 2, '.', ''),
                   'validacion' => $validacion_1,
+                  'tiene_operaciones' => $agg && $agg->cantidad > 0,
               ];
           }
-          $ingresoyegresobanco_egreso_crediticio_validacion = $validacion_0;
+          $ingresoyegresobanco_egreso_crediticio_validacion = $ingresoyegresobanco_egreso_crediticio_validacion_cantidad > 0 && $bancos_validados === $ingresoyegresobanco_egreso_crediticio_validacion_cantidad ? 'CHECK' : '';
           
           $where = [];
           if($idagencia!=''){

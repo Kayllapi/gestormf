@@ -1,3 +1,4 @@
+@include('layouts.backoffice.sistema.movimientointernodinero.color_deposito_seleccionado')
 <div class="modal-header">
     <h5 class="modal-title">
      Movimiento Interno de Efectivo Institucional

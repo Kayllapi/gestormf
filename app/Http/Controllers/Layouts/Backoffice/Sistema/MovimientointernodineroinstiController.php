@@ -374,7 +374,7 @@ class MovimientointernodineroinstiController extends Controller
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $bgcolor = '';
                 if($value->idresponsable==0){
-                    $bgcolor = 'style="background-color: #ffb8b8;"';
+                    $bgcolor = 'style="background-color: #ffc9ca;"';
                 }
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_deposito2(this)' ".$bgcolor.">
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>

@@ -229,7 +229,7 @@
                   REPORTE DE <br>ARQUEO
                 </button>
                 <br><br>
-                <span style="color: #e64343">Excedente Efec. Físico Registrar en Ingr. Extraordinario Opción Remanente Cdre. para regularización</span>
+                <span style="color: #e64343">Excedente Efec. Físico Registrar en Ingr. Extraordinario Opción Remanente Cdre.  al día siguiente para regularización</span>
               </div>
           </div>
           @if(!$arqueocaja)

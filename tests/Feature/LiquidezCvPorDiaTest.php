@@ -10,6 +10,32 @@ use Tests\TestCase;
 
 class LiquidezCvPorDiaTest extends TestCase
 {
+    public function test_saldo_apertura_cierre_conserva_el_estado_y_omite_liquidez(): void
+    {
+        config(['database.default' => 'saldo_cierre_test', 'database.connections.saldo_cierre_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);
+        Schema::create('cvmovimientointernodinero', function (Blueprint $table) {
+            $table->integer('id'); $table->integer('idtienda'); $table->integer('idestadoeliminado');
+            $table->dateTime('fecharegistro'); $table->integer('idtipomovimientointerno'); $table->integer('idfuenteretiro');
+            $table->integer('idresponsable'); $table->integer('idcvmovimientointernodinero'); $table->decimal('monto');
+        });
+        foreach ([
+            [1, '2026-12-04 08:00:00', 5, 6, 700, 0, 0],
+            [2, '2026-12-04 08:01:00', 6, 1, 700, 1, 1],
+            [3, '2026-12-04 12:00:00', 1, 8, 100, 0, 0],
+            [4, '2026-12-04 12:01:00', 2, 3, 100, 1, 3],
+            [5, '2026-12-04 18:00:00', 5, 8, 700, 0, 0],
+            [6, '2026-12-04 18:01:00', 6, 3, 700, 1, 5],
+            [7, '2026-12-06 08:00:00', 5, 6, 350, 0, 0],
+            [8, '2026-12-06 08:01:00', 6, 1, 350, 1, 7],
+        ] as [$id, $fecha, $tipo, $fuente, $monto, $responsable, $padre]) {
+            DB::table('cvmovimientointernodinero')->insert(['id' => $id, 'idtienda' => 1, 'idestadoeliminado' => 1, 'fecharegistro' => $fecha, 'idtipomovimientointerno' => $tipo, 'idfuenteretiro' => $fuente, 'monto' => $monto, 'idresponsable' => $responsable, 'idcvmovimientointernodinero' => $padre]);
+        }
+        $this->assertSame(0.0, LiquidezPorDia::saldoAperturaCierre(1, '2026-12-04'));
+        $this->assertSame(0.0, LiquidezPorDia::saldoAperturaCierre(1, '2026-12-05'));
+        $this->assertSame(350.0, LiquidezPorDia::saldoAperturaCierre(1, '2026-12-06'));
+        $this->assertNull(LiquidezPorDia::saldoAperturaCierre(1, '2026-12-03'));
+    }
+
     public function test_caja_filtra_el_corte_y_retiros_con_deposito_confirmado(): void
     {
         config(['database.default' => 'liquidez_caja_test', 'database.connections.liquidez_caja_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);

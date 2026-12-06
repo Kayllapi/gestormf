@@ -60,6 +60,8 @@ class ReporteconsolidadoopeinstiadminController extends Controller
         }
         else if($request->input('view') == 'pdf_reporte'){
           $co_actual = \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
+          $saldoCierre = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $request->corte, false);
+          if ($saldoCierre !== null) $co_actual['efectivo_caja_corte'] = number_format($saldoCierre, 2, '.', '');
           $arqueoActual = DB::table('arqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->first();
           if ($arqueoActual) {
               $co_actual['resultado'] = number_format((float) $arqueoActual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueoActual), 2, '.', '');
@@ -94,6 +96,8 @@ class ReporteconsolidadoopeinstiadminController extends Controller
                 $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
                 $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+                $saldoCierreAnterior = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $corteAnterior, false);
+                if ($saldoCierreAnterior !== null) $co_anterior->efectivo_caja_corte = number_format($saldoCierreAnterior, 2, '.', '');
                 $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 

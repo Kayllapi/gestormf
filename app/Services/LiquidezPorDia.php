@@ -7,6 +7,35 @@ use Illuminate\Support\Facades\DB;
 
 class LiquidezPorDia
 {
+    public static function saldoAperturaCierre($agencia, string $corte, bool $compraVenta = true): ?float
+    {
+        $tabla = $compraVenta ? 'cvmovimientointernodinero' : 'movimientointernodinero';
+        $padre = $compraVenta ? 'idcvmovimientointernodinero' : 'idmovimientointernodinero';
+        $movimiento = DB::table($tabla.' as retiro')
+            ->where('retiro.idtienda', $agencia)
+            ->where('retiro.idestadoeliminado', 1)
+            ->where('retiro.idtipomovimientointerno', 5)
+            ->whereIn('retiro.idfuenteretiro', [6, 8])
+            ->where('retiro.fecharegistro', '<=', $corte.' 23:59:59')
+            ->whereExists(function ($query) use ($tabla, $padre) {
+                $query->selectRaw('1')->from($tabla.' as deposito')
+                    ->whereColumn('deposito.'.$padre, 'retiro.id')
+                    ->where('deposito.idestadoeliminado', 1)
+                    ->where('deposito.idresponsable', '<>', 0);
+            })
+            ->orderByRaw('DATE(retiro.fecharegistro) DESC')
+            ->orderByDesc('retiro.idfuenteretiro')
+            ->orderByDesc('retiro.fecharegistro')
+            ->orderByDesc('retiro.id')
+            ->first(['retiro.idfuenteretiro', 'retiro.monto']);
+
+        if (!$movimiento) {
+            return null;
+        }
+
+        return (int) $movimiento->idfuenteretiro === 8 ? 0.0 : (float) $movimiento->monto;
+    }
+
     public static function saldoContableArqueo(object $arqueo): float
     {
         $total = (float) $arqueo->total;

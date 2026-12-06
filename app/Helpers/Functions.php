@@ -2588,7 +2588,6 @@ function cvconsolidadooperaciones($tienda,$idagencia,$fechacorte){
         ->where('cvmovimientointernodinero.idestadoeliminado',1)
         ->where('cvmovimientointernodinero.idfuenteretiro',8)
         ->where('cvm.idresponsable','<>',0)
-        ->where('cvmovimientointernodinero.idcvarqueocaja_cierre', '<>', 0)
         ->where($where)
         ->sum('cvmovimientointernodinero.monto');
     

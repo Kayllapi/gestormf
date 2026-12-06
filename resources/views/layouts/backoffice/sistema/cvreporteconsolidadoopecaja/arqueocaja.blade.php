@@ -42,10 +42,15 @@
                           value="{{$resposanble->nombrecompleto}}" disabled>
                 </div>
                 <div class="col-sm-3"></div>
-                <label for="fecha_inicio" class="col-sm-3 col-form-label">Efectivo Físico en Caja al Arqueo S/.:</label>
+                <label for="fecha_inicio" class="col-sm-3 col-form-label">Efec. Físico en Caja al Arq. S/.:</label>
                 <div class="col-sm-3">
                     <input type="text" class="form-control" 
                           value="{{$arqueocaja->total}}" disabled>
+                </div>
+                <div class="w-100"></div>
+                <label class="col-sm-3 col-form-label">Diferencia de Arqueo S/.:</label>
+                <div class="col-sm-3">
+                    <input type="text" class="form-control" value="{{ number_format((float) $arqueocaja->total - (float) $consolidadooperaciones['efectivo_caja_corte'], 2, '.', '') }}" disabled>
                 </div>
               @else
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Saldo Contable en Caja (S/.):</label>

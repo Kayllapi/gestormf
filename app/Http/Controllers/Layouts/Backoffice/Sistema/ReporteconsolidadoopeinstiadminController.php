@@ -60,10 +60,6 @@ class ReporteconsolidadoopeinstiadminController extends Controller
         }
         else if($request->input('view') == 'pdf_reporte'){
           $co_actual = \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
-          $resultadoArqueo = DB::table('arqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->value('resultado');
-          if ($resultadoArqueo !== null) {
-              $co_actual['resultado'] = number_format((float) $resultadoArqueo, 2, '.', '');
-          }
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
             $co_anterior = DB::table('arqueocaja')

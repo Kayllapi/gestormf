@@ -246,7 +246,7 @@
                       </tr>
                       <tr>
                         <td>III. Diferencia de Arqueo (S/.)<b>:</b></td>
-                        <td>S/. {{ number_format((float) $arqueocaja->resultado, 2, '.', '') }}</td>
+                        <td>S/. {{ number_format((float) $arqueocaja->total - (float) $efectivo_caja_corte, 2, '.', '') }}</td>
                       </tr>
                     </tbody>
                   </table>

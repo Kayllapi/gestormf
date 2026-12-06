@@ -177,8 +177,8 @@ class CvreporteconsolidadoopecajaController extends Controller
                 'indicador_reserva_legal' => $co['indicador_reserva_legal'],
                 'validacion_operaciones_cuenta_banco' => $co['validacion_operaciones_cuenta_banco'],
                 'efectivo_caja_corte' => $co['efectivo_caja_corte'],
-                'efectivo_caja_arqueo' => $co['efectivo_caja_arqueo'],
-                'resultado' => $co['resultado'],
+                'efectivo_caja_arqueo' => $request->total_arqueocaja,
+                'resultado' => (float) $request->total_arqueocaja - (float) $co['efectivo_caja_corte'],
 
                 'eliminado_idresponsable' => 0,
                 'eliminado_idresponsable_permiso' => 0,
@@ -345,9 +345,6 @@ class CvreporteconsolidadoopecajaController extends Controller
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
-          if ($data_actual && $data_actual->resultado !== null) {
-              $co_actual['resultado'] = number_format((float) $data_actual->resultado, 2, '.', '');
-          }
           $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
               'co_anterior' => $co_anterior,
@@ -403,6 +400,7 @@ class CvreporteconsolidadoopecajaController extends Controller
         }
         else if($request->input('view') == 'reporte_arqueocaja_pdf'){
             $agencia = DB::table('tienda')->whereId($request->idagencia_reporte_arqueocaja)->first();
+            $co = cvconsolidadooperaciones($tienda, $request->idagencia_reporte_arqueocaja, $request->fecha_reporte_arqueocaja);
             $arqueocaja = DB::table('cvarqueocaja')
                 ->join('users','users.id','cvarqueocaja.idresponsable_registro')
                 ->join('permiso','permiso.id','cvarqueocaja.idresponsable_registro_idpermiso')
@@ -479,6 +477,7 @@ class CvreporteconsolidadoopecajaController extends Controller
                 'agencia' => $agencia,
                 'corte' => $request->fecha_reporte_arqueocaja,
                 'arqueocaja' => $arqueocaja,
+                'efectivo_caja_corte' => $co['efectivo_caja_corte'],
                 'arqueocaja_denominacion_1' => $arqueocaja_denominacion_1,
                 'arqueocaja_denominacion_2' => $arqueocaja_denominacion_2,
                 'arqueocaja_denominacion_3' => $arqueocaja_denominacion_3,

@@ -139,9 +139,9 @@
               <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Caja</td>
               <td colspan="2" style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['arqueo_caja']}}</b></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['saldos_caja']}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['efectivo_caja_corte']}}</b></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->arqueo_caja:'0.00'}}</b></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_caja:'0.00'}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->efectivo_caja_corte:'0.00'}}</b></td>
             </tr>
             <tr>
               <td style="border-bottom: 2px solid #000;"></td>

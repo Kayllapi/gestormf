@@ -402,6 +402,8 @@ class ReporteconsolidadoopecajaController extends Controller
               ->first();
           if ($data_actual) {
               $co_actual['resultado'] = number_format((float) $data_actual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($data_actual), 2, '.', '');
+          } else {
+              $co_actual['resultado'] = '0.00';
           }
           $html = view(sistema_view().'/reporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,

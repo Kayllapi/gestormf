@@ -50,6 +50,8 @@ class CvreporteconsolidadoopeadminController extends Controller
             $arqueoActual = DB::table('cvarqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->first();
             if ($arqueoActual) {
                 $co_actual['resultado'] = number_format((float) $arqueoActual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueoActual), 2, '.', '');
+            } else {
+                $co_actual['resultado'] = '0.00';
             }
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);

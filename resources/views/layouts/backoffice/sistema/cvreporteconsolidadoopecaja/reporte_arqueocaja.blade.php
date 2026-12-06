@@ -17,7 +17,7 @@
           <div class="row">
               <label for="fecha_inicio" class="col-sm-2 col-form-label">FECHA:</label>
               <div class="col-sm-3">
-                  <input type="date" class="form-control" value="{{now()->format('Y-m-d')}}" id="fecha_reporte_arqueocaja">
+                  <input type="date" class="form-control" value="{{ $corte ?: now()->format('Y-m-d') }}" id="fecha_reporte_arqueocaja">
               </div>
               <div class="col-sm-2">
                   <button type="button" class="btn btn-success" onclick="reporte_arqueocaja_pdf()"><i class="fa-solid fa-search"></i> FILTRAR</button>
@@ -39,4 +39,4 @@
         let idagencia_reporte_arqueocaja = $('#idagencia_reporte_arqueocaja').val();
         $('#iframe_reporte_arqueocaja').attr('src','{{ url('/backoffice/'.$tienda->id.'/cvreporteconsolidadoopecaja/0/edit?view=reporte_arqueocaja_pdf') }}&fecha_reporte_arqueocaja='+fecha_reporte_arqueocaja+'&idagencia_reporte_arqueocaja='+idagencia_reporte_arqueocaja+'#zoom=100');
     }
-</script> 
+</script>

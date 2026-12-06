@@ -393,6 +393,9 @@ class ReporteconsolidadoopecajaController extends Controller
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
+          if ($data_actual && $data_actual->resultado !== null) {
+              $co_actual['resultado'] = number_format((float) $data_actual->resultado, 2, '.', '');
+          }
           $html = view(sistema_view().'/reporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
               'detalle_crediticio' => $request->input('view') === 'pdf_reporte_institucional',
@@ -447,6 +450,7 @@ class ReporteconsolidadoopecajaController extends Controller
                 'tienda' => $tienda,
                 'agencias' => $agencias,
                 'agencia' => $agencia,
+                'corte' => $request->corte,
             ]);
         }
         else if($request->input('view') == 'reporte_arqueocaja_pdf'){

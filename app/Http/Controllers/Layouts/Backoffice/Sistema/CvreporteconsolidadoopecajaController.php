@@ -345,6 +345,9 @@ class CvreporteconsolidadoopecajaController extends Controller
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
+          if ($data_actual && $data_actual->resultado !== null) {
+              $co_actual['resultado'] = number_format((float) $data_actual->resultado, 2, '.', '');
+          }
           $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
               'co_anterior' => $co_anterior,
@@ -395,6 +398,7 @@ class CvreporteconsolidadoopecajaController extends Controller
                 'tienda' => $tienda,
                 'agencias' => $agencias,
                 'agencia' => $agencia,
+                'corte' => $request->corte,
             ]);
         }
         else if($request->input('view') == 'reporte_arqueocaja_pdf'){

@@ -45,6 +45,10 @@ class CvreporteconsolidadoopeadminController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
             $co_actual = \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
+            $resultadoArqueo = DB::table('cvarqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->value('resultado');
+            if ($resultadoArqueo !== null) {
+                $co_actual['resultado'] = number_format((float) $resultadoArqueo, 2, '.', '');
+            }
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');

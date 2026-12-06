@@ -42,7 +42,7 @@
                           value="{{$resposanble->nombrecompleto}}" disabled>
                 </div>
                 <div class="col-sm-3"></div>
-                <label for="fecha_inicio" class="col-sm-3 col-form-label">Total S/.:</label>
+                <label for="fecha_inicio" class="col-sm-3 col-form-label">Efectivo Físico en Caja al Arqueo S/.:</label>
                 <div class="col-sm-3">
                     <input type="text" class="form-control"
                           value="{{$arqueocaja->total}}" disabled>
@@ -323,7 +323,8 @@
 
     function reporte_arqueocaja(){
         let idagencia = $('#idagencia').val();
-        let url = "{{ url('backoffice/'.$tienda->id) }}/reporteconsolidadoopecaja/0/edit?view=reporte_arqueocaja&idagencia="+idagencia;
+        let corte = @json($corte);
+        let url = "{{ url('backoffice/'.$tienda->id) }}/reporteconsolidadoopecaja/0/edit?view=reporte_arqueocaja&idagencia="+encodeURIComponent(idagencia)+"&corte="+encodeURIComponent(corte);
         modal({ route: url })
     }
 

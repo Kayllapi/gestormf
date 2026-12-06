@@ -241,8 +241,12 @@
                         <td style="width:120px;">{{$arqueocaja->validacion_operaciones_cuenta_banco}}</td>
                       </tr>
                       <tr>
-                        <td>II. Total de Efectivo en Caja al Arqueo<b>:</b></td>
+                        <td>II. Efectivo Físico en Caja al Arqueo (S/.)<b>:</b></td>
                         <td>S/. {{$arqueocaja->total}}</td>
+                      </tr>
+                      <tr>
+                        <td>III. Diferencia de Arqueo (S/.)<b>:</b></td>
+                        <td>S/. {{ number_format((float) $arqueocaja->resultado, 2, '.', '') }}</td>
                       </tr>
                     </tbody>
                   </table>

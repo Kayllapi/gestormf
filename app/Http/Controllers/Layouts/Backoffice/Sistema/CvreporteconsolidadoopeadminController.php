@@ -45,6 +45,10 @@ class CvreporteconsolidadoopeadminController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
             $co_actual = \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
+            $arqueoActual = DB::table('cvarqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->first();
+            if ($arqueoActual) {
+                $co_actual['resultado'] = number_format((float) $arqueoActual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueoActual), 2, '.', '');
+            }
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
@@ -73,7 +77,10 @@ class CvreporteconsolidadoopeadminController extends Controller
 
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
+                $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
+                $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+                $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 
             $data_actual = DB::table('cvmovimientointernodinero as apertura')

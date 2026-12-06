@@ -50,7 +50,7 @@
                 <div class="w-100"></div>
                 <label class="col-sm-3 col-form-label">Diferencia de Arqueo S/.:</label>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control" value="{{ number_format((float) $arqueocaja->total - (float) $consolidadooperaciones['efectivo_caja_corte'], 2, '.', '') }}" disabled>
+                    <input type="text" class="form-control" value="{{ number_format((float) $arqueocaja->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueocaja), 2, '.', '') }}" disabled>
                 </div>
               @else
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Saldo Contable en Caja (S/.):</label>

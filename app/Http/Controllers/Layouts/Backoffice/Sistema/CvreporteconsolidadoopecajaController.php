@@ -338,13 +338,19 @@ class CvreporteconsolidadoopecajaController extends Controller
             }
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
+                $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
+                $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+                $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 
           $data_actual = DB::table('cvarqueocaja')
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
+          if ($data_actual) {
+              $co_actual['resultado'] = number_format((float) $data_actual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($data_actual), 2, '.', '');
+          }
           $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
               'co_anterior' => $co_anterior,
@@ -477,7 +483,7 @@ class CvreporteconsolidadoopecajaController extends Controller
                 'agencia' => $agencia,
                 'corte' => $request->fecha_reporte_arqueocaja,
                 'arqueocaja' => $arqueocaja,
-                'efectivo_caja_corte' => $co['efectivo_caja_corte'],
+                'efectivo_caja_corte' => $arqueocaja ? \App\Services\LiquidezPorDia::saldoContableArqueo($arqueocaja) : $co['efectivo_caja_corte'],
                 'arqueocaja_denominacion_1' => $arqueocaja_denominacion_1,
                 'arqueocaja_denominacion_2' => $arqueocaja_denominacion_2,
                 'arqueocaja_denominacion_3' => $arqueocaja_denominacion_3,

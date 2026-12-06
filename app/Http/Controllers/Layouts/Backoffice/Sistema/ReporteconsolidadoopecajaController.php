@@ -386,13 +386,19 @@ class ReporteconsolidadoopecajaController extends Controller
 
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
+                $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
+                $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior, false);
+                $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 
           $data_actual = DB::table('arqueocaja')
               ->where('idagencia',$request->idagencia)
               ->where('corte',$request->corte)
               ->first();
+          if ($data_actual) {
+              $co_actual['resultado'] = number_format((float) $data_actual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($data_actual), 2, '.', '');
+          }
           $html = view(sistema_view().'/reporteconsolidadoopecaja/pdf_reporte',[
               'co_actual' => $co_actual,
               'detalle_crediticio' => $request->input('view') === 'pdf_reporte_institucional',
@@ -494,7 +500,7 @@ class ReporteconsolidadoopecajaController extends Controller
                 'agencia' => $agencia,
                 'corte' => $request->fecha_reporte_arqueocaja,
                 'arqueocaja' => $arqueocaja,
-                'efectivo_caja_corte' => $co['efectivo_caja_corte'],
+                'efectivo_caja_corte' => $arqueocaja ? \App\Services\LiquidezPorDia::saldoContableArqueo($arqueocaja) : $co['efectivo_caja_corte'],
                 'arqueocaja_denominacion_1' => $arqueocaja_denominacion_1,
                 'arqueocaja_denominacion_2' => $arqueocaja_denominacion_2,
                 'arqueocaja_denominacion_3' => $arqueocaja_denominacion_3,

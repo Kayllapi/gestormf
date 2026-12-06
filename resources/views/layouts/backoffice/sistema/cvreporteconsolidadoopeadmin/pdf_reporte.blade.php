@@ -726,7 +726,7 @@
               <td></td>
               <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['resultado']}}</b></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ $co_anterior ? number_format((float) $co_anterior->efectivo_caja_arqueo - (float) $co_anterior->ret_caja_reservacf_total, 2, '.', '') : '0.00' }}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ $co_anterior ? $co_anterior->resultado : '0.00' }}</b></td>
             </tr>
             <tr>
               <td colspan="11"></td>

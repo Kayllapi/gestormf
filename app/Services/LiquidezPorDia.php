@@ -7,6 +7,17 @@ use Illuminate\Support\Facades\DB;
 
 class LiquidezPorDia
 {
+    public static function saldoContableArqueo(object $arqueo): float
+    {
+        $total = (float) $arqueo->total;
+        if ($arqueo->efectivo_caja_arqueo !== null && $arqueo->resultado !== null
+            && round((float) $arqueo->efectivo_caja_arqueo, 2) === round($total, 2)) {
+            return round($total - (float) $arqueo->resultado, 2);
+        }
+
+        return (float) $arqueo->efectivo_caja_corte;
+    }
+
     public static function separarAperturas(array $consolidado, $agencia, string $corte): array
     {
         $liquidez = self::aplicar($consolidado, $agencia, $corte, false, false);

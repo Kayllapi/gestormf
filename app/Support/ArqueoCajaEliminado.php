@@ -7,6 +7,26 @@ use Illuminate\Support\Facades\DB;
 
 class ArqueoCajaEliminado
 {
+    public static function cierreConfirmado(string $tipo, object $arqueo): bool
+    {
+        $tabla = $tipo === 'cv' ? 'cvmovimientointernodinero' : 'movimientointernodinero';
+        $padre = $tipo === 'cv' ? 'idcvmovimientointernodinero' : 'idmovimientointernodinero';
+
+        return DB::table($tabla.' as deposito')
+            ->join($tabla.' as retiro', 'retiro.id', '=', 'deposito.'.$padre)
+            ->where('retiro.idtienda', $arqueo->idagencia)
+            ->where('retiro.idestadoeliminado', 1)
+            ->where('retiro.idtipomovimientointerno', 5)
+            ->where('retiro.idfuenteretiro', 8)
+            ->whereBetween('retiro.fecharegistro', [$arqueo->corte.' 00:00:00', $arqueo->corte.' 23:59:59'])
+            ->whereColumn('deposito.idtienda', 'retiro.idtienda')
+            ->where('deposito.idestadoeliminado', 1)
+            ->where('deposito.idtipomovimientointerno', 6)
+            ->where('deposito.idfuenteretiro', 3)
+            ->where('deposito.idresponsable', '<>', 0)
+            ->exists();
+    }
+
     public static function eliminar(string $tipo, int $id, int $usuario, int $responsable): object
     {
         $tabla = $tipo === 'cv' ? 'cvarqueocaja' : 'arqueocaja';
@@ -14,6 +34,7 @@ class ArqueoCajaEliminado
         return DB::transaction(function () use ($tipo, $id, $usuario, $responsable, $tabla) {
             $arqueo = DB::table($tabla)->where('id', $id)->lockForUpdate()->first();
             abort_if(!$arqueo, 404, 'El arqueo ya no existe.');
+            abort_if(self::cierreConfirmado($tipo, $arqueo), 409, 'No se puede eliminar el arqueo porque el cierre de caja está confirmado.');
             $denominaciones = DB::table($tabla.'_denominacion')->where('idarqueocaja', $id)->get();
 
             DB::table('arqueocaja_eliminaciones')->insert([

@@ -72,7 +72,7 @@
                           ->where('corte',$date->format('Y-m-d'))
                           ->first();
                       ?>
-                      @if(!$arqueocaja_diasiguiente)
+                      @if(!$arqueocaja_diasiguiente && !\App\Support\ArqueoCajaEliminado::cierreConfirmado('normal', $arqueocaja))
                         <button type="button" class="btn btn-danger" onclick="valid_eliminar_arqueocaja()">
                           <i class="fa fa-trash"></i>
                           ELIMINAR ARQUEO<br>DE CAJA

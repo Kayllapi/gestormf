@@ -321,7 +321,7 @@ $s_categorias = DB::table('s_categoria')
 @endif
 @endsection
 @section('scripts')
-<link rel="stylesheet" href="{{ url('public/layouts/css/menuhorizontal_1.css') }}">
+<link rel="stylesheet" href="{{ asset('layouts/css/menuhorizontal_1.css') }}">
 <script src="{{ url('public/layouts/js/menuhorizontal_1.js') }}"></script>
 <style>
   .color-bg,

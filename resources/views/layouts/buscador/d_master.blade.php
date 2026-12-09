@@ -441,7 +441,7 @@
 @section('scripts')
 @section('tiendascripts')
 @show
-<link rel="stylesheet" href="{{ url('public/layouts/css/menuhorizontal_1.css') }}">
+<link rel="stylesheet" href="{{ asset('layouts/css/menuhorizontal_1.css') }}">
 <script src="{{ url('public/layouts/js/menuhorizontal_1.js') }}"></script>
 <script src="https://checkout.culqi.com/js/v3"></script>
 <style>

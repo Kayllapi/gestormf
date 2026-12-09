@@ -179,7 +179,7 @@ $usuario = DB::table('users')
 @endsection
 @section('scripts')
 <link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css">
-<link rel="stylesheet" type="text/css" href="{{ url('public/layouts/css/menuvertical.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('layouts/css/menuvertical.css') }}">
 
 <script type="text/javascript">
   var width = $(window).width();

@@ -12,13 +12,13 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
         <meta name="robots" content="index, follow"/>
         <title>{{ $tienda->nombreagencia }}</title>
         
-        <link rel="shortcut icon" href="{{ url('/public/backoffice/sistema/logo_gestormf_icono1.png') }}">
+        <link rel="shortcut icon" href="{{ asset('backoffice/sistema/logo_gestormf_icono1.png') }}">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"/>
         <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css"/>
-        <link rel="stylesheet" href="{{ url('public/nuevosistema/librerias/app/app.css') }}"/>
+        <link rel="stylesheet" href="{{ asset('nuevosistema/librerias/app/app.css') }}"/>
         <style>
           
   .dataTables_scrollBody {
@@ -341,7 +341,7 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
     font-weight: bold;text-align: center;height: 35px;">
     <a class="navbar-brand" href="#" style="color: #123869">
           @if($tienda->imagen!='')
-          <img src="{{ url('public/backoffice/tienda/'.$tienda->id.'/sistema/'.$tienda->imagen) }}" 
+          <img src="{{ asset('backoffice/tienda/'.$tienda->id.'/sistema/'.$tienda->imagen) }}"
                style="height: 32px;float: left;margin-top:2px;">
           @endif
      {{ $tienda->nombre }} - {{ $tienda->nombreagencia }}</a>
@@ -509,7 +509,7 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
                 <img class="thumb" src="{{ $imagenusuario }}" class="imglogousuario" 
                       style="width: 30px;height: 30px;border-radius: 15px;">
             @else
-                <img class="thumb" src="{{ url('public/backoffice/sistema/icono_usuario.png') }}" class="imglogousuario" style="width: 30px !important;height: 30px !important;">
+                <img class="thumb" src="{{ asset('backoffice/sistema/icono_usuario.png') }}" class="imglogousuario" style="width: 30px !important;height: 30px !important;">
             @endif
             {{ $usuario->nombre }} ({{ $usuario->permiso }})
             
@@ -564,7 +564,7 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
   font-size: 250%;
 }
 </style>
-  <script src="{{ url('public/nuevosistema/librerias/jquery/3.6.3/jquery.min.js') }}"></script>
+  <script src="{{ asset('nuevosistema/librerias/jquery/3.6.3/jquery.min.js') }}"></script>
   <!--script src="https://cdn.jsdelivr.net/npm/jquery@3.5.0/dist/jquery.min.js"></script-->
   <!--script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script-->
 
@@ -573,8 +573,8 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
   <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
         <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDMz3eE2VbbQ47xCnyv1OepO_kN_t21ip8"></script>
-        <script src="{{ url('public/layouts/js/map_infobox.js') }}"></script>
-        <script src="{{ url('public/layouts/js/markerclusterer.js') }}"></script>  
+        <script src="{{ asset('layouts/js/map_infobox.js') }}"></script>
+        <script src="{{ asset('layouts/js/markerclusterer.js') }}"></script>
 
   <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
   <script src="https://cdn.datatables.net/scroller/2.0.3/js/dataTables.scroller.min.js"></script>
@@ -583,8 +583,8 @@ $moneda_dolares = DB::table('s_moneda')->whereId(2)->first();
   <script src="https://cdn.datatables.net/select/1.3.3/js/dataTables.select.min.js"></script>
   <script src="https://cdn.datatables.net/keytable/2.6.4/js/dataTables.keyTable.min.js"></script>
 
-  <script src="{{ url('public/nuevosistema/librerias/app/app.js') }}?v={{ filemtime(public_path('nuevosistema/librerias/app/app.js')) }}"></script>
-  <script src="{{ url('public/nuevosistema/librerias/app/scripts.js') }}"></script>
+  <script src="{{ asset('nuevosistema/librerias/app/app.js') }}?v={{ filemtime(public_path('nuevosistema/librerias/app/app.js')) }}"></script>
+  <script src="{{ asset('nuevosistema/librerias/app/scripts.js') }}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.7/jquery.inputmask.min.js"></script>
   <script>
     function valida_input_vacio(){

@@ -26,18 +26,18 @@
         @endif
       
         <!--=============== css  ===============-->	
-        <link rel="stylesheet" href="{{ url('public/layouts/css/reset.css') }}">
-        <link rel="stylesheet" href="{{ url('public/layouts/css/plugins.css') }}">
-        <link rel="stylesheet" href="{{ url('public/layouts/css/color.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/reset.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/plugins.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/color.css') }}">
 
         <!--=============== otros ===============-->
-        <link rel="stylesheet" href="{{ url('public/libraries/app/css/carga.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/app/css/checkbox.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/select2/select2.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/app/css/carga.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/app/css/checkbox.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/select2/select2.css') }}">
       
-        <link rel="stylesheet" type="text/css" href="{{ url('public/layouts/css/menuhorizontal.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ asset('layouts/css/menuhorizontal.css') }}">
         
-        <link rel="stylesheet" href="{{ url('public/layouts/css/style.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/style.css') }}">
 
     </head>
     <body url="{{ url('/') }}">

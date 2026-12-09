@@ -6,23 +6,23 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
     
         <!--=============== css  ===============-->	
-        <link rel="stylesheet" href="{{ url('public/layouts/css/reset.css') }}">
-        <link rel="stylesheet" href="{{ url('public/layouts/css/plugins.css') }}">
-        <link rel="stylesheet" href="{{ url('public/layouts/css/color.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/reset.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/plugins.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/color.css') }}">
 
         <!--=============== otros ===============-->
-        <link rel="stylesheet" href="{{ url('public/libraries/app/css/carga.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/app/css/checkbox.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/jstree-3.2.1/style.min.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/select2/select2.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/app/css/carga.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/app/css/checkbox.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/jstree-3.2.1/style.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/select2/select2.css') }}">
         
-        <link rel="stylesheet" href="{{ url('public/layouts/css/style.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/style.css') }}">
       
         @if($tienda!='')
         <title>{{ $tienda->nombre }}</title>
         <?php $rutaimagen = getcwd().'/public/backoffice/tienda/'.$tienda->id.'/logo/'.$tienda->imagen; ?>
         @if(file_exists($rutaimagen))
-          <link rel="shortcut icon" href="{{ url('public/backoffice/tienda/'.$tienda->id.'/logo/'.$tienda->imagen) }}">
+          <link rel="shortcut icon" href="{{ asset('backoffice/tienda/'.$tienda->id.'/logo/'.$tienda->imagen) }}">
         @endif
         <meta name="description" content="{{ $tienda->contenido }}" />
         <meta name="twitter:card" value="summary">
@@ -31,12 +31,12 @@
         <meta property="og:url" content="{{ Request::url() }}" />
         <?php $rutaimagen = getcwd().'/public/backoffice/tienda/'.$tienda->id.'/portada/'.$tienda->imagenportada; ?>
         @if(file_exists($rutaimagen))
-          <meta property="og:image" content="{{ url('public/backoffice/tienda/'.$tienda->id.'/portada/'.$tienda->imagenportada) }}" />
+          <meta property="og:image" content="{{ asset('backoffice/tienda/'.$tienda->id.'/portada/'.$tienda->imagenportada) }}" />
         @endif
         <meta property="og:description" content="{{ $tienda->contenido }}" />
         @else
         <title>{{ config('app.name', 'Kayllapi') }}</title>
-        <link rel="shortcut icon" href="{{ url('public/backoffice/sistema/favicon.ico') }}">
+        <link rel="shortcut icon" href="{{ asset('backoffice/sistema/favicon.ico') }}">
         <meta name="description" content="Somos una plataforma de búsqueda, con la finalidad de ayudar a todo los usuarios a encontrar el producto y/o servicio adecuado que tu negocio brinda, así mismo buscamos ser la mejor plataforma de búsqueda de negocios online"/>
         <meta name="twitter:card" value="summary">
         <meta property="og:title" content="Kayllapi" />
@@ -74,7 +74,7 @@
       <style>
           .mx-logo-login {
               @if($tienda!='')
-              background-image: url({{ url('public/backoffice/tienda/'.$tienda->id.'/logo/'.$tienda->imagen) }});
+              background-image: url({{ asset('backoffice/tienda/'.$tienda->id.'/logo/'.$tienda->imagen) }});
               border: 5px solid {{$tienda->ecommerce_color}};
               @endif   
               background-repeat: no-repeat;
@@ -96,14 +96,14 @@
             -webkit-background-size: contain;
           }
           <?php
-          $urlimagen_escritorio = url('public/backoffice/nuevosistema/sistema/login_fondo_escritorio.png');
-          $urlimagen_movil = url('public/backoffice/nuevosistema/sistema/login_fondo_movil.png');
+          $urlimagen_escritorio = asset('backoffice/nuevosistema/sistema/login_fondo_escritorio.png');
+          $urlimagen_movil = asset('backoffice/nuevosistema/sistema/login_fondo_movil.png');
           if($tienda!=''){
           if(configuracion($tienda->id,'sistema_imagenfondologin')['resultado']=='CORRECTO'){
               $rutaimagen = getcwd().'/public/backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']; 
               if(file_exists($rutaimagen)){
-                  $urlimagen_escritorio = url('public/backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
-                  $urlimagen_movil = url('public/backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
+                  $urlimagen_escritorio = asset('backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
+                  $urlimagen_movil = asset('backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
               }
           }  
           }
@@ -263,19 +263,19 @@
        @endif
   
         <!--=============== scripts  ===============-->     
-        <script src="{{ url('public/layouts/js/jquery.min.js') }}"></script>
+        <script src="{{ asset('layouts/js/jquery.min.js') }}"></script>
         <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-        <script src="{{ url('public/layouts/js/plugins.js') }}"></script>
-        <script src="{{ url('public/layouts/js/scripts.js') }}"></script>
-        <script src="{{ url('public/libraries/app/js/app.js') }}"></script>
-        <script src="{{ url('public/libraries/jstree-3.2.1/jstree.min.js') }}"></script>
-        <script src="{{ url('public/libraries/select2/select2.js') }}"></script>
+        <script src="{{ asset('layouts/js/plugins.js') }}"></script>
+        <script src="{{ asset('layouts/js/scripts.js') }}"></script>
+        <script src="{{ asset('libraries/app/js/app.js') }}"></script>
+        <script src="{{ asset('libraries/jstree-3.2.1/jstree.min.js') }}"></script>
+        <script src="{{ asset('libraries/select2/select2.js') }}"></script>
         <script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script> 
       
         <script src="https://checkout.culqi.com/js/v3"></script>
         <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAyFtw-yEfh6GtiPyx_4ZQWt3g_vUCu5eQ"></script>
-        <script src="{{ url('public/layouts/js/map_infobox.js') }}"></script>
-        <script src="{{ url('public/layouts/js/markerclusterer.js') }}"></script>  
+        <script src="{{ asset('layouts/js/map_infobox.js') }}"></script>
+        <script src="{{ asset('layouts/js/markerclusterer.js') }}"></script>
       
         
         <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>

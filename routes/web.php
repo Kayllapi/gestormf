@@ -24,6 +24,7 @@ Route::group(['middleware' => ['auth','verified']], function () {
     $modulos = Cache::remember('modulo', 1, function() {
         return DB::table('modulo')
             ->where('modulo.vista','<>','')
+            ->where('modulo.vista','<>','SOLO-ACCESO')
             ->where('modulo.controlador','<>','')
             ->where('modulo.idestado',1)
             ->get();

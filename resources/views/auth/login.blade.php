@@ -9,20 +9,20 @@ $tienda = DB::table('tienda')->whereId(194)->first();
         <meta name="csrf-token" content="{{ csrf_token() }}">
     
         <!--=============== css  ===============-->	
-        <link rel="stylesheet" href="{{ url('public/layouts/css/reset.css') }}">
-        <link rel="stylesheet" href="{{ url('public/layouts/css/plugins.css') }}">
-        <link rel="stylesheet" href="{{ url('public/layouts/css/color.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/reset.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/plugins.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/color.css') }}">
 
         <!--=============== otros ===============-->
-        <link rel="stylesheet" href="{{ url('public/libraries/app/css/carga.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/app/css/checkbox.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/jstree-3.2.1/style.min.css') }}">
-        <link rel="stylesheet" href="{{ url('public/libraries/select2/select2.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/app/css/carga.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/app/css/checkbox.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/jstree-3.2.1/style.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('libraries/select2/select2.css') }}">
         
-        <link rel="stylesheet" href="{{ url('public/layouts/css/style.css') }}">
+        <link rel="stylesheet" href="{{ asset('layouts/css/style.css') }}">
 
         <title>{{ config('app.name', 'Kayllapi') }}</title>
-        <link rel="shortcut icon" href="{{ url('/public/backoffice/sistema/logo_gestormf_icono1.png') }}">
+        <link rel="shortcut icon" href="{{ asset('backoffice/sistema/logo_gestormf_icono1.png') }}">
         <meta name="description" content="Somos una plataforma de búsqueda, con la finalidad de ayudar a todo los usuarios a encontrar el producto y/o servicio adecuado que tu negocio brinda, así mismo buscamos ser la mejor plataforma de búsqueda de negocios online"/>
         <meta name="twitter:card" value="summary">
         <meta property="og:title" content="Kayllapi" />
@@ -64,7 +64,7 @@ $tienda = DB::table('tienda')->whereId(194)->first();
               background-position: center;
               height: 65px;
               margin: auto;
-                background-image: url({{url('public/backoffice/sistema/logo_gestormf.png')}});
+                background-image: url({{ asset('backoffice/sistema/logo_gestormf.png') }});
                 margin-top: 20px;
     margin-bottom: 15px;
           }
@@ -72,14 +72,14 @@ $tienda = DB::table('tienda')->whereId(194)->first();
             -webkit-background-size: contain;
           }
           <?php
-          $urlimagen_escritorio = url('public/backoffice/nuevosistema/sistema/login_fondo_escritorio.png');
-          $urlimagen_movil = url('public/backoffice/nuevosistema/sistema/login_fondo_movil.png');
+          $urlimagen_escritorio = asset('backoffice/nuevosistema/sistema/login_fondo_escritorio.png');
+          $urlimagen_movil = asset('backoffice/nuevosistema/sistema/login_fondo_movil.png');
           if($tienda!=''){
           if(configuracion($tienda->id,'sistema_imagenfondologin')['resultado']=='CORRECTO'){
               $rutaimagen = getcwd().'/public/backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']; 
               if(file_exists($rutaimagen)){
-                  $urlimagen_escritorio = url('public/backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
-                  $urlimagen_movil = url('public/backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
+                  $urlimagen_escritorio = asset('backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
+                  $urlimagen_movil = asset('backoffice/tienda/'.$tienda->id.'/imagenlogin/'.configuracion($tienda->id,'sistema_imagenfondologin')['valor']);
               }
           }  
           }
@@ -235,11 +235,11 @@ $tienda = DB::table('tienda')->whereId(194)->first();
        @endif
   
         <!--=============== scripts  ===============-->     
-        <script src="{{ url('public/layouts/js/jquery.min.js') }}"></script>
+        <script src="{{ asset('layouts/js/jquery.min.js') }}"></script>
         <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-        <script src="{{ url('public/layouts/js/plugins.js') }}"></script>
-        <script src="{{ url('public/libraries/app/js/app.js') }}"></script>
-        <script src="{{ url('public/libraries/select2/select2.js') }}"></script>
+        <script src="{{ asset('layouts/js/plugins.js') }}"></script>
+        <script src="{{ asset('libraries/app/js/app.js') }}"></script>
+        <script src="{{ asset('libraries/select2/select2.js') }}"></script>
         <script>
         $("#idtienda").select2({    
             ajax: {

@@ -25,6 +25,16 @@ class ReporteconsolidadoopecajaController extends Controller
             ->exists();
     }
 
+    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
+    {
+        $saldo = \App\Services\LiquidezPorDia::saldoAperturaCierre($idagencia, $corte, false);
+        if ($saldo !== null) {
+            $consolidado['efectivo_caja_corte'] = number_format($saldo, 2, '.', '');
+        }
+
+        return $consolidado;
+    }
+
     public function index(Request $request,$idtienda)
     {
         //$request->user()->authorizeRoles($request->path(),$idtienda);
@@ -93,10 +103,12 @@ class ReporteconsolidadoopecajaController extends Controller
                     'mensaje'   => 'El TOTAL DE EFECTIVO EN CAJA AL ARQUEO debe ser mayor a S/. 0.00.'
                 ]);
             }
-            if($request->total_arqueocaja!=$request->saldocaja_arqueocaja){
+            $co = consolidadooperaciones($tienda,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
+            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
+            if((float) $request->total_arqueocaja < (float) $co['efectivo_caja_corte']){
                 return response()->json([
                     'resultado' => 'ERROR',
-                    'mensaje'   => 'El TOTAL DE EFECTIVO EN CAJA AL ARQUEO debe ser igual a SALDO EN CAJA.'
+                    'mensaje'   => 'El TOTAL DE EFECTIVO EN CAJA AL ARQUEO debe ser mayor o igual a SALDO CONTABLE EN CAJA.'
                 ]);
             }
           
@@ -108,6 +120,7 @@ class ReporteconsolidadoopecajaController extends Controller
         elseif($request->input('view') == 'submit_registro_arqueocaja'){
 
             $co = consolidadooperaciones($tienda,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
+            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
           
             $idarqueocaja = DB::table('arqueocaja')->insertGetId([
                 'fecharegistro' => now(),
@@ -358,9 +371,11 @@ class ReporteconsolidadoopecajaController extends Controller
             return response()->json(['mensaje' => $mensaje]);
         }
         else if(in_array($request->input('view'), ['pdf_reporte', 'pdf_reporte_institucional'], true)){
-          $co_actual = \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte, false);
-          $saldoCierre = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $request->corte, false);
-          if ($saldoCierre !== null) $co_actual['efectivo_caja_corte'] = number_format($saldoCierre, 2, '.', '');
+          $co_actual = $this->aplicarSaldoAperturaCierre(
+              \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte, false),
+              $request->idagencia,
+              $request->corte
+          );
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
             $co_anterior = DB::table('arqueocaja')
@@ -390,9 +405,11 @@ class ReporteconsolidadoopecajaController extends Controller
                 $corteAnterior = $co_anterior->corte;
                 $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
                 $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
-                $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior, false);
-                $saldoCierreAnterior = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $corteAnterior, false);
-                if ($saldoCierreAnterior !== null) $co_anterior->efectivo_caja_corte = number_format($saldoCierreAnterior, 2, '.', '');
+                $co_anterior = (object) $this->aplicarSaldoAperturaCierre(
+                    \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior, false),
+                    $request->idagencia,
+                    $corteAnterior
+                );
                 $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 
@@ -434,6 +451,7 @@ class ReporteconsolidadoopecajaController extends Controller
             $agencias = DB::table('tienda')->get();
             $agencia = DB::table('tienda')->whereId($request->idagencia)->first();
             $consolidadooperaciones = consolidadooperaciones($tienda,$request->idagencia,$request->corte);
+            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre($consolidadooperaciones,$request->idagencia,$request->corte);
             $validacionArqueoCaja = validacionArqueoCaja($request->idagencia, $request->corte, true);
             $validacionDiaria = validacionDiaria($request->idagencia, true);
             $arqueocaja = DB::table('arqueocaja')->where('idagencia',$request->idagencia)->where('corte',$request->corte)->first();

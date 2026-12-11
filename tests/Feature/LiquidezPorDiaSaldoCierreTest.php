@@ -1,0 +1,65 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Services\LiquidezPorDia;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Tests\TestCase;
+
+class LiquidezPorDiaSaldoCierreTest extends TestCase
+{
+    public function test_usa_apertura_confirmada_y_recurre_al_consolidado_si_no_hay_confirmacion(): void
+    {
+        config(['database.default' => 'liquidez_saldo_cierre_test', 'database.connections.liquidez_saldo_cierre_test' => [
+            'driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '',
+        ]]);
+        foreach (['cvmovimientointernodinero', 'movimientointernodinero'] as $tabla) {
+            Schema::create($tabla, function (Blueprint $table) {
+                $table->increments('id');
+                $table->integer('idtienda');
+                $table->integer('idestadoeliminado');
+                $table->integer('idtipomovimientointerno');
+                $table->integer('idfuenteretiro');
+                $table->dateTime('fecharegistro');
+                $table->integer('idcvmovimientointernodinero')->default(0);
+                $table->integer('idmovimientointernodinero')->default(0);
+                $table->integer('idresponsable')->default(0);
+                $table->decimal('monto', 10, 2);
+            });
+        }
+
+        $this->insertConfirmedOpening('cvmovimientointernodinero', 'idcvmovimientointernodinero');
+        $this->insertConfirmedOpening('movimientointernodinero', 'idmovimientointernodinero');
+        $consolidado = ['saldos_caja' => '800.00'];
+
+        $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
+        $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05', false));
+
+        DB::table('cvmovimientointernodinero')->where('id', 2)->update(['idresponsable' => 0]);
+        $this->assertSame(800.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
+    }
+
+    private function insertConfirmedOpening(string $tabla, string $columnaPadre): void
+    {
+        $parentId = DB::table($tabla)->insertGetId([
+            'idtienda' => 1,
+            'idestadoeliminado' => 1,
+            'idtipomovimientointerno' => 5,
+            'idfuenteretiro' => 6,
+            'fecharegistro' => '2026-12-05 08:00:00',
+            'monto' => 900,
+        ]);
+        DB::table($tabla)->insert([
+            'idtienda' => 1,
+            'idestadoeliminado' => 1,
+            'idtipomovimientointerno' => 6,
+            'idfuenteretiro' => 1,
+            'fecharegistro' => '2026-12-05 08:00:00',
+            $columnaPadre => $parentId,
+            'idresponsable' => 10,
+            'monto' => 900,
+        ]);
+    }
+}

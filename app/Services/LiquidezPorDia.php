@@ -36,6 +36,12 @@ class LiquidezPorDia
         return (int) $movimiento->idfuenteretiro === 8 ? 0.0 : (float) $movimiento->monto;
     }
 
+    public static function saldoCierreCaja(array $consolidado, $agencia, string $corte, bool $compraVenta = true): float
+    {
+        return self::saldoAperturaCierre($agencia, $corte, $compraVenta)
+            ?? (float) $consolidado['saldos_caja'];
+    }
+
     public static function saldoContableArqueo(object $arqueo): float
     {
         $total = (float) $arqueo->total;

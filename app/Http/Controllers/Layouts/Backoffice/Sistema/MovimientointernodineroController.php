@@ -138,7 +138,8 @@ class MovimientointernodineroController extends Controller
     private function validarSaldoRetiroCaja(Request $request, $tienda, $idtienda, $fechaRegularizacion)
     {
         // --- RETIRO
-        $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaRegularizacion ?: now()->format('Y-m-d'));
+        $fechaCorte = $fechaRegularizacion ?: now()->format('Y-m-d');
+        $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaCorte);
         if($request->idfuenteretiro_retiro3==6){
             if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro3){
                 return response()->json([
@@ -148,13 +149,16 @@ class MovimientointernodineroController extends Controller
             }
         }
         elseif($request->idfuenteretiro_retiro3==8){
-            if ($request->monto_retiro3 < $consolidadooperaciones['saldos_caja']) {
-                return response()->json(['resultado' => 'ERROR', 'mensaje' => 'El saldo contable a retirar para reserva CF es S/. '.$consolidadooperaciones['saldos_caja']]);
-            }
-            if($consolidadooperaciones['saldos_caja']<$request->monto_retiro3){
+            $saldoContable = \App\Services\LiquidezPorDia::saldoCierreCaja(
+                $consolidadooperaciones,
+                $idtienda,
+                $fechaCorte,
+                false
+            );
+            if ((float) $request->monto_retiro3 < $saldoContable) {
                 return response()->json([
                     'resultado' => 'ERROR',
-                    'mensaje'   => 'No hay saldo suficiente en CAJA.<br><b>Saldo Actual: S/. '.$consolidadooperaciones['saldos_caja'].'.</b>'
+                    'mensaje'   => 'El efectivo de cierre no puede ser menor al saldo contable de caja S/. '.number_format($saldoContable, 2, '.', '')
                 ]);
             }
         }

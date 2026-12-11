@@ -342,6 +342,9 @@ class CvmovimientointernodineroController extends Controller
                 'descripcion_retiro3.required' => 'La "Descricpión" es Obligatorio.',
             ];
             $this->validate($request,$rules,$messages);
+            $fechaCorte = $request->filled('fecharegularizacion')
+                ? $request->input('fecharegularizacion')
+                : now()->toDateString();
             if (in_array((int) $request->idfuenteretiro_retiro3, [6, 8], true)) {
                 $validacionDiaria = validacionDiaria($idtienda);
                 if (!$validacionDiaria['arqueocaja']) {
@@ -359,10 +362,7 @@ class CvmovimientointernodineroController extends Controller
             }
 
             // validar si hay una apertura de caja o cierre de caja en el mismo día
-            $fecharegularizacion = now();
-            if ($request->fecharegularizacion!='') {
-                $fecharegularizacion = Carbon::parse($request->fecharegularizacion)->setTime(now()->hour, now()->minute, now()->second);
-            }
+            $fecharegularizacion = Carbon::parse($fechaCorte)->setTime(now()->hour, now()->minute, now()->second);
 
             $apertura_existe = DB::table('cvmovimientointernodinero')
                 ->where('idtienda',user_permiso()->idtienda)
@@ -382,14 +382,18 @@ class CvmovimientointernodineroController extends Controller
             }
 
             if($request->idfuenteretiro_retiro3 == 8){
-                $datenow = now()->format('Y-m-d');
                 $tienda = DB::table('tienda')->whereId(user_permiso()->idtienda)->first();
-                $co = cvconsolidadooperaciones($tienda,user_permiso()->idtienda,$datenow);
+                $co = cvconsolidadooperaciones($tienda,user_permiso()->idtienda,$fechaCorte);
+                $saldoContable = \App\Services\LiquidezPorDia::saldoCierreCaja(
+                    $co,
+                    user_permiso()->idtienda,
+                    $fechaCorte
+                );
 
-                if ($request->monto_retiro3 < $co['saldos_caja']) {
+                if ((float) $request->monto_retiro3 < $saldoContable) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'El saldo contable a retirar para reserva CF es S/. ' . $co['saldos_caja']
+                        'mensaje'   => 'El efectivo de cierre no puede ser menor al saldo contable de caja S/. ' . number_format($saldoContable, 2, '.', '')
                     ]);
                 }
             }
@@ -447,8 +451,11 @@ class CvmovimientointernodineroController extends Controller
         }
         elseif($request->input('view') == 'registrar_retiro3_insert') {
             $validacionDiaria = validacionDiaria($idtienda);
+            $fechaCorte = $request->filled('fecharegularizacion')
+                ? $request->input('fecharegularizacion')
+                : now()->toDateString();
             // --- RETIRO
-            $consolidadooperaciones = cvconsolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            $consolidadooperaciones = cvconsolidadooperaciones($tienda,$idtienda,$fechaCorte);
             if($request->idfuenteretiro_retiro3==6){
                 if (!$validacionDiaria['arqueocaja']) {
                     return response()->json([
@@ -476,10 +483,15 @@ class CvmovimientointernodineroController extends Controller
                         'mensaje'   => 'Falta arquear caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!'
                     ]);
                 }
-                if($consolidadooperaciones['saldos_caja']<$request->monto_retiro3){
+                $saldoContable = \App\Services\LiquidezPorDia::saldoCierreCaja(
+                    $consolidadooperaciones,
+                    $idtienda,
+                    $fechaCorte
+                );
+                if ((float) $request->monto_retiro3 < $saldoContable) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'No hay saldo suficiente en CAJA.<br><b>Saldo Actual: S/. '.$consolidadooperaciones['saldos_caja'].'.</b>'
+                        'mensaje'   => 'El efectivo de cierre no puede ser menor al saldo contable de caja S/. '.number_format($saldoContable, 2, '.', '')
                     ]);
                 }
             }
@@ -1799,53 +1811,55 @@ class CvmovimientointernodineroController extends Controller
                 ]);
             }
 
-            $dt =  DB::table('cvmovimientointernodinero')->whereId($id)->first();
-            $dt2_confirmado =  DB::table('cvmovimientointernodinero')
-                ->where('idcvmovimientointernodinero',$id)
-                ->where('idresponsable', '<>', 0)
-                ->exists();
-            if ($dt2_confirmado) {
-                return response()->json([
-                    'resultado' => 'ERROR',
-                    'mensaje'   => 'No se puede eliminar porque ya ha sido confirmado.'
-                ]);
+            $error = DB::transaction(function () use ($id, $idresponsable) {
+                $dt = DB::table('cvmovimientointernodinero')
+                    ->whereId($id)
+                    ->where('idestadoeliminado', 1)
+                    ->lockForUpdate()
+                    ->first();
+                if (!$dt) {
+                    return response()->json([
+                        'resultado' => 'ERROR',
+                        'mensaje' => 'El movimiento interno de dinero no existe o ya fue eliminado.'
+                    ]);
+                }
+
+                $depositos = DB::table('cvmovimientointernodinero')
+                    ->where('idcvmovimientointernodinero', $id)
+                    ->where('idestadoeliminado', 1)
+                    ->lockForUpdate()
+                    ->get();
+                if ($depositos->contains(fn ($deposito) => (int) $deposito->idresponsable !== 0)) {
+                    return response()->json([
+                        'resultado' => 'ERROR',
+                        'mensaje' => 'No se puede eliminar porque ya ha sido confirmado.'
+                    ]);
+                }
+                if ((int) $dt->idcvarqueocaja_cierre !== 0
+                    || $depositos->contains(fn ($deposito) => (int) $deposito->idcvarqueocaja_cierre !== 0)) {
+                    return response()->json([
+                        'resultado' => 'ERROR',
+                        'mensaje' => 'No se puede eliminar el movimiento interno de dinero porque ya ha sido arqueado.'
+                    ]);
+                }
+
+                $datosEliminacion = [
+                    'fecha_eliminado' => now(),
+                    'idestadoeliminado' => 2,
+                    'idresponsble_eliminado' => $idresponsable,
+                ];
+                DB::table('cvmovimientointernodinero')->whereId($id)->update($datosEliminacion);
+                DB::table('cvmovimientointernodinero')
+                    ->where('idcvmovimientointernodinero', $id)
+                    ->where('idestadoeliminado', 1)
+                    ->update($datosEliminacion);
+
+                return null;
+            });
+            if ($error) {
+                return $error;
             }
 
-            if (!Carbon::parse($dt->fecharegistro)->isToday()) {
-                return response()->json([
-                    'resultado' => 'ERROR',
-                    'mensaje'   => 'No se puede eliminar el movimiento interno de dinero porque ya son operaciones cerradas.'
-                ]);
-            }
-            if ($dt->idcvarqueocaja_cierre != 0) {
-                return response()->json([
-                    'resultado' => 'ERROR',
-                    'mensaje'   => 'No se puede eliminar el movimiento interno de dinero porque ya ha sido arqueado.'
-                ]);
-            }
-
-            DB::table('cvmovimientointernodinero')->whereId($id)->update([
-               'fecha_eliminado' => now(),
-               'idestadoeliminado' => 2,
-               'idresponsble_eliminado' => $idresponsable,
-            ]);
-
-            /* $movimientointernodinero = DB::table('cvmovimientointernodinero')
-                ->whereId($id)
-                ->first(); */
-            $dt1 =  DB::table('cvmovimientointernodinero')->where('idcvmovimientointernodinero',$id)->first();
-            if ($dt1->idcvarqueocaja_cierre != 0) {
-                return response()->json([
-                    'resultado' => 'ERROR',
-                    'mensaje'   => 'No se puede eliminar el movimiento interno de dinero porque ya ha sido arqueado.'
-                ]);
-            }
-
-            DB::table('cvmovimientointernodinero')->where('idcvmovimientointernodinero',$id)->update([
-                'fecha_eliminado' => now(),
-                'idestadoeliminado' => 2,
-                'idresponsble_eliminado' => $idresponsable,
-            ]);
             // DB::table('cvmovimientointernodinero')->whereId($id)->delete();
             return response()->json([
               'resultado' => 'CORRECTO',

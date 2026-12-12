@@ -27,13 +27,39 @@ class LiquidezPorDia
             ->orderByDesc('retiro.idfuenteretiro')
             ->orderByDesc('retiro.fecharegistro')
             ->orderByDesc('retiro.id')
-            ->first(['retiro.idfuenteretiro', 'retiro.monto']);
+            ->first(['retiro.idfuenteretiro', 'retiro.monto', 'retiro.fecharegistro']);
 
         if (!$movimiento) {
             return null;
         }
 
-        return (int) $movimiento->idfuenteretiro === 8 ? 0.0 : (float) $movimiento->monto;
+        if ((int) $movimiento->idfuenteretiro === 8) {
+            $fechaMovimiento = Carbon::parse($movimiento->fecharegistro);
+            $apertura = DB::table($tabla.' as apertura')
+                ->where('apertura.idtienda', $agencia)
+                ->where('apertura.idestadoeliminado', 1)
+                ->where('apertura.idtipomovimientointerno', 5)
+                ->where('apertura.idfuenteretiro', 6)
+                ->whereBetween('apertura.fecharegistro', [
+                    $fechaMovimiento->copy()->startOfDay(),
+                    $fechaMovimiento->copy()->endOfDay(),
+                ])
+                ->whereExists(function ($query) use ($tabla, $padre) {
+                    $query->selectRaw('1')->from($tabla.' as deposito')
+                        ->whereColumn('deposito.'.$padre, 'apertura.id')
+                        ->where('deposito.idestadoeliminado', 1)
+                        ->where('deposito.idresponsable', '<>', 0);
+                })
+                ->orderByDesc('apertura.fecharegistro')
+                ->orderByDesc('apertura.id')
+                ->first(['apertura.monto']);
+
+            return $apertura
+                ? round((float) $apertura->monto - (float) $movimiento->monto, 2)
+                : 0.0;
+        }
+
+        return (float) $movimiento->monto;
     }
 
     public static function saldoCierreCaja(array $consolidado, $agencia, string $corte, bool $compraVenta = true): float

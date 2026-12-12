@@ -61,6 +61,9 @@ class LiquidezPorDiaSaldoCierreTest extends TestCase
         $this->assertSame(800.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
         DB::table('cvmovimientointernodinero')->where('id', 4)->update(['idresponsable' => 10]);
         $this->assertSame(0.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
+        DB::table('cvmovimientointernodinero')->where('id', 2)->update(['idresponsable' => 10]);
+        DB::table('cvmovimientointernodinero')->where('id', 3)->update(['monto' => 800]);
+        $this->assertSame(100.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
     }
 
     public function test_exige_que_el_monto_de_cierre_coincida_al_centimo(): void

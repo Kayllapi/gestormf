@@ -121,7 +121,16 @@
           <table style="width:100%;">
             <tr>
               <th colspan="6" rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;">Saldos y Operaciones de Efectivo</th>
-              <th colspan="2" rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;"></th>
+              <td rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;"></td>
+              <td rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;">
+                @if($co_actual['saldos_operaciones_efectivo_validacion_existe'])
+                  @if($co_actual['saldos_operaciones_efectivo_validacion_cantidad']==0)
+                    <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
+                  @else
+                    <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
+                  @endif
+                @endif
+              </td>
               <th style="border-bottom: 2px solid #000;border-top: 2px solid #000;width:50px;"></th>
               <th style="border-bottom: 2px solid #000;border-top: 2px solid #000;width:80px;">Corte</th>
               <th style="border-bottom: 2px solid #000;border-top: 2px solid #000;width:60px;"></th>

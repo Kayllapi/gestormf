@@ -123,7 +123,16 @@
               <th colspan="6" rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;">
                 Saldos y Operaciones de Efectivo
               </th>
-              <th colspan="2" rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;"></th>
+              <td rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;"></td>
+              <td rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;">
+                @if($co_actual['saldos_operaciones_efectivo_validacion_existe'])
+                  @if($co_actual['saldos_operaciones_efectivo_validacion_cantidad']==0)
+                    <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
+                  @else
+                    <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
+                  @endif
+                @endif
+              </td>
               <th style="border-bottom: 2px solid #000;border-top: 2px solid #000;width:60px;"></th>
               <th style="border-bottom: 2px solid #000;border-top: 2px solid #000;width:80px;">Corte</th>
               <th style="border-bottom: 2px solid #000;border-top: 2px solid #000;width:60px;"></th>
@@ -140,15 +149,7 @@
               <td style="width:80px;"></td>
               <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Caja</td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;">
-                @if($co_actual['saldos_operaciones_efectivo_validacion_existe'])
-                  @if($co_actual['saldos_operaciones_efectivo_validacion_cantidad']==0)
-                    <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_check.png'))) }}" width="20px">
-                  @else
-                    <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('backoffice/sistema/icono_close.png'))) }}" width="20px">
-                  @endif
-                @endif
-              </td>
+              <td style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['arqueo_caja']}}</b></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['efectivo_caja_corte']}}</b></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->arqueo_caja:'0.00'}}</b></td>

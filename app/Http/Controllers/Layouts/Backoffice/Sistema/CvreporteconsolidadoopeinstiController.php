@@ -47,6 +47,21 @@ class CvreporteconsolidadoopeinstiController extends Controller
         if($request->input('view') == 'pdf_reporte'){
             $co_actual = LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
             $co_actual['efectivo_caja_corte'] = LiquidezPorDia::saldoCajaConIngresosEgresos($co_actual, $request->idagencia, $request->corte);
+            $co_actual['total_efectivo_ejercicio'] = number_format(
+                (float) $co_actual['saldos_cuentabanco']
+                + (float) $co_actual['saldos_reserva']
+                + (float) $co_actual['efectivo_caja_corte']
+                + (float) $co_actual['saldos_bienescomprados'],
+                2,
+                '.',
+                ''
+            );
+            $co_actual['incremental_capital_asignado'] = number_format(
+                (float) $co_actual['total_efectivo_ejercicio'] - (float) $co_actual['saldos_capitalasignada'],
+                2,
+                '.',
+                ''
+            );
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
@@ -77,6 +92,21 @@ class CvreporteconsolidadoopeinstiController extends Controller
                 $corteAnterior = $co_anterior->corte;
                 $co_anterior = (object) LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
                 $co_anterior->efectivo_caja_corte = LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
+                $co_anterior->total_efectivo_ejercicio = number_format(
+                    (float) $co_anterior->saldos_cuentabanco
+                    + (float) $co_anterior->saldos_reserva
+                    + (float) $co_anterior->efectivo_caja_corte
+                    + (float) $co_anterior->saldos_bienescomprados,
+                    2,
+                    '.',
+                    ''
+                );
+                $co_anterior->incremental_capital_asignado = number_format(
+                    (float) $co_anterior->total_efectivo_ejercicio - (float) $co_anterior->saldos_capitalasignada,
+                    2,
+                    '.',
+                    ''
+                );
             }
 
             $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopeinsti/pdf_reporte', compact(

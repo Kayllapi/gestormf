@@ -62,6 +62,7 @@
                         class="form-control"
                         style="font-size: 15px; font-weight: bold; width: 50%; 
                             background-color: #E8E585;"
+                        step="0.1"
                         id="venta_montoventa">
                 </div>
             </div>

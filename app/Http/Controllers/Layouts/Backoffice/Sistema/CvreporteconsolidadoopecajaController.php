@@ -48,17 +48,17 @@ class CvreporteconsolidadoopecajaController extends Controller
             ];
 
             $messages = [
-                'moneda_1.required' => 'La "Cantidad de Denominación de 0.10" es Obligatorio.',
-                'moneda_2.required' => 'La "Cantidad de Denominación de 0.20" es Obligatorio.',
-                'moneda_3.required' => 'La "Cantidad de Denominación de 0.50" es Obligatorio.',
-                'moneda_4.required' => 'La "Cantidad de Denominación de 1.00" es Obligatorio.',
-                'moneda_5.required' => 'La "Cantidad de Denominación de 2.00" es Obligatorio.',
-                'moneda_6.required' => 'La "Cantidad de Denominación de 5.00" es Obligatorio.',
-                'moneda_7.required' => 'La "Cantidad de Denominación de 10.00" es Obligatorio.',
-                'moneda_8.required' => 'La "Cantidad de Denominación de 20.00" es Obligatorio.',
-                'moneda_9.required' => 'La "Cantidad de Denominación de 50.00" es Obligatorio.',
-                'moneda_10.required' => 'La "Cantidad de Denominación de 100.00" es Obligatorio.',
-                'moneda_11.required' => 'La "Cantidad de Denominación de 200.00" es Obligatorio.',
+                'moneda_1.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 0.10" es Obligatorio.',
+                'moneda_2.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 0.20" es Obligatorio.',
+                'moneda_3.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 0.50" es Obligatorio.',
+                'moneda_4.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 1.00" es Obligatorio.',
+                'moneda_5.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 2.00" es Obligatorio.',
+                'moneda_6.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 5.00" es Obligatorio.',
+                'moneda_7.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 10.00" es Obligatorio.',
+                'moneda_8.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 20.00" es Obligatorio.',
+                'moneda_9.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 50.00" es Obligatorio.',
+                'moneda_10.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 100.00" es Obligatorio.',
+                'moneda_11.required' => 'El "Billetaje" es obligatorio.', // 'La "Cantidad de Denominación de 200.00" es Obligatorio.',
             ];
 
             $this->validate($request,$rules,$messages);

@@ -358,7 +358,10 @@ class CvreporteconsolidadoopecajaController extends Controller
               ->where('corte',$request->corte)
               ->first();
           if ($data_actual) {
-              $co_actual['resultado'] = number_format((float) $data_actual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($data_actual), 2, '.', '');
+              $saldoContable = \App\Services\LiquidezPorDia::saldoContableArqueo($data_actual);
+              $co_actual['efectivo_caja_corte'] = number_format($saldoContable, 2, '.', '');
+              $co_actual['efectivo_caja_arqueo'] = number_format((float) $data_actual->efectivo_caja_arqueo, 2, '.', '');
+              $co_actual['resultado'] = number_format((float) $data_actual->total - $saldoContable, 2, '.', '');
           } else {
               $co_actual['resultado'] = '0.00';
           }

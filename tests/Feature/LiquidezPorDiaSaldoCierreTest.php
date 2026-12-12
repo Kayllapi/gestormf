@@ -37,8 +37,30 @@ class LiquidezPorDiaSaldoCierreTest extends TestCase
         $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
         $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05', false));
 
+        $cierreId = DB::table('cvmovimientointernodinero')->insertGetId([
+            'idtienda' => 1,
+            'idestadoeliminado' => 1,
+            'idtipomovimientointerno' => 5,
+            'idfuenteretiro' => 8,
+            'fecharegistro' => '2026-12-05 17:00:00',
+            'monto' => 900,
+        ]);
+        DB::table('cvmovimientointernodinero')->insert([
+            'idtienda' => 1,
+            'idestadoeliminado' => 1,
+            'idtipomovimientointerno' => 6,
+            'idfuenteretiro' => 3,
+            'fecharegistro' => '2026-12-05 17:00:00',
+            'idcvmovimientointernodinero' => $cierreId,
+            'idresponsable' => 0,
+            'monto' => 900,
+        ]);
+        $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
+
         DB::table('cvmovimientointernodinero')->where('id', 2)->update(['idresponsable' => 0]);
         $this->assertSame(800.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
+        DB::table('cvmovimientointernodinero')->where('id', 4)->update(['idresponsable' => 10]);
+        $this->assertSame(0.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
     }
 
     public function test_exige_que_el_monto_de_cierre_coincida_al_centimo(): void
@@ -47,6 +69,21 @@ class LiquidezPorDiaSaldoCierreTest extends TestCase
         $this->assertFalse(LiquidezPorDia::montoCierreCoincide('899.99', 900.0));
         $this->assertFalse(LiquidezPorDia::montoCierreCoincide('900.01', 900.0));
         $this->assertFalse(LiquidezPorDia::montoCierreCoincide('no valido', 900.0));
+    }
+
+    public function test_recupera_el_saldo_y_diferencia_del_arqueo_congelado(): void
+    {
+        $arqueo = (object) [
+            'total' => '950.00',
+            'efectivo_caja_arqueo' => '950.00',
+            'efectivo_caja_corte' => '-100.00',
+            'resultado' => '50.00',
+        ];
+
+        $saldo = LiquidezPorDia::saldoContableArqueo($arqueo);
+
+        $this->assertSame(900.0, $saldo);
+        $this->assertSame(50.0, (float) $arqueo->total - $saldo);
     }
 
     private function insertConfirmedOpening(string $tabla, string $columnaPadre): void

@@ -1498,10 +1498,16 @@ class CvmovimientointernodineroController extends Controller
                 }
 
                 $resultado_congelado = 0;
+                $efectivo_caja_corte_congelado = 0;
                 if ($arqueo) {
                     $tienda = DB::table('tienda')->whereId($arqueo->idagencia)->first();
                     $co = cvconsolidadooperaciones($tienda,$arqueo->idagencia,$arqueo->corte);
-                    $resultado_congelado = $co['resultado'];
+                    $efectivo_caja_corte_congelado = \App\Services\LiquidezPorDia::saldoCierreCaja(
+                        $co,
+                        $arqueo->idagencia,
+                        $arqueo->corte
+                    );
+                    $resultado_congelado = round((float) $arqueo->total - $efectivo_caja_corte_congelado, 2);
                 }
     
                 DB::table('cvmovimientointernodinero')->whereId($id)->update([
@@ -1602,9 +1608,9 @@ class CvmovimientointernodineroController extends Controller
                             'incremental_capital_asignado' => $co['incremental_capital_asignado'],
                             'indicador_reserva_legal' => $co['indicador_reserva_legal'],
                             'validacion_operaciones_cuenta_banco' => $co['validacion_operaciones_cuenta_banco'],
-                            'efectivo_caja_corte' => $co['efectivo_caja_corte'],
-                            'efectivo_caja_arqueo' => $co['efectivo_caja_arqueo'],
-                            'resultado' => $resultado_congelado,
+                            'efectivo_caja_corte' => number_format($efectivo_caja_corte_congelado, 2, '.', ''),
+                            'efectivo_caja_arqueo' => $arqueo->efectivo_caja_arqueo,
+                            'resultado' => number_format($resultado_congelado, 2, '.', ''),
     
                             'idcvmovimientointernodinero_cierre' => $id,
                         ]);

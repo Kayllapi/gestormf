@@ -348,8 +348,7 @@ class CvreporteconsolidadoopecajaController extends Controller
                 $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
                 $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
-                $saldoCierreAnterior = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $corteAnterior);
-                if ($saldoCierreAnterior !== null) $co_anterior->efectivo_caja_corte = number_format($saldoCierreAnterior, 2, '.', '');
+                $co_anterior->efectivo_caja_corte = \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
                 $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 
@@ -619,11 +618,7 @@ class CvreporteconsolidadoopecajaController extends Controller
 
     private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
     {
-        $saldo = \App\Services\LiquidezPorDia::saldoAperturaCierre($idagencia, $corte);
-        if ($saldo !== null) {
-            $consolidado['efectivo_caja_corte'] = number_format($saldo, 2, '.', '');
-        }
-
+        $consolidado['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($consolidado, $idagencia, $corte);
         return $consolidado;
     }
 }

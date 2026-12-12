@@ -68,6 +68,19 @@ class LiquidezPorDia
             ?? (float) $consolidado['saldos_caja'];
     }
 
+    public static function saldoCajaConIngresosEgresos(array $consolidado, $agencia, string $corte): string
+    {
+        $saldo = self::saldoCierreCaja($consolidado, $agencia, $corte)
+            + (float) $consolidado['ingresoyegresocaja_ingreso_cvventa']
+            + (float) $consolidado['ingresoyegresocaja_ingreso_incrementocapital']
+            + (float) $consolidado['ingresoyegresocaja_ingreso_ingresosextraordinarios']
+            - (float) $consolidado['ingresoyegresocaja_egreso_cvcompra']
+            - (float) $consolidado['ingresoyegresocaja_egreso_reduccioncapital']
+            - (float) $consolidado['ingresoyegresocaja_egreso_gastosadministrativosyoperativos'];
+
+        return number_format($saldo, 2, '.', '');
+    }
+
     public static function montoCierreCoincide($monto, float $saldo): bool
     {
         return is_numeric($monto) && round((float) $monto, 2) === round($saldo, 2);

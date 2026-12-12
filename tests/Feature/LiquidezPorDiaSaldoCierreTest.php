@@ -37,6 +37,26 @@ class LiquidezPorDiaSaldoCierreTest extends TestCase
         $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
         $this->assertSame(900.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05', false));
 
+        $cierreOperacionesId = DB::table('movimientointernodinero')->insertGetId([
+            'idtienda' => 1,
+            'idestadoeliminado' => 1,
+            'idtipomovimientointerno' => 5,
+            'idfuenteretiro' => 8,
+            'fecharegistro' => '2026-12-05 17:00:00',
+            'monto' => 900,
+        ]);
+        DB::table('movimientointernodinero')->insert([
+            'idtienda' => 1,
+            'idestadoeliminado' => 1,
+            'idtipomovimientointerno' => 6,
+            'idfuenteretiro' => 3,
+            'fecharegistro' => '2026-12-05 17:00:00',
+            'idmovimientointernodinero' => $cierreOperacionesId,
+            'idresponsable' => 10,
+            'monto' => 900,
+        ]);
+        $this->assertSame(0.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05', false));
+
         $cierreId = DB::table('cvmovimientointernodinero')->insertGetId([
             'idtienda' => 1,
             'idestadoeliminado' => 1,

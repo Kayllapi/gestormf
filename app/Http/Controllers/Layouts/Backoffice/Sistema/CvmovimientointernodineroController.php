@@ -390,10 +390,10 @@ class CvmovimientointernodineroController extends Controller
                     $fechaCorte
                 );
 
-                if ((float) $request->monto_retiro3 < $saldoContable) {
+                if (!\App\Services\LiquidezPorDia::montoCierreCoincide($request->monto_retiro3, $saldoContable)) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'El efectivo de cierre no puede ser menor al saldo contable de caja S/. ' . number_format($saldoContable, 2, '.', '')
+                        'mensaje'   => 'El monto de cierre debe ser exactamente igual al saldo contable de caja S/. ' . number_format($saldoContable, 2, '.', '')
                     ]);
                 }
             }
@@ -488,10 +488,10 @@ class CvmovimientointernodineroController extends Controller
                     $idtienda,
                     $fechaCorte
                 );
-                if ((float) $request->monto_retiro3 < $saldoContable) {
+                if (!\App\Services\LiquidezPorDia::montoCierreCoincide($request->monto_retiro3, $saldoContable)) {
                     return response()->json([
                         'resultado' => 'ERROR',
-                        'mensaje'   => 'El efectivo de cierre no puede ser menor al saldo contable de caja S/. '.number_format($saldoContable, 2, '.', '')
+                        'mensaje'   => 'El monto de cierre debe ser exactamente igual al saldo contable de caja S/. '.number_format($saldoContable, 2, '.', '')
                     ]);
                 }
             }

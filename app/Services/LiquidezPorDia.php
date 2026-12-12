@@ -42,6 +42,11 @@ class LiquidezPorDia
             ?? (float) $consolidado['saldos_caja'];
     }
 
+    public static function montoCierreCoincide($monto, float $saldo): bool
+    {
+        return is_numeric($monto) && round((float) $monto, 2) === round($saldo, 2);
+    }
+
     public static function saldoContableArqueo(object $arqueo): float
     {
         $total = (float) $arqueo->total;

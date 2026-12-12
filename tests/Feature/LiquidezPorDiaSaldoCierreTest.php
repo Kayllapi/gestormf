@@ -41,6 +41,14 @@ class LiquidezPorDiaSaldoCierreTest extends TestCase
         $this->assertSame(800.0, LiquidezPorDia::saldoCierreCaja($consolidado, 1, '2026-12-05'));
     }
 
+    public function test_exige_que_el_monto_de_cierre_coincida_al_centimo(): void
+    {
+        $this->assertTrue(LiquidezPorDia::montoCierreCoincide('900.00', 900.0));
+        $this->assertFalse(LiquidezPorDia::montoCierreCoincide('899.99', 900.0));
+        $this->assertFalse(LiquidezPorDia::montoCierreCoincide('900.01', 900.0));
+        $this->assertFalse(LiquidezPorDia::montoCierreCoincide('no valido', 900.0));
+    }
+
     private function insertConfirmedOpening(string $tabla, string $columnaPadre): void
     {
         $parentId = DB::table($tabla)->insertGetId([

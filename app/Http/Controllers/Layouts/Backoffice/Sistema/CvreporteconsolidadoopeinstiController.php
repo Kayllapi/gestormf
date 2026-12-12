@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Layouts\Backoffice\Sistema;
 
 use App\Http\Controllers\Controller;
+use App\Services\LiquidezPorDia;
 use Illuminate\Http\Request;
 use DB;
 use Auth;
@@ -44,9 +45,19 @@ class CvreporteconsolidadoopeinstiController extends Controller
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
-            $co_actual = \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
-            $saldoCierre = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $request->corte);
-            if ($saldoCierre !== null) $co_actual['efectivo_caja_corte'] = number_format($saldoCierre, 2, '.', '');
+            $co_actual = LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
+            $co_actual['efectivo_caja_corte'] = number_format(
+                LiquidezPorDia::saldoCierreCaja($co_actual, $request->idagencia, $request->corte)
+                + (float) $co_actual['ingresoyegresocaja_ingreso_cvventa']
+                + (float) $co_actual['ingresoyegresocaja_ingreso_incrementocapital']
+                + (float) $co_actual['ingresoyegresocaja_ingreso_ingresosextraordinarios']
+                - (float) $co_actual['ingresoyegresocaja_egreso_cvcompra']
+                - (float) $co_actual['ingresoyegresocaja_egreso_reduccioncapital']
+                - (float) $co_actual['ingresoyegresocaja_egreso_gastosadministrativosyoperativos'],
+                2,
+                '.',
+                ''
+            );
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
@@ -75,9 +86,19 @@ class CvreporteconsolidadoopeinstiController extends Controller
 
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
-                $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
-                $saldoCierreAnterior = \App\Services\LiquidezPorDia::saldoAperturaCierre($request->idagencia, $corteAnterior);
-                if ($saldoCierreAnterior !== null) $co_anterior->efectivo_caja_corte = number_format($saldoCierreAnterior, 2, '.', '');
+                $co_anterior = (object) LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+                $co_anterior->efectivo_caja_corte = number_format(
+                    LiquidezPorDia::saldoCierreCaja((array) $co_anterior, $request->idagencia, $corteAnterior)
+                    + (float) $co_anterior->ingresoyegresocaja_ingreso_cvventa
+                    + (float) $co_anterior->ingresoyegresocaja_ingreso_incrementocapital
+                    + (float) $co_anterior->ingresoyegresocaja_ingreso_ingresosextraordinarios
+                    - (float) $co_anterior->ingresoyegresocaja_egreso_cvcompra
+                    - (float) $co_anterior->ingresoyegresocaja_egreso_reduccioncapital
+                    - (float) $co_anterior->ingresoyegresocaja_egreso_gastosadministrativosyoperativos,
+                    2,
+                    '.',
+                    ''
+                );
             }
 
             $pdf = PDF::loadView(sistema_view().'/cvreporteconsolidadoopeinsti/pdf_reporte', compact(

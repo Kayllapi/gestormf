@@ -138,11 +138,13 @@ class CvcontrolaperturaopecajaController extends Controller
                     $color = "#3cd48d";
                     $estado_cierre = 'CERRADA';
               }
+
+              $color_apertura = $estado_apertura == 'CON APERTURA' ? '#3cd48d' : '#fce092'; 
             
               $html .= '<tr id="show_data_select" idtienda="{$value->id}">
                             <td style="text-align:center;">'.$i.'</td>
                             <td>'.e($value->nombreagencia).'</td>
-                            <td>'.$estado_apertura.'</td>
+                            <td><span style="background-color: '.$color_apertura.';">'.$estado_apertura.'</span></td>
                             <td style="text-align:right;">'.number_format($efectivo_apertura,2,'.','').'</td>
                             <td style="text-align:center;">'.$fechahora_apertura.'</td>
                             <td style="text-align:right;">'.number_format($efectivo_arqueocaja,2,'.','').'</td>

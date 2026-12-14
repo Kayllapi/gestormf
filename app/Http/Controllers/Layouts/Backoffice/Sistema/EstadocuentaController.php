@@ -356,7 +356,7 @@ class EstadocuentaController extends Controller
               $fechadesemobolso = date_format(date_create($value->fecha_desembolso),'d-m-Y h:i:s A');
               $castigado = $value->castigo_estado === 'CONFIRMADO' ? '1' : '0';
               $html .= "<tr data-valor-columna='{$value->id}' data-castigado='{$castigado}' onclick='show_data(this)'>
-                            <td style='text-align: right;width: 70px;'>S/ {$value->monto_solicitado}</td>
+                            <td style='text-align: right;width: 70px;'>S/ ".number_format($value->monto_solicitado, 2, '.', ',')."</td>
                             <td style='width: 20px;'>{$cp}</td>
                             <td style='width: 20px;'><span style='background-color: {$color};'>{$estadocredito}</span></td>
                             <td style='font-size: 11px;'>{$fechadesemobolso}</td>
@@ -573,14 +573,14 @@ class EstadocuentaController extends Controller
               $html .= "<tr data-valor-columna='{$value->id}' onclick='show_select_descuentodecuotas(this)'>
                             <td style='text-align:center'>{$fecharegistro}</td>
                             <td style='text-align:center'>{$value->numerocuota}</td>
-                            <td style='text-align:right'>{$value->capital}</td>
-                            <td style='text-align:right'>{$value->interes}</td>
-                            <td style='text-align:right'>{$value->comision}</td>
-                            <td style='text-align:right'>{$value->cargo}</td>
-                            <td style='text-align:right'>{$value->tenencia}</td>
-                            <td style='text-align:right'>{$value->penalidad}</td>
-                            <td style='text-align:right'>{$value->compensatorio}</td>
-                            <td style='text-align:right'>{$value->total}</td>
+                            <td style='text-align:right'>".number_format($value->capital, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->interes, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->comision, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->cargo, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->tenencia, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->penalidad, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->compensatorio, 2, '.', ',')."</td>
+                            <td style='text-align:right'>".number_format($value->total, 2, '.', ',')."</td>
                         </tr>";
           
               $total_capital = $total_capital+$value->capital;
@@ -598,14 +598,14 @@ class EstadocuentaController extends Controller
               <tr>
                 <th></th>
                 <th></th>
-                <th style="text-align:right">'.number_format($total_capital, 2, '.', '').'</th>
-                <th style="text-align:right">'.number_format($total_interes, 2, '.', '').'</th>
-                <th style="text-align:right">'.number_format($total_comision, 2, '.', '').'</th>
-                <th style="text-align:right">'.number_format($total_cargo, 2, '.', '').'</th>
-                <th style="text-align:right">'.number_format($total_tenencia, 2, '.', '').'</th>
-                <th  style="text-align:right">'.number_format($total_penalidad, 2, '.', '').'</th>
-                <th style="text-align:right">'.number_format($total_compensatorio, 2, '.', '').'</th>
-                <th style="text-align:right">'.number_format($total_total, 2, '.', '').'</th>
+                <th style="text-align:right">'.number_format($total_capital, 2, '.', ',').'</th>
+                <th style="text-align:right">'.number_format($total_interes, 2, '.', ',').'</th>
+                <th style="text-align:right">'.number_format($total_comision, 2, '.', ',').'</th>
+                <th style="text-align:right">'.number_format($total_cargo, 2, '.', ',').'</th>
+                <th style="text-align:right">'.number_format($total_tenencia, 2, '.', ',').'</th>
+                <th  style="text-align:right">'.number_format($total_penalidad, 2, '.', ',').'</th>
+                <th style="text-align:right">'.number_format($total_compensatorio, 2, '.', ',').'</th>
+                <th style="text-align:right">'.number_format($total_total, 2, '.', ',').'</th>
               </tr>
               </thead>
               </table>';

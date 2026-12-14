@@ -201,7 +201,7 @@ class PropuestaCreditoController extends Controller
                             <td>{$value->nombrecliente}</td>
                             <td>{$value->nombreaval}</td>
                             <td>{$value->nombreproductocredito}</td>
-                            <td>{$value->monto_solicitado}</td>
+                            <td>".number_format($value->monto_solicitado, 2, '.', ',')."</td>
                             <td>{$formacredito}</td>
                             <td>".($value->cierre_por_refinanciamiento_castigado ? 'REFINANCIADO' : $request->input('estado'))."</td>
                             <td>{$value->nombreasesor}</td>

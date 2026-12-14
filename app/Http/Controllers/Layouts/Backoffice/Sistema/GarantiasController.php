@@ -253,7 +253,7 @@ class GarantiasController extends Controller
                 
                 $html .= "<tr {$color_garantia} data-valor-columna='{$value->id}' onclick='show_data(this)'>
                                 <td>{$value->descripcion}</td>
-                                <td>S/ {$value->cobertura}</td>
+                                <td>S/ ".number_format($value->cobertura, 2, '.', ',')."</td>
                             </tr>";
             }
           

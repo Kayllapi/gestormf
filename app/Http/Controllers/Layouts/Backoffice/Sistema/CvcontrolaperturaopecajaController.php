@@ -145,9 +145,9 @@ class CvcontrolaperturaopecajaController extends Controller
                             <td style="text-align:center;">'.$i.'</td>
                             <td>'.e($value->nombreagencia).'</td>
                             <td style="background-color: '.$color_apertura.';">'.$estado_apertura.'</td>
-                            <td style="text-align:right;">'.number_format($efectivo_apertura,2,'.','').'</td>
+                            <td style="text-align:right;">'.number_format($efectivo_apertura,2,'.',',').'</td>
                             <td style="text-align:center;">'.$fechahora_apertura.'</td>
-                            <td style="text-align:right;">'.number_format($efectivo_arqueocaja,2,'.','').'</td>
+                            <td style="text-align:right;">'.number_format($efectivo_arqueocaja,2,'.',',').'</td>
                             <td style="text-align:center;">'.$fechahora_arqueocaja.'</td>
                             <td style="background-color: '.$color.'">'.$estado_cierre.'</td>
                             <td style="text-align:center;">'.$fechahora_cierre.'</td>

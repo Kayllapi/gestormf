@@ -188,7 +188,7 @@ class IngresoextraordinarioController extends Controller
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data(this)'>
                               <td>".($key+1)."</td>
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
-                              <td style='text-align: right;'>{$value->monto}</td>
+                              <td style='text-align: right;'>".number_format($value->monto, 2, '.', ',')."</td>
                               <td>{$fechapago}</td>
                               <td>{$value->descripcion}</td>
                               <td>{$value->s_sustento_comprobantenombre}</td>
@@ -210,9 +210,9 @@ class IngresoextraordinarioController extends Controller
           }
               $html .= '
                 <tr style="position: sticky;bottom: -1px;z-index:1;">
-                  <th style="text-align:center;" colspan="10">RESUMEN: &nbsp;&nbsp;&nbsp Total (S/.): '.number_format($total, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  Caja (S/.): '.number_format($total_caja, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                  Banco (S/.): '.number_format($total_banco, 2, '.', '').'</th>
+                  <th style="text-align:center;" colspan="10">RESUMEN: &nbsp;&nbsp;&nbsp Total (S/.): '.number_format($total, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  Caja (S/.): '.number_format($total_caja, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  Banco (S/.): '.number_format($total_banco, 2, '.', ',').'</th>
                 </tr>';
           
             return array(

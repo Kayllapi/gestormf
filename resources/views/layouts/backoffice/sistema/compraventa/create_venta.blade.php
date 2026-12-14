@@ -1,6 +1,6 @@
 <form action="javascript:;"
     id="form-registrar-cvventa"  
-    onsubmit="callback({
+    onsubmit="normalizarMontoVenta(); callback({
         route: '{{ url('backoffice/'.$tienda->id.'/compraventa/') }}',
         method: 'POST',
         data:{
@@ -38,11 +38,12 @@
                 margin-top: 5px;">
                 <div class="col-sm-12">
                     <label class="col-form-label" style="text-align: right;">Precio de Venta</label>
-                    <input type="number"
+                    <input type="text"
+                        inputmode="decimal"
                         class="form-control"
                         style="font-size: 15px; font-weight: bold; width: 50%;"
                         id="venta_precio_venta"
-                        value="{{ $cvcompra->valorcomercial }}" disabled>
+                        value="{{ number_format((float) $cvcompra->valorcomercial, 2, '.', ',') }}" disabled>
                 </div>
                 @php
                     $descuento = configuracion($tienda->id,'valor_descuento')['valor'];
@@ -50,19 +51,21 @@
                 @endphp
                 <div class="col-sm-12">
                     <label class="col-form-label" style="text-align: right;">Precio de Venta con Descuento</label>
-                    <input type="number"
+                    <input type="text"
+                        inputmode="decimal"
                         class="form-control"
                         style="font-size: 15px; font-weight: bold; width: 50%;"
                         id="venta_precio_venta_descuento"
-                        value="{{ number_format($precio_venta_descuento, 2, '.', '') }}" disabled>
+                        value="{{ number_format($precio_venta_descuento, 2, '.', ',') }}" disabled>
                 </div>
                 <div class="col-sm-12">
                     <label class="col-form-label" style="text-align: right;">Precio de Venta Final *</label>
-                    <input type="number"
-                        class="form-control"
+                    <input type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        class="form-control monto-venta"
                         style="font-size: 15px; font-weight: bold; width: 50%; 
                             background-color: #E8E585;"
-                        step="0.1"
                         id="venta_montoventa">
                 </div>
             </div>
@@ -108,6 +111,41 @@
 
 <script>
     sistema_select2({ input:'#venta_idbanco' });
+
+    function limpiarMontoVenta(input) {
+        var valor = input.value.replace(/[^0-9.]/g, '');
+        var punto = valor.indexOf('.');
+        if (punto !== -1) {
+            valor = valor.slice(0, punto + 1) + valor.slice(punto + 1).replace(/\./g, '');
+        }
+        input.value = valor;
+    }
+
+    function formatearMontoVenta(input) {
+        var valor = input.value.replace(/,/g, '');
+        if (valor === '' || valor === '.') {
+            input.value = '';
+            return;
+        }
+        var numero = Number(valor);
+        input.value = Number.isFinite(numero)
+            ? numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : '';
+    }
+
+    function normalizarMontoVenta() {
+        var input = document.getElementById('venta_montoventa');
+        if (input) input.value = input.value.replace(/,/g, '');
+    }
+
+    $('#venta_montoventa').on('input', function() {
+        limpiarMontoVenta(this);
+    }).on('focus', function() {
+        this.value = this.value.replace(/,/g, '');
+    }).on('blur', function() {
+        limpiarMontoVenta(this);
+        formatearMontoVenta(this);
+    });
 
     $('input[name="venta_idformapago"]').on('change', function() {
         if($(this).val() == 1){

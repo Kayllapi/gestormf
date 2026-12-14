@@ -1,6 +1,6 @@
 <form action="javascript:;"
     id="form-registrar-compraventa"  
-    onsubmit="callback({
+    onsubmit="normalizarMontosCompra(); callback({
         route: '{{ url('backoffice/'.$tienda->id.'/compraventa/') }}',
         method: 'POST',
         data:{
@@ -89,7 +89,7 @@
                 <div class="row">
                     <label class="col-sm-6 col-form-label" style="text-align: left;">Valor Compra (S/.) *</label>
                     <div class="col-sm-6">
-                        <input type="number" step="0.10" class="form-control" id="valorcompra" onchange="this.value = (Math.round(this.value * 10) / 10).toFixed(2)">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-compra" id="valorcompra" onchange="var valor = parseFloat(this.value.replace(/,/g, '')) || 0; this.value = (Math.round(valor * 10) / 10).toFixed(2)">
                     </div>
                 </div>
             </div>
@@ -99,7 +99,7 @@
                         Valor Comercial (S/.) <span style="color: #c40000;">(Mínimo {{ configuracion($tienda->id,'margen_previsto')['valor'] }}% más del V.Compra)</span> *
                     </label>
                     <div class="col-sm-4">
-                        <input type="number" step="any" class="form-control" id="valorcomercial">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-compra" id="valorcomercial">
                     </div>
                 </div>
             </div>
@@ -170,6 +170,42 @@
     sistema_select2({ input:'#idorigen' });
     sistema_select2({ input:'#compra_idbanco' });
 
+    function limpiarMontoCompra(input) {
+        var valor = input.value.replace(/[^0-9.]/g, '');
+        var punto = valor.indexOf('.');
+        if (punto !== -1) {
+            valor = valor.slice(0, punto + 1) + valor.slice(punto + 1).replace(/\./g, '');
+        }
+        input.value = valor;
+    }
+
+    function formatearMontoCompra(input) {
+        var valor = input.value.replace(/,/g, '');
+        if (valor === '' || valor === '.') {
+            input.value = '';
+            return;
+        }
+        var numero = Number(valor);
+        input.value = Number.isFinite(numero)
+            ? numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : '';
+    }
+
+    function normalizarMontosCompra() {
+        $('.monto-compra').each(function() {
+            this.value = this.value.replace(/,/g, '');
+        });
+    }
+
+    $('.monto-compra').on('input', function() {
+        limpiarMontoCompra(this);
+    }).on('focus', function() {
+        this.value = this.value.replace(/,/g, '');
+    }).on('blur', function() {
+        limpiarMontoCompra(this);
+        formatearMontoCompra(this);
+    });
+
     $('input[name="compra_idformapago"]').on('change', function() {
         if($(this).val() == 1){
             $('#compra_numerooperacion')
@@ -186,7 +222,7 @@
     });
 
     $('#valorcompra').on('input', function() {
-        var valorCompra = parseFloat($(this).val()) || 0;
+        var valorCompra = parseFloat($(this).val().replace(/,/g, '')) || 0;
         var margenPrevisto = parseFloat({{ configuracion($tienda->id,'margen_previsto')['valor'] }}) || 0;
         var valorComercial = valorCompra * ((margenPrevisto / 100) + 1);
         $('#valorcomercial').val(valorComercial.toFixed(2));

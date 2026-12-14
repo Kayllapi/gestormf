@@ -1311,7 +1311,10 @@ function cvarqueocaja($idagencia){
     return $arqueocaja;
 }
 function updatearqueocaja($id){
-    $arqueocaja = DB::table('cvarqueocaja')->where('id', $id)->firstOrFail();
+    $arqueocaja = DB::table('cvarqueocaja')->where('id', $id)->first();
+    if (!$arqueocaja) {
+        throw new \RuntimeException('No existe el arqueo de caja que se intenta cerrar.');
+    }
     foreach (['cvasignacioncapital', 'cvcompra', 'cvventa', 'cvgastoadministrativooperativo', 'cvingresoextraordinario', 'cvmovimientointernodinero'] as $tabla) {
         DB::table($tabla)
             ->where('idcvarqueocaja_cierre', 0)

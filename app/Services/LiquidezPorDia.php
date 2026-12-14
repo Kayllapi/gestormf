@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class LiquidezPorDia
 {
-    public static function corteCajaAbierta($agencia, string $corte): ?string
+    public static function corteUltimoMovimientoCaja($agencia, string $corte): ?string
     {
         $tabla = 'cvmovimientointernodinero';
         $padre = 'idcvmovimientointernodinero';
@@ -29,14 +29,14 @@ class LiquidezPorDia
             ->orderByDesc('movimiento.id')
             ->first(['movimiento.idfuenteretiro', 'movimiento.fecharegistro']);
 
-        return $movimiento && (int) $movimiento->idfuenteretiro === 6
+        return $movimiento
             ? Carbon::parse($movimiento->fecharegistro)->toDateString()
             : null;
     }
 
     public static function saldoCajaReporte($tienda, $agencia, string $corte): ?string
     {
-        $corteCaja = self::corteCajaAbierta($agencia, $corte);
+        $corteCaja = self::corteUltimoMovimientoCaja($agencia, $corte);
         if (!$corteCaja) {
             return null;
         }

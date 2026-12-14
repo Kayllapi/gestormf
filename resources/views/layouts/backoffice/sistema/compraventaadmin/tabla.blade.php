@@ -131,6 +131,7 @@
                                 'scrollY' => 'calc(-368px  + 100vh)',
                                 'dom' => 'rt',
                                 'thead' => [
+                                    ['data' => 'N°', 'width' => '45px'],
                                     ['data' => 'E'],
                                     ['data' => 'Cod. Oper.'],
                                     ['data' => 'Fecha Registro'],
@@ -156,6 +157,7 @@
                                     ['data' => 'Responsable'],
                                 ],
                                 'tbody' => [
+                                    ['type' => 'secuencia'],
                                     ['data' => 'estado_compra', 'type'=>'text'],
                                     ['data' => 'codigo', 'type'=>'text'],
                                     ['data' => 'fecharegistro', 'type'=>'text'],
@@ -388,6 +390,7 @@
                                 'scrollY' => 'calc(-368px  + 100vh)',
                                 'dom' => 'rt',
                                 'thead' => [
+                                    ['data' => 'N°', 'width' => '45px'],
                                     ['data' => 'Cod. Oper.'],
                                     ['data' => 'Fecha Registro'],
                                     ['data' => 'Descripción'],
@@ -414,6 +417,7 @@
                                     ['data' => 'Responsable'],
                                 ],
                                 'tbody' => [
+                                    ['type' => 'secuencia'],
                                     ['data' => 'codigo', 'type' => 'text'],
                                     ['data' => 'fecharegistro', 'type' => 'text'],
                                     ['data' => 'descripcion', 'type' => 'text'],

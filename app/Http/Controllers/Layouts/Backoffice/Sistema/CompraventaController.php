@@ -358,7 +358,7 @@ class CompraventaController extends Controller
 
             return array(
                 'html' => $html,
-                'total' => number_format($total, 2, '.', ''),
+                'total' => number_format($total, 2, '.', ','),
             );
         } elseif ($id=='show_compra') {
             $where = [];
@@ -585,7 +585,7 @@ class CompraventaController extends Controller
 
             return array(
                 'html' => $html,
-                'total' => number_format($total, 2, '.', ''),
+                'total' => number_format($total, 2, '.', ','),
             );
         } elseif ($id=='show_venta') {
             $where = [];
@@ -1048,7 +1048,7 @@ class CompraventaController extends Controller
             );
             if ($saldoCaja > $tienda->credito_limitemaximo_caja) {
                 $calculo = $saldoCaja - $tienda->credito_limitemaximo_caja;
-                $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF o Bancos: '.$calculo;
+                $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF o Bancos: '.number_format($calculo, 2, '.', ',');
                 return $mensaje;
             }
         }

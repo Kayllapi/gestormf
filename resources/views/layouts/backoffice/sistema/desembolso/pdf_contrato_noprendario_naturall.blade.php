@@ -164,8 +164,8 @@
 <br><br>
     <b>II.	SOBRE EL PRÉSTAMO </b>
     <br>
-2.1.	EL ACREEDOR otorga a EL/LOS PRESTATARIO(S), la suma de S/. {{ $credito->monto_solicitado }}, en condición de préstamo, con pago {{strtoupper($credito->forma_pago_credito_nombre)}} en {{$credito->cuotas}} cuota(s), 
-    debiéndose pagar un total de S/. {{ $credito->total_pagar }} al 
+2.1.	EL ACREEDOR otorga a EL/LOS PRESTATARIO(S), la suma de S/. {{ formato_numero_visible($credito->monto_solicitado) }}, en condición de préstamo, con pago {{strtoupper($credito->forma_pago_credito_nombre)}} en {{$credito->cuotas}} cuota(s),
+    debiéndose pagar un total de S/. {{ formato_numero_visible($credito->total_pagar) }} al
     terminar el plazo, que incluye capital más los intereses, servicios y otros, conforme lo informado y aceptación de estos por parte de EL/LOS PRESTATARIO(S). 
     La entrega del monto total del préstamo, hoja de resumen y el cronograma de pagos, se realizan en el momento de firmado del presente contrato y firmado del título valor. 
     <br>

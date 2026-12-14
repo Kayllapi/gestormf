@@ -187,7 +187,7 @@
       <table>
         <tr>
           <td width="120px">Monto Solicitado (S/.)</td>
-          <td width="130px" class="border-td">{{ $credito->monto_solicitado }}</td>
+          <td width="130px" class="border-td">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           <td width="10px"></td>
           <td width="110px">Forma de pago</td>
           <td width="120px" class="border-td">{{ $credito->forma_pago_credito_nombre }}</td>
@@ -315,7 +315,7 @@
                     <td width="33%" style="padding:5px;">
                         <div class="container-informacion">
                             @if($users_prestamo->cargo_laboral_cliente!='')
-                            <p><b>Cargo:</b> {{ $users_prestamo->cargo_laboral_cliente }}</p>
+                            <p><b>Cargo:</b> {{ formato_numero_visible($users_prestamo->cargo_laboral_cliente) }}</p>
                             @endif
                             @if($users_prestamo->area_laboral_cliente!='')
                             <p><b>Área:</b> {{ $users_prestamo->area_laboral_cliente }}</p>
@@ -497,17 +497,17 @@
                    @if($value->idgarantias!=0)
                       --
                    @else
-                      {{ $value->valor_mercado }}
+                      {{ formato_numero_visible($value->valor_mercado) }}
                    @endif
                  </td>
                  <td class="border-td" align="right">
                    @if($value->idgarantias!=0)
                       --
                    @else
-                      {{ $value->valor_comercial }}
+                      {{ formato_numero_visible($value->valor_comercial) }}
                    @endif
                  </td>
-                 <td class="border-td" align="right">{{ $value->valor_realizacion }}</td>
+                 <td class="border-td" align="right">{{ formato_numero_visible($value->valor_realizacion) }}</td>
               </tr>
               @php
                 $total_valor_mercado += $value->idgarantias==0?$value->valor_mercado:0;
@@ -518,9 +518,9 @@
           </tr>
           <tr>
             <td align="right" colspan="2">Total (S/.)</td>
-            <td class="border-td" align="right">{{ $total_valor_mercado }}</td>
-            <td class="border-td" align="right">{{ $total_valor_comercial }}</td>
-            <td class="border-td" align="right">{{ $total_valor_realizacion }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($total_valor_mercado) }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($total_valor_comercial) }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($total_valor_realizacion) }}</td>
           </tr>
         </tbody>
         @else
@@ -531,11 +531,11 @@
         <tbody>
           <tr>
              <td>PAGARE</td>
-             <td align="right">{{ $credito->monto_solicitado }}</td>
+             <td align="right">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           </tr>
           <tr>
             <td align="right">Total (S/.)</td>
-            <td class="border-td" align="right">{{ $credito->monto_solicitado }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           </tr>
         @endif
       </table>
@@ -576,17 +576,17 @@
                    @if($value->idgarantias!=0)
                       --
                    @else
-                      {{ $value->valor_mercado }}
+                      {{ formato_numero_visible($value->valor_mercado) }}
                    @endif
                  </td>
                  <td align="right">
                    @if($value->idgarantias!=0)
                       --
                    @else
-                      {{ $value->valor_comercial }}
+                      {{ formato_numero_visible($value->valor_comercial) }}
                    @endif
                  </td>
-                 <td align="right">{{ $value->valor_realizacion }}</td>
+                 <td align="right">{{ formato_numero_visible($value->valor_realizacion) }}</td>
               </tr>
               @php
                 $total_valor_mercado_aval += $value->idgarantias==0?$value->valor_mercado:0;
@@ -597,9 +597,9 @@
           </tr>
           <tr>
             <td align="right" colspan="2">Total (S/.)</td>
-            <td class="border-td" align="right">{{ $total_valor_mercado_aval }}</td>
-            <td class="border-td" align="right">{{ $total_valor_comercial_aval }}</td>
-            <td class="border-td" align="right">{{ $total_valor_realizacion_aval }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($total_valor_mercado_aval) }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($total_valor_comercial_aval) }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($total_valor_realizacion_aval) }}</td>
           </tr>
         </tbody>
         @else
@@ -610,11 +610,11 @@
         <tbody>
           <tr>
              <td>PAGARE</td>
-             <td align="right">{{ $credito->monto_solicitado }}</td>
+             <td align="right">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           </tr>
           <tr>
             <td align="right">Total (S/.)</td>
-            <td class="border-td" align="right">{{ $credito->monto_solicitado }}</td>
+            <td class="border-td" align="right">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           </tr>
         @endif
       </table>

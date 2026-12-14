@@ -46,12 +46,12 @@
                         <td>{{ sistema_fecha_pdf($value['fecharegistro']) }}</td>
                         <td style="text-align:center;">{{$value['codigo']}}</td>
                         <td style="text-align:center;">{{$value['creditocodigo']}}</td>
-                        <td style="text-align:right;">{{$value['cronograma_total']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['cronograma_total']) }}</td>
                     </tr>
                     @endforeach
                     <tr class="tabla_cabera">
                         <td colspan="5" style="text-align:right;">TOTAL</td>
-                        <td style="text-align:right;">{{$totalfinal_total}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($totalfinal_total) }}</td>
                     </tr>
             </table>
           @endif
@@ -81,18 +81,18 @@
                         <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fecharegistro']) }}</td>
                         <td style="text-align:center;">{{$valuedetalle['codigo']}}</td>
                         <td style="text-align:center;">{{$valuedetalle['creditocodigo']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['cronograma_totalcuota']}}</td>
-                        <!--td style="text-align:right;">{{$valuedetalle['cronograma_totalacuenta']}}</td-->
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['cronograma_totalcuota']) }}</td>
+                        <!--td style="text-align:right;">{{ formato_numero_visible($valuedetalle['cronograma_totalacuenta']) }}</td-->
                         <td style="text-align:right;">{{$valuedetalle['cronograma_morapagar']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['cronograma_total']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['cronograma_total']) }}</td>
                     </tr>
                     @endforeach
                     <tr>
                         <td class="tabla_titulo" colspan="4" style="text-align:right;">TOTAL</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_cuota']}}</td>
-                        <!--td class="tabla_titulo" style="text-align:right;">{{$value['total_acuenta']}}</td-->
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_mora']}}</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_total']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_cuota']) }}</td>
+                        <!--td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_acuenta']) }}</td-->
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_mora']) }}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_total']) }}</td>
                     </tr>
             </table>
             <div class="espacio"></div>
@@ -100,9 +100,9 @@
                 <table class="tabla">
                 <tr class="tabla_cabera">
                     <td style="text-align:right;" colspan="4">TOTAL</td>
-                    <td style="text-align:right;width:13%;">{{$totalfinal_cuota}}</td>
-                    <td style="text-align:right;width:13%;">{{$totalfinal_mora}}</td>
-                    <td style="text-align:right;width:13%;">{{$totalfinal_total}}</td>
+                    <td style="text-align:right;width:13%;">{{ formato_numero_visible($totalfinal_cuota) }}</td>
+                    <td style="text-align:right;width:13%;">{{ formato_numero_visible($totalfinal_mora) }}</td>
+                    <td style="text-align:right;width:13%;">{{ formato_numero_visible($totalfinal_total) }}</td>
                 </tr>
                 </table>
         @elseif($listarpor==3)
@@ -128,16 +128,16 @@
                         <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fecharegistro']) }}</td>
                         <td style="text-align:center;">{{$valuedetalle['codigo']}}</td>
                         <td style="text-align:center;">{{$valuedetalle['creditocodigo']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['cronograma_totalcuota']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['cronograma_totalcuota']) }}</td>
                         <td style="text-align:right;">{{$valuedetalle['cronograma_morapagar']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['cronograma_total']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['cronograma_total']) }}</td>
                     </tr>
                     @endforeach
                     <tr>
                         <td class="tabla_titulo" colspan="4" style="text-align:right;">TOTAL</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_cuota']}}</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_mora']}}</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_total']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_cuota']) }}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_mora']) }}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_total']) }}</td>
                     </tr>
             </table>
             <div class="espacio"></div>
@@ -145,9 +145,9 @@
                 <table class="tabla">
                 <tr class="tabla_cabera">
                     <td style="text-align:right;" colspan="4">TOTAL</td>
-                    <td style="text-align:right;width:8%;">{{$totalfinal_cuota}}</td>
-                    <td style="text-align:right;width:8%;">{{$totalfinal_mora}}</td>
-                    <td style="text-align:right;width:8%;">{{$totalfinal_total}}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_cuota) }}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_mora) }}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_total) }}</td>
                 </tr>
                 </table>
         @endif

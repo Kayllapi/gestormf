@@ -146,7 +146,7 @@
         </tr>
         <tr>
           <td><b>PRÉSTAMO S/.</b> </td>
-          <td><b>:</b> {{ $credito->monto_solicitado }}</td>
+          <td><b>:</b> {{ formato_numero_visible($credito->monto_solicitado) }}</td>
           <td><b>{{ $tcem_label }}</b></td>
           <td><b>:</b> {{ $credito->tasa_tem }}%</td>
         </tr>
@@ -216,7 +216,7 @@
     @endphp
   
     @foreach($telefono_cliente as $value)
-       {{$value->valor}} &nbsp;
+       {{ formato_numero_visible($value->valor) }} &nbsp;
     @endforeach
           </td>
         </tr>
@@ -237,7 +237,7 @@
           <td><b>TELÉFONOS:</b> 
             
     @foreach($telefono_pareja as $value)
-        {{$value->valor}}  &nbsp;
+        {{ formato_numero_visible($value->valor) }}  &nbsp;
     @endforeach
             
           </td>
@@ -265,7 +265,7 @@
     @endphp
   
     @foreach($telefono_cliente_aval as $value)
-       {{$value->valor}} &nbsp;
+       {{ formato_numero_visible($value->valor) }} &nbsp;
     @endforeach
           </td>
         </tr>
@@ -274,7 +274,7 @@
           <td><b>DNI/CE:</b> {{ $users_prestamo_aval ? $users_prestamo_aval->dni_pareja : '' }}</td>
           <td><b>TELÉFONOS:</b>
     @foreach($telefono_pareja_aval as $value) 
-            {{ $value->valor }} &nbsp;
+            {{ formato_numero_visible($value->valor) }} &nbsp;
           </td>
     @endforeach
         </tr>
@@ -296,12 +296,12 @@
         <tr>
           <td>Cancelados</td>
           <td style="text-align:right;">{{$numero_cuota_cancelada}}</td>
-          <td style="text-align:right;">{{$cuota_pagada}}</td>
+          <td style="text-align:right;">{{ formato_numero_visible($cuota_pagada) }}</td>
         </tr>
         <tr>
           <td>Pendientes</td>
           <td style="text-align:right;">{{$numero_cuota_pendiente}}</td>
-          <td style="text-align:right;">{{$cuota_pendiente}}</td>
+          <td style="text-align:right;">{{ formato_numero_visible($cuota_pendiente) }}</td>
         </tr>
         <tr>
           <td>Cumplido y Vencidos</td>
@@ -318,11 +318,11 @@
         </tr>
         <tr>
           <td>Adelantado</td>
-          <td style="text-align:right;">{{$pagocuota_adelantado}}</td>
+          <td style="text-align:right;">{{ formato_numero_visible($pagocuota_adelantado) }}</td>
         </tr>
         <tr>
           <td>Puntual</td>
-          <td style="text-align:right;">{{$pagocuota_puntual}}</td>
+          <td style="text-align:right;">{{ formato_numero_visible($pagocuota_puntual) }}</td>
         </tr>
         <tr>
           <td>Vencido</td>
@@ -336,7 +336,7 @@
           <td style="border-bottom:1px solid #000;text-align:center;"><b>Saldo D. Capital (S/.)</b></td>
         </tr>
         <tr>
-          <td style="text-align:right;">{{$saldo_capital}}</td>
+          <td style="text-align:right;">{{ formato_numero_visible($saldo_capital) }}</td>
         </tr>
       </table>
       </div>
@@ -375,10 +375,10 @@
           <td>{{ $value->garantias_codigo }} <b>{{ $value->garantias_noprendarias_tipo_garantia_noprendaria  }}:</b> {{ $value->descripcion }} 
           </td>
           <td style="text-align:right;">
-              {{$value->valor_realizacion}}
+              {{ formato_numero_visible($value->valor_realizacion) }}
           </td>
           <td style="text-align:right;">
-              {{$value->valor_comercial}}
+              {{ formato_numero_visible($value->valor_comercial) }}
           </td>
         </tr>
         <?php $i++ ?>
@@ -412,10 +412,10 @@
           <td>{{ $value->garantias_codigo }} <b>{{ $value->garantias_noprendarias_tipo_garantia_noprendaria  }}:</b> {{ $value->descripcion }}
           </td>
           <td style="text-align:right;">
-              {{$value->valor_realizacion}}
+              {{ formato_numero_visible($value->valor_realizacion) }}
           </td>
           <td style="text-align:right;">
-              {{$value->valor_comercial}}
+              {{ formato_numero_visible($value->valor_comercial) }}
           </td>
         </tr>
         <?php $i++ ?>

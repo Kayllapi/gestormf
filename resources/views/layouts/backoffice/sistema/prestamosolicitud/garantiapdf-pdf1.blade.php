@@ -97,7 +97,7 @@
         @foreach($prestamobien1 as $value)
         <table class="table">
             <tr class="b-primary">
-              <td class="b-titulo" colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{$value->valorestimado}} / @if($value->idprestamo_documento==1)
+              <td class="b-titulo" colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->valorestimado) }} / @if($value->idprestamo_documento==1)
                 SIN DOCUMENTOS
             @elseif($value->idprestamo_documento==2)
                 COPIA/LEGALIZADO
@@ -176,7 +176,7 @@
         <?php echo $num==4?'<div style="height:28px;width:100%;"></div>':'' ?>
         <table class="table">
             <tr class="b-primary">
-              <td class="b-titulo" colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{$value->valorestimado}} / @if($value->idprestamo_documento==1)
+              <td class="b-titulo" colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->valorestimado) }} / @if($value->idprestamo_documento==1)
                 SIN DOCUMENTOS
             @elseif($value->idprestamo_documento==2)
                 COPIA/LEGALIZADO
@@ -240,7 +240,7 @@
         <?php echo $num==7?'<div style="height:68px;width:100%;"></div>':'' ?>
         <table class="table">
             <tr class="b-primary">
-              <td class="b-titulo" colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{$value->valorestimado}} / @if($value->idprestamo_documento==1)
+              <td class="b-titulo" colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->valorestimado) }} / @if($value->idprestamo_documento==1)
                 SIN DOCUMENTOS
             @elseif($value->idprestamo_documento==2)
                 COPIA/LEGALIZADO

@@ -38,7 +38,7 @@
 	<table class="tabla">
 			<tr>
 				<td class="titulo">{{strtoupper($producto->nombre)}}</td>
-				<td class="precio">{{$producto->precioalpublico}}</td>
+				<td class="precio">{{ formato_numero_visible($producto->precioalpublico) }}</td>
 			</tr>
 	</table>
 </div>

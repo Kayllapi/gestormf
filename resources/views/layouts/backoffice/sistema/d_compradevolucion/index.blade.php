@@ -28,7 +28,7 @@
         <tr>
           <td>{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
            <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-          <td>{{$value->totalredondeado}}</td>
+          <td>{{ formato_numero_visible($value->totalredondeado) }}</td>
           <td>{{date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A")}}</td>
           <td>{{$value->nombreresponsable}}</td>
           <td>{{$value->comprobantenombre}}</td>

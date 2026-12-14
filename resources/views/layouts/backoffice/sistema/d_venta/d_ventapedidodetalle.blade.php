@@ -100,8 +100,8 @@
                                     <td>{{$value->productocodigo}}</td>
                                     <td style="padding: 10px;">{{$value->productonombre}}</td>
                                     <td>{{$value->cantidad}}</td>
-                                    <td>{{$value->precio}}</td>
-                                    <td>{{$value->total}}</td>       
+                                    <td>{{ formato_numero_visible($value->precio) }}</td>
+                                    <td>{{ formato_numero_visible($value->total) }}</td>
                                 </tr>
                             @endforeach  
                             </tbody>

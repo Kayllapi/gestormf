@@ -32,7 +32,7 @@
           <td>{{$value->conceptomovimientotipo}}</td>
           <td>{{$value->conceptomovimientonombre}}</td>
           <td>{{$value->concepto}}</td>
-          <td>{{$value->monedasimbolo}} {{$value->monto}}</td>
+          <td>{{$value->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
           <td>{{ date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A") }}</td>
           <td>{{$value->responsablenombre}}</td>
           <td>

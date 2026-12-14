@@ -52,9 +52,9 @@
           <ul>
             <li><b>{{ $documento }}</b> {{ $serie_comprobante }}</li>
             <li><b>Fecha de emisión:</b> {{ $fecha_emision }}</li>
-            <li><b>Subtotal:</b> {{ $subtotal }}</li>
-            <li><b>Igv:</b> {{ $igv }}</li>
-            <li><b>Total:</b> {{ $total }}</li>
+            <li><b>Subtotal:</b> {{ formato_numero_visible($subtotal) }}</li>
+            <li><b>Igv:</b> {{ formato_numero_visible($igv) }}</li>
+            <li><b>Total:</b> {{ formato_numero_visible($total) }}</li>
           </ul>
           <span>
             @if ($nro_pedido != '')

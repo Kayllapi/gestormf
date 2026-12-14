@@ -80,7 +80,7 @@
           <table style="width:100%;">
             <tr>
                 <td>
-                    <b>Moto (Soles) :</b> <span style="float:right">S/. {{ number_format($asignacioncapital->monto, 2, '.', '') }}</span>
+                    <b>Moto (Soles) :</b> <span style="float:right">S/. {{ number_format($asignacioncapital->monto, 2, '.', ',') }}</span>
                 </td>
             </tr>
           </table>  

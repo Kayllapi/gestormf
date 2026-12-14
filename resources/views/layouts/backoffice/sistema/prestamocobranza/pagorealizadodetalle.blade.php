@@ -51,27 +51,27 @@
           ?>
           <tr>
             <td style="padding: 8px; text-align: center;">{{ $credito->numero }}</td>
-            <td style="padding: 8px; text-align: center;">{{ $credito->cuota }}</td>
+            <td style="padding: 8px; text-align: center;">{{ formato_numero_visible($credito->cuota) }}</td>
             <td style="padding: 8px; text-align: center;">{{ $credito->moraapagar }}</td>
             <td style="padding: 8px; text-align: center;">{{ $credito->acuenta }}</td>
-            <td style="padding: 8px; text-align: center;">{{ $credito->cuotaapagar }}</td>
+            <td style="padding: 8px; text-align: center;">{{ formato_numero_visible($credito->cuotaapagar) }}</td>
           </tr>
         @endforeach
         <tr>
           <td colspan="4" style="text-align: right; font-weight: bold;">Cuota:</td>
-          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_cuota, 2, '.', '') }}</td>
+          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_cuota, 2, '.', ',') }}</td>
         </tr>
         <tr>
           <td colspan="4" style="text-align: right; font-weight: bold;">Mora (+):</td>
-          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_moraapagar, 2, '.', '') }}</td>
+          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_moraapagar, 2, '.', ',') }}</td>
         </tr>
         <tr>
           <td colspan="4" style="text-align: right; font-weight: bold;">Acuenta (-):</td>
-          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_acuenta, 2, '.', '') }}</td>
+          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_acuenta, 2, '.', ',') }}</td>
         </tr>
         <tr>
           <td colspan="4" style="text-align: right; font-weight: bold;">Total:</td>
-          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_cuotaapagar, 2, '.', '') }}</td>
+          <td style="white-space: nowrap; padding: 8px; text-align: center;">{{ number_format($total_cuotaapagar, 2, '.', ',') }}</td>
         </tr>
       </tbody>
   </table>

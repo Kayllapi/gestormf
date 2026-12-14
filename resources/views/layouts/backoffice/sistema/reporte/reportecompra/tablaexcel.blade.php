@@ -45,9 +45,9 @@
           <td>
               @if($value->totalredondeado==0)
               <?php $montototal = DB::table('s_compradetalle')->where('s_idcompra',$value->id)->sum('preciototal'); ?>
-              {{ number_format($montototal, 2, '.', '') }}
+              {{ number_format($montototal, 2, '.', ',') }}
             @else
-              {{$value->totalredondeado}}
+              {{ formato_numero_visible($value->totalredondeado) }}
             @endif
            </td>
            <td>{{$value->apellidoProveedor}}</td>

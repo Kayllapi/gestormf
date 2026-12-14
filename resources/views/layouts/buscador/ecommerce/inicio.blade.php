@@ -169,8 +169,8 @@
                                                 <b class="categories">{{$valueproducto->categorianombre}}</b>
                                                 <h4 class="product-title"><a href="#" class="pr-name">{{$valueproducto->nombre}}</a></h4>
                                                 <div class="price">
-                                                    <ins><span class="price-amount"><span class="currencySymbol">S/. </span>{{ $valueproducto->preciopormayor }}</span></ins>
-                                                    <del><span class="price-amount"><span class="currencySymbol">S/. </span>{{ $valueproducto->precioalpublico }}</span></del>
+                                                    <ins><span class="price-amount"><span class="currencySymbol">S/. </span>{{ formato_numero_visible($valueproducto->preciopormayor) }}</span></ins>
+                                                    <del><span class="price-amount"><span class="currencySymbol">S/. </span>{{ formato_numero_visible($valueproducto->precioalpublico) }}</span></del>
                                                 </div>
                                                 <div class="rating">
                                                     <p class="star-rating"><span class="width-80percent"></span></p>

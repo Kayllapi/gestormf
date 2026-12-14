@@ -103,8 +103,8 @@
             <div class="list-single-main-item-title fl-wrap">
                 <h3>{{ $s_producto->nombre }}</h3>
                 <div>
-                <!--b>Precio Normal:</b> <span style="text-decoration: line-through;">{{ $s_producto->preciopormayor }}</span><br-->
-                <b>Precio Normal:</b> <label>{{ $s_producto->precioalpublico }}</label>
+                <!--b>Precio Normal:</b> <span style="text-decoration: line-through;">{{ formato_numero_visible($s_producto->preciopormayor) }}</span><br-->
+                <b>Precio Normal:</b> <label>{{ formato_numero_visible($s_producto->precioalpublico) }}</label>
                 </div>
                 <span class="section-separator fl-sec-sep"></span>
             </div>
@@ -131,8 +131,8 @@
                   '{{$tiendaproducto->nombre}}',
                   '{{$s_producto->codigo}}',
                   '{{$s_producto->nombre}}',
-                  '{{$s_producto->preciopormayor}}',
-                  '{{$s_producto->precioalpublico}}',
+                  '{{ formato_numero_visible($s_producto->preciopormayor) }}',
+                  '{{ formato_numero_visible($s_producto->precioalpublico) }}',
                   $('#cantidadcarritocompra').val()
                 )" class="btn transparent-btn float-btn custom-scroll-link"><i class="fa fa-check"></i> Agregar a Carrito</a>
         </div>

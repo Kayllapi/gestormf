@@ -59,7 +59,7 @@
   $documento = str_replace('[ahorro_totalapagar]', $prestamoahorro->monedasimbolo.' '.$prestamoahorro->total_cuota, $documento);
   $documento = str_replace('[ahorro_frecuencia]', $prestamoahorro->frecuencia_nombre, $documento);
   $documento = str_replace('[ahorro_garantias]', $ahorro_garantias, $documento);
-  $documento = str_replace('[ahorro_garantias_total]', $prestamoahorro->monedasimbolo.' '.number_format($ahorro_garantias_total, 2, '.', ''), $documento);
+  $documento = str_replace('[ahorro_garantias_total]', $prestamoahorro->monedasimbolo.' '.number_format($ahorro_garantias_total, 2, '.', ','), $documento);
   $documento = str_replace('[ahorro_monedasimbolo]', $prestamoahorro->monedasimbolo, $documento);*/
 
   echo $documento;

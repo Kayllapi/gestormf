@@ -61,14 +61,14 @@
               <tr>
                 <td class="tabla_informativa_subtitulo" style="width:90px;">TOTAL EFECTIVO</td>
                 <td style="width:5px;">:</td>
-                <td class="tabla_informativa_descripcion">{{ $recaudacion->monto_efectivo }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($recaudacion->monto_efectivo) }}</td>
               </tr>
               @endif
               @if($recaudacion->monto_deposito>0)
               <tr>
                 <td class="tabla_informativa_subtitulo" style="width:90px;">TOTAL DEPÓSITO</td>
                 <td style="width:5px;">:</td>
-                <td class="tabla_informativa_descripcion">{{ $recaudacion->monto_deposito }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($recaudacion->monto_deposito) }}</td>
               </tr>
               @endif
               <tr>

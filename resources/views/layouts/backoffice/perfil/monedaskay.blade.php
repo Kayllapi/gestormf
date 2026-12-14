@@ -35,8 +35,8 @@
                   @endif
               </td>
               <td>{{ $value->cantidad }} Kays</td>
-              <td>{{ $value->precio }}</td>
-              <td>{{ $value->total }}</td>
+              <td>{{ formato_numero_visible($value->precio) }}</td>
+              <td>{{ formato_numero_visible($value->total) }}</td>
               <td>
                 @if($value->idestadopuntoskay==1)
                     @if($value->idestadosolicitud==1)

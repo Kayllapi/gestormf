@@ -31,9 +31,9 @@
                   <td>{{$value->garantias_tipogarantia}}</td>
                   <td>{{$value->descripcion}}</td>
                   <td>{{$value->garantias_modelo_tipo}}</td>
-                  <td>{{$value->valor_comercial}}</td>
+                  <td>{{ formato_numero_visible($value->valor_comercial) }}</td>
                   <td>{{$value->garantias_accesorio_doc}}</td>
-                  <td>{{$value->valor_realizacion}}</td>
+                  <td>{{ formato_numero_visible($value->valor_realizacion) }}</td>
                   <td>{{$value->garantias_color}}</td>
                   <td>{{$value->garantias_codigo}}</td>
                 </tr>

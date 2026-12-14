@@ -139,7 +139,7 @@
               <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Caja</td>
               <td colspan="2" style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['arqueo_caja']}}</b></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['efectivo_caja_corte']}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['efectivo_caja_corte']) }}</b></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->arqueo_caja:'0.00'}}</b></td>
               <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->efectivo_caja_corte:'0.00'}}</b></td>
             </tr>
@@ -182,7 +182,7 @@
               <td style="width:50px;"></td>
               <td colspan="4">Capital</td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_capital']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_capital']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_capital:'0.00'}}</td>
             </tr>
@@ -195,7 +195,7 @@
               <td></td>
               <td colspan="4">Interés</td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_interes']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_interes']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_interes:'0.00'}}</td>
             </tr>
@@ -208,7 +208,7 @@
               <td></td>
               <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_desgravcargo']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_crediticio_cnp_desgravcargo']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cnp_desgravcargo:'0.00'}}</td>
             </tr>
@@ -244,7 +244,7 @@
               <td style="width:50px;"></td>
               <td colspan="4">Capital</td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_capital']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_crediticio_cp_capital']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_capital:'0.00'}}</td>
             </tr>
@@ -257,7 +257,7 @@
               <td></td>
               <td colspan="4">Interés</td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_interes']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_crediticio_cp_interes']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_interes:'0.00'}}</td>
             </tr>
@@ -270,7 +270,7 @@
               <td></td>
               <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_crediticio_cp_desgravcargo']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_crediticio_cp_desgravcargo']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_crediticio_cp_desgravcargo:'0.00'}}</td>
             </tr>
@@ -294,7 +294,7 @@
               <td colspan="4" style="text-align:left;">Oper. Ahorro</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_ahorro']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_ahorro']) }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_ahorro:'0.00'}}</b></td>
             </tr>
@@ -305,7 +305,7 @@
               <td colspan="3" style="text-align:left;">A. Plazo F.</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_ahorro_plazofijo']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_ahorro_plazofijo']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_ahorro_plazofijo:'0.00'}}</td>
             </tr>
@@ -316,7 +316,7 @@
               <td colspan="3" style="text-align:left;">Ahorro C.</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_ingreso_ahorro_ahorroc']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_ahorro_ahorroc']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_ahorro_ahorroc:'0.00'}}</td>
             </tr>
@@ -326,7 +326,7 @@
               <td colspan="4" style="text-align:left;">Incremento de Capital</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_incrementocapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_incrementocapital']) }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_incrementocapital:'0.00'}}</b></td>
             </tr>
@@ -357,7 +357,7 @@
               <td colspan="4" style="text-align:left;">Oper. Ahorro</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_egreso_ahorro']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_ahorro']) }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_ahorro:'0.00'}}</b></td>
             </tr>
@@ -368,7 +368,7 @@
               <td colspan="3" style="text-align:left;">A. Plazo F.</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_egreso_ahorro_plazofijo']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_ahorro_plazofijo']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_ahorro_plazofijo:'0.00'}}</td>
             </tr>
@@ -379,7 +379,7 @@
               <td colspan="3" style="text-align:left;">Int. PF</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_egreso_ahorro_intplazofijo']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_ahorro_intplazofijo']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_ahorro_intplazofijo:'0.00'}}</td>
             </tr>
@@ -390,7 +390,7 @@
               <td colspan="3" style="text-align:left;">Ahorro Cte.</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_egreso_ahorro_ahorrocte']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_ahorro_ahorrocte']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_ahorro_ahorrocte:'0.00'}}</td>
             </tr>
@@ -401,7 +401,7 @@
               <td colspan="3" style="text-align:left;">Int. A. Cte</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;">{{$co_actual['ingresoyegresocaja_egreso_ahorro_intcte']}}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_ahorro_intcte']) }}</td>
               <td></td>
               <td style="text-align:right;">{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_ahorro_intcte:'0.00'}}</td>
             </tr>
@@ -411,7 +411,7 @@
               <td colspan="4" style="text-align:left;">Reducción de Capital</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_egreso_reduccioncapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_reduccioncapital']) }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_reduccioncapital:'0.00'}}</b></td>
             </tr>
@@ -476,7 +476,7 @@
               <td></td>
               <td colspan="4">Capital</td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco_capital'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco_capital']) }}</td>
               <td></td>
               <td style="text-align:right;">0.00</td>
             </tr>
@@ -489,7 +489,7 @@
               <td></td>
               <td colspan="4">Interés</td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco_interes'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco_interes']) }}</td>
               <td></td>
               <td style="text-align:right;">0.00</td>
             </tr>
@@ -502,7 +502,7 @@
               <td></td>
               <td colspan="4">Carg. X Cust. G./Ot. , SS. Recau.</td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco_desgravcargo'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco_desgravcargo']) }}</td>
               <td></td>
               <td style="text-align:right;">0.00</td>
             </tr>
@@ -537,7 +537,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_incrementocapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_ingreso_incrementocapital']) }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_ingreso_incrementocapital:'0.00'}}</b></td>
             </tr>
@@ -651,7 +651,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_reduccioncapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_egreso_reduccioncapital']) }}</b></td>
               <td></td>
               <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_egreso_reduccioncapital:'0.00'}}</b></td>
             </tr>
@@ -852,9 +852,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>I*.</b> Ret. de Reserva CF para Caja</td>
-              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_reservacf_caja_total']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{ formato_numero_visible($co_actual['ret_reservacf_caja_total']) }}</b></td>
               <td colspan="2"><b>I.</b> Dep. a Caja desde Reserva CF</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_caja_reservacf_total']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_caja_reservacf_total']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -864,9 +864,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>III*.</b> Ret. de Caja para Reserva CF</td>
-              <td style="text-align:right;padding-right:10px;"><b>{{$co_actual['ret_caja_reservacf_total']}}</b></td>
+              <td style="text-align:right;padding-right:10px;"><b>{{ formato_numero_visible($co_actual['ret_caja_reservacf_total']) }}</b></td>
               <td colspan="2"><b>III.</b> Dep. a Reserva CF desde Caja</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_caja_total']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_reservacf_caja_total']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -935,7 +935,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['efectivo_caja_corte']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['efectivo_caja_corte']) }}</b></td>
               <td></td>
               <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->efectivo_caja_corte:'0.00'}}</b></td>
             </tr>
@@ -949,7 +949,7 @@
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['efectivo_caja_arqueo']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['efectivo_caja_arqueo']) }}</b></td>
               <td></td>
               <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->efectivo_caja_arqueo:'0.00'}}</b></td>
             </tr>

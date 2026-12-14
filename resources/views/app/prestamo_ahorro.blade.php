@@ -94,7 +94,7 @@
                                       @if($prestamoahorro->idprestamo_tipoahorro==1 or $prestamoahorro->idprestamo_tipoahorro==2)
                                       <tr>
                                           <td class="tabla_titulo">AHORRO</td>
-                                          <td class="tabla_texto">{{$prestamoahorro->monto}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamoahorro->monto) }}</td>
                                       </tr>
                                       @endif
                                       @if($prestamoahorro->idprestamo_tipoahorro==2)
@@ -134,11 +134,11 @@
                                   <tbody>
                                       <tr>
                                           <td class="tabla_titulo" style="width:55%;">MONTO A AHORRAR</td>
-                                          <td class="tabla_texto">{{$prestamoahorro->ahorrolibre_monto}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamoahorro->ahorrolibre_monto) }}</td>
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">PRODUCTO A AHORRAR</td>
-                                          <td class="tabla_texto">{{$prestamoahorro->ahorrolibre_producto}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamoahorro->ahorrolibre_producto) }}</td>
                                       </tr>
                                   </tbody>
                               </table>
@@ -163,11 +163,11 @@
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">INTERES GANADO TOTAL</td>
-                                          <td class="tabla_texto">{{$prestamoahorro->total_interesganado}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamoahorro->total_interesganado) }}</td>
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">TOTAL A RETIRAR</td>
-                                          <td class="tabla_texto">{{$prestamoahorro->total_total}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamoahorro->total_total) }}</td>
                                       </tr>
                                   </tbody>
                               </table>
@@ -201,16 +201,16 @@
                           <tr>
                               <td class="tabla_texto" style="text-align:center;">{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                               <td class="tabla_texto" style="text-align:center;">{{ date_format(date_create($value->fechaahorro),"d/m/Y") }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->cuota }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->interesganado }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->total }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->cuota) }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->interesganado) }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->total) }}</td>
                           </tr>
                           @endforeach
                           <tr style="background-color: #353a3f;color: #ffffff;">
                               <td colspan="2" style="text-align:right;padding-bottom: 10px;padding-top: 10px;">TOTAL</td>
-                              <td style="text-align:right;">{{$prestamoahorro->total_cuota}}</td>
-                              <td style="text-align:right;">{{$prestamoahorro->total_interesganado}}</td>
-                              <td style="text-align:right;">{{$prestamoahorro->total_total}}</td>
+                              <td style="text-align:right;">{{ formato_numero_visible($prestamoahorro->total_cuota) }}</td>
+                              <td style="text-align:right;">{{ formato_numero_visible($prestamoahorro->total_interesganado) }}</td>
+                              <td style="text-align:right;">{{ formato_numero_visible($prestamoahorro->total_total) }}</td>
                           </tr>
                           <tbody>
                       </table>

@@ -35,8 +35,8 @@
               {{date_format(date_create($value->fecharegistro), "d/m/Y")}}<br>
               {{date_format(date_create($value->fecharegistro), "h:i:s A")}}
             </td>
-            <td style="text-align: right;">{{$value->monto_efectivo}}</td>
-            <td style="text-align: right;">{{$value->monto_deposito}}</td>
+            <td style="text-align: right;">{{ formato_numero_visible($value->monto_efectivo) }}</td>
+            <td style="text-align: right;">{{ formato_numero_visible($value->monto_deposito) }}</td>
             <td style="text-align: center;">{{$value->cajero_nombre}}</td>
             <td>
                 @if($value->idestadorecaudacion==1)
@@ -66,8 +66,8 @@
      <tr>
          <td></td>
          <td style="padding: 10px 5px;text-align: right;">TOTAL</td>
-         <td style="padding: 10px 5px;text-align: right;">{{number_format($total_efectivo, 2, '.', '')}}</td>
-         <td style="padding: 10px 5px;text-align: right;">{{number_format($total_deposito, 2, '.', '')}}</td>
+         <td style="padding: 10px 5px;text-align: right;">{{number_format($total_efectivo, 2, '.', ',')}}</td>
+         <td style="padding: 10px 5px;text-align: right;">{{number_format($total_deposito, 2, '.', ',')}}</td>
          <td></td>
          <td></td>
          <td></td>

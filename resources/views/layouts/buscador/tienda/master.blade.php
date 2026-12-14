@@ -554,7 +554,7 @@ function maps_tiempo_distancia(response) {
     minutes = minutes < 10 ? '0' + minutes : minutes;
     seconds = seconds < 10 ? '0' + seconds : seconds;
     var result = hours + ":" + minutes + ":" + seconds;
-    $('#ubi_distancia').html((distancia/1000).toFixed(2) + " KM");
+    $('#ubi_distancia').html((distancia/1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " KM");
     $('#ubi_tiempo').html(result);
 }
 </script>

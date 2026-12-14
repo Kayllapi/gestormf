@@ -43,49 +43,49 @@
           </td>
           @if($value->config_sistema_moneda_usar==1)
           <td style="background-color: #28a745;color: #fff;padding: 5px;width:90px;">
-            {{$moneda_soles->simbolo}} {{$value->montoasignar}}</td>
+            {{$moneda_soles->simbolo}} {{ formato_numero_visible($value->montoasignar) }}</td>
           <td style="background-color: #28a745;color: #fff;width:90px;"></td>
           @elseif($value->config_sistema_moneda_usar==2)
           <td style="background-color: #28a745;color: #fff;padding: 5px;">
-            {{$moneda_dolares->simbolo}} {{$value->montoasignar_dolares}}</td>
+            {{$moneda_dolares->simbolo}} {{ formato_numero_visible($value->montoasignar_dolares) }}</td>
           <td style="background-color: #28a745;color: #fff;"></td>
           @elseif($value->config_sistema_moneda_usar==3)
           <td style="background-color: #28a745;color: #fff;padding: 5px;">
-            {{$moneda_soles->simbolo}} {{$value->montoasignar}}</td>
+            {{$moneda_soles->simbolo}} {{ formato_numero_visible($value->montoasignar) }}</td>
           <td style="background-color: #28a745;color: #fff;padding: 5px;">
-            {{$moneda_dolares->simbolo}} {{$value->montoasignar_dolares}}</td>
+            {{$moneda_dolares->simbolo}} {{ formato_numero_visible($value->montoasignar_dolares) }}</td>
           @endif
           @if($value->config_sistema_moneda_usar==1)
           <td style="background-color: #007bff;color: #fff;padding: 5px;width:90px;">
             @if($tipocierrecaja==3)
-            {{$moneda_soles->simbolo}} {{$value->montocierre_recibido}}
+            {{$moneda_soles->simbolo}} {{ formato_numero_visible($value->montocierre_recibido) }}
             @else
-            {{$moneda_soles->simbolo}} {{$value->montocierre}}
+            {{$moneda_soles->simbolo}} {{ formato_numero_visible($value->montocierre) }}
             @endif
           </td>
           <td style="background-color: #007bff;color: #fff;width:90px;"></td>
           @elseif($value->config_sistema_moneda_usar==2)
           <td style="background-color: #007bff;color: #fff;padding: 5px;">
             @if($tipocierrecaja==3)
-            {{$moneda_dolares->simbolo}} {{$value->montocierre_recibido_dolares}}
+            {{$moneda_dolares->simbolo}} {{ formato_numero_visible($value->montocierre_recibido_dolares) }}
             @else
-            {{$moneda_dolares->simbolo}} {{$value->montocierre_dolares}}
+            {{$moneda_dolares->simbolo}} {{ formato_numero_visible($value->montocierre_dolares) }}
             @endif
           </td>
           <td style="background-color: #007bff;color: #fff;"></td>
           @elseif($value->config_sistema_moneda_usar==3)
           <td style="background-color: #007bff;color: #fff;padding: 5px;">
             @if($tipocierrecaja==3)
-            {{$moneda_soles->simbolo}} {{$value->montocierre_recibido}}
+            {{$moneda_soles->simbolo}} {{ formato_numero_visible($value->montocierre_recibido) }}
             @else
-            {{$moneda_soles->simbolo}} {{$value->montocierre}}
+            {{$moneda_soles->simbolo}} {{ formato_numero_visible($value->montocierre) }}
             @endif
           </td>
           <td style="background-color: #007bff;color: #fff;padding: 5px;">
             @if($tipocierrecaja==3)
-            {{$moneda_dolares->simbolo}} {{$value->montocierre_recibido_dolares}}
+            {{$moneda_dolares->simbolo}} {{ formato_numero_visible($value->montocierre_recibido_dolares) }}
             @else
-            {{$moneda_dolares->simbolo}} {{$value->montocierre_dolares}}
+            {{$moneda_dolares->simbolo}} {{ formato_numero_visible($value->montocierre_dolares) }}
             @endif
           </td>
           @endif

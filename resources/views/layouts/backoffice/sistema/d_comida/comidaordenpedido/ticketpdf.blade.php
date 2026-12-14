@@ -89,8 +89,8 @@
             </tr>
             @foreach($ordenpedidodetalles as $value)
             <tr>
-              <td>{{ number_format($value->cantidad, 0, '.', '') }} {{ strtoupper($value->productonombre) }}</td>
-              <td style="white-space: nowrap;text-align: right;">{{ $value->total }}</td>
+              <td>{{ number_format($value->cantidad, 0, '.', ',') }} {{ strtoupper($value->productonombre) }}</td>
+              <td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($value->total) }}</td>
             </tr>
             @if($value->observacion!='')
             <tr>
@@ -103,7 +103,7 @@
             </tr>
             <tr>
               <td style="text-align: right;">TOTAL: </td>
-              <td style="white-space: nowrap;text-align: right;">{{ $ordenpedido->total }}</td>
+              <td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($ordenpedido->total) }}</td>
             </tr>
         </table>   
     </div>

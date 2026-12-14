@@ -51,10 +51,10 @@
           </td>
           @endif
           <td class="{{$class_es}}">{{ $value->cantidad }} - {{ $value->cantidadrestante }}</td>
-          <td class="{{$class_es}}">{{ $value->preciounitario }}</td>
-          <td class="{{$class_es}}">{{ $value->preciototal }}</td>
-          <td class="{{$class_saldo}}">{{ $value->saldo_cantidad }}</td>
-          <td class="{{$class_saldo}}">{{ $value->saldo_cantidadrestante }}</td>
+          <td class="{{$class_es}}">{{ formato_numero_visible($value->preciounitario) }}</td>
+          <td class="{{$class_es}}">{{ formato_numero_visible($value->preciototal) }}</td>
+          <td class="{{ formato_numero_visible($class_saldo) }}">{{ $value->saldo_cantidad }}</td>
+          <td class="{{ formato_numero_visible($class_saldo) }}">{{ $value->saldo_cantidadrestante }}</td>
         </tr>
         @endforeach
     </tbody>

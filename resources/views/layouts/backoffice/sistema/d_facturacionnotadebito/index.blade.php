@@ -25,7 +25,7 @@
       @foreach($facturacionnotadebito as $value)
         <tr>
           <td>{{ $value->notadebito_serie }}-{{ str_pad($value->notadebito_correlativo, 8, "0", STR_PAD_LEFT) }}</td>
-          <td>{{ $value->notadebito_montoimpuestoventa }} 
+          <td>{{ formato_numero_visible($value->notadebito_montoimpuestoventa) }}
               @if($value->notadebito_tipomoneda=='PEN')
                   SOLES
               @elseif($value->notadebito_tipomoneda=='USD')

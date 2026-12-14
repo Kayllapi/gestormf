@@ -68,8 +68,8 @@
 			</tr>
 			<tr>
 				<td style="white-space: nowrap;text-align: center;">{{ $value->cantidad }}</td>
-				<td style="white-space: nowrap;text-align: center;">{{ $value->preciounitario }}</td>
-				<td style="white-space: nowrap;text-align: right;">{{ $value->preciototal }}</td>
+				<td style="white-space: nowrap;text-align: center;">{{ formato_numero_visible($value->preciounitario) }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($value->preciototal) }}</td>
 			</tr>
 			@endforeach
       <?php $total = 0  ?>
@@ -85,7 +85,7 @@
 			<tr>
 				<td colspan="2" style="text-align: right;">SUB TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-            {{$subtotal}}
+            {{ formato_numero_visible($subtotal) }}
         </td>
 			</tr>
       <tr>
@@ -97,7 +97,7 @@
       <tr>
         <td colspan="2" style="text-align: right;">TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-        {{$compradevolucion->total}}
+        {{ formato_numero_visible($compradevolucion->total) }}
         </td>
 			</tr>
 		</tbody>

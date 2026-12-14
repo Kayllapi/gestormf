@@ -55,7 +55,7 @@
                         <td style="border: 1px solid #31353d;text-align:left;">{{$valuedetalle['nombres']}}</td>
                         <td style="border: 1px solid #31353d;text-align:center;">{{$valuedetalle['tipopersona']}}</td>
                         <td style="border: 1px solid #31353d;text-align:center;">{{$valuedetalle['modalidadcredito']}}</td>
-                        <td style="border: 1px solid #31353d;text-align:right;">{{$valuedetalle['deudavigente']}}</td>
+                        <td style="border: 1px solid #31353d;text-align:right;">{{ formato_numero_visible($valuedetalle['deudavigente']) }}</td>
                         <td style="border: 1px solid #31353d;text-align:center;"></td>
                         <td style="border: 1px solid #31353d;text-align:right;">{{$valuedetalle['deudadirectavencida1']}}</td>
                         <td style="border: 1px solid #31353d;text-align:right;">{{$valuedetalle['deudadirectavencida2']}}</td>

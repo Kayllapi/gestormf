@@ -60,14 +60,14 @@
               <tr>
                 <td class="tabla_informativa_subtitulo" style="width:80px;">EFECTIVO</td>
                 <td style="width:5px;">:</td>
-                <td class="tabla_informativa_descripcion">{{ $prestamo_ahorrorecaudacionlibre->monto_efectivo }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($prestamo_ahorrorecaudacionlibre->monto_efectivo) }}</td>
               </tr>
               @endif
               @if($prestamo_ahorrorecaudacionlibre->monto_deposito>0)
               <tr>
                 <td class="tabla_informativa_subtitulo" style="width:80px;">DEPÓSITO</td>
                 <td style="width:5px;">:</td>
-                <td class="tabla_informativa_descripcion">{{ $prestamo_ahorrorecaudacionlibre->monto_deposito }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($prestamo_ahorrorecaudacionlibre->monto_deposito) }}</td>
               </tr>
               @endif
               <tr>
@@ -77,7 +77,7 @@
               <tr>
                 <td class="tabla_informativa_subtitulo" style="width:80px;">TOTAL</td>
                 <td style="width:5px;">:</td>
-                <td class="tabla_informativa_descripcion">{{ number_format($prestamo_ahorrorecaudacionlibre->monto_efectivo+$prestamo_ahorrorecaudacionlibre->monto_deposito, 2, '.', '') }}</td>
+                <td class="tabla_informativa_descripcion">{{ number_format($prestamo_ahorrorecaudacionlibre->monto_efectivo+$prestamo_ahorrorecaudacionlibre->monto_deposito, 2, '.', ',') }}</td>
               </tr>
               @endif
           </table>

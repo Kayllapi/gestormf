@@ -31,46 +31,46 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr class="table-warning">
                   <td class="td-ingreso">Apertura</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_apertura'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_apertura']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_apertura'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_apertura']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_apertura'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_apertura'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_apertura']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_apertura']) }}</td>
                   @endif
                 </tr>
                 <tr class="table-warning">
                   <td class="td-ingreso">Cierres de cajas Auxiliares</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_ingresoapertura_auxiliar'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ingresoapertura_auxiliar']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ingresoapertura_auxiliar'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ingresoapertura_auxiliar']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_ingresoapertura_auxiliar'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ingresoapertura_auxiliar'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ingresoapertura_auxiliar']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ingresoapertura_auxiliar']) }}</td>
                   @endif
                 </tr>
                 <tr>
                   <td class="td-ingreso">Ingreso</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_ingresosdiversos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ingresosdiversos']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ingresosdiversos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ingresosdiversos']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_ingresosdiversos'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ingresosdiversos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ingresosdiversos']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ingresosdiversos']) }}</td>
                   @endif
                 </tr>
                 @if($fectivo_soles['total_ventas']>0 or $fectivo_dolares['total_ventas']>0)
                 <tr>
                   <td class="td-ingreso">Ventas</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_ventas'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ventas']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ventas'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ventas']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_ventas'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ventas'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ventas']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ventas']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -78,12 +78,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-ingreso">Devolución de compras</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_compradevoluciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_compradevoluciones']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_compradevoluciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_compradevoluciones']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_compradevoluciones'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_compradevoluciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_compradevoluciones']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_compradevoluciones']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -91,12 +91,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-ingreso">Gastos Administrativos</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_gastosadministrativos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_gastosadministrativos']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_gastosadministrativos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_gastosadministrativos']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_gastosadministrativos'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_gastosadministrativos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_gastosadministrativos']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_gastosadministrativos']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -104,12 +104,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-ingreso">Cobranzas</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_cobranzas'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_cobranzas']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_cobranzas'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_cobranzas']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_cobranzas'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_cobranzas'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_cobranzas']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_cobranzas']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -117,12 +117,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-ingreso">Recaudaciones</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_ahorro_recaudaciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ahorro_recaudaciones']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ahorro_recaudaciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ahorro_recaudaciones']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_ahorro_recaudaciones'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ahorro_recaudaciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ahorro_recaudaciones']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ahorro_recaudaciones']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -130,58 +130,58 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-ingreso">Desembolsos Anulados</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_desembolsos_anulado'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_desembolsos_anulado']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_desembolsos_anulado'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_desembolsos_anulado']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_desembolsos_anulado'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_desembolsos_anulado'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_desembolsos_anulado']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_desembolsos_anulado']) }}</td>
                   @endif
                 </tr>
                 @endif
                 <tr class="table-info">
                   <td class="td-ingreso-total"><b>TOTAL</b></td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-ingreso-total"><b>{{ $fectivo_soles['total_ingresos'] }}</b></td>
+                  <td class="td-ingreso-total"><b>{{ formato_numero_visible($fectivo_soles['total_ingresos']) }}</b></td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-ingreso-total"><b>{{ $fectivo_dolares['total_ingresos'] }}</b></td>
+                  <td class="td-ingreso-total"><b>{{ formato_numero_visible($fectivo_dolares['total_ingresos']) }}</b></td>
                   @else
-                  <td class="td-ingreso-total"><b>{{ $fectivo_soles['total_ingresos'] }}</b></td>
-                  <td class="td-ingreso-total"><b>{{ $fectivo_dolares['total_ingresos'] }}</b></td>
+                  <td class="td-ingreso-total"><b>{{ formato_numero_visible($fectivo_soles['total_ingresos']) }}</b></td>
+                  <td class="td-ingreso-total"><b>{{ formato_numero_visible($fectivo_dolares['total_ingresos']) }}</b></td>
                   @endif
                 </tr>
                 <tr class="table-warning">
                   <td class="td-egreso">Aperturas de Cajas Auxiliares</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_egresoapertura_auxiliar'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_egresoapertura_auxiliar']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_egresoapertura_auxiliar'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_egresoapertura_auxiliar']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_egresoapertura_auxiliar'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_egresoapertura_auxiliar'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_egresoapertura_auxiliar']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_egresoapertura_auxiliar']) }}</td>
                   @endif
                 </tr>
                 <tr>
                   <td class="td-egreso">Egresos</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_egresosdiversos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_egresosdiversos']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_egresosdiversos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_egresosdiversos']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_egresosdiversos'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_egresosdiversos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_egresosdiversos']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_egresosdiversos']) }}</td>
                   @endif
                 </tr>
                 @if($fectivo_soles['total_compras']>0 or $fectivo_dolares['total_compras']>0)
                 <tr>
                   <td class="td-egreso">Compras</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_compras'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_compras']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_compras'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_compras']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_compras'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_compras'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_compras']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_compras']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -189,12 +189,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-egreso">Devolución de ventas</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_ventadevoluciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ventadevoluciones']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ventadevoluciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ventadevoluciones']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_ventadevoluciones'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ventadevoluciones'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ventadevoluciones']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ventadevoluciones']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -202,12 +202,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-egreso">Desembolsos</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_desembolsos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_desembolsos']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_desembolsos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_desembolsos']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_desembolsos'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_desembolsos'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_desembolsos']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_desembolsos']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -215,12 +215,12 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-egreso">Retiros</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_ahorro_retiros'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ahorro_retiros']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ahorro_retiros'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ahorro_retiros']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_ahorro_retiros'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_ahorro_retiros'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_ahorro_retiros']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_ahorro_retiros']) }}</td>
                   @endif
                 </tr>
                 @endif
@@ -228,59 +228,59 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                 <tr>
                   <td class="td-egreso">Gastos Administrativos Anulados</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_gastosadministrativos_anulado'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_gastosadministrativos_anulado']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_gastosadministrativos_anulado'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_gastosadministrativos_anulado']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_gastosadministrativos_anulado'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_gastosadministrativos_anulado'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_gastosadministrativos_anulado']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_gastosadministrativos_anulado']) }}</td>
                   @endif
                 </tr>
                 @endif
                 <tr>
                   <td class="td-egreso-total"><b>TOTAL</b></td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-egreso-total"><b>{{ $fectivo_soles['total_egresos'] }}</b></td>
+                  <td class="td-egreso-total"><b>{{ formato_numero_visible($fectivo_soles['total_egresos']) }}</b></td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-egreso-total"><b>{{ $fectivo_dolares['total_egresos'] }}</b></td>
+                  <td class="td-egreso-total"><b>{{ formato_numero_visible($fectivo_dolares['total_egresos']) }}</b></td>
                   @else
-                  <td class="td-egreso-total"><b>{{ $fectivo_soles['total_egresos'] }}</b></td>
-                  <td class="td-egreso-total"><b>{{ $fectivo_dolares['total_egresos'] }}</b></td>
+                  <td class="td-egreso-total"><b>{{ formato_numero_visible($fectivo_soles['total_egresos']) }}</b></td>
+                  <td class="td-egreso-total"><b>{{ formato_numero_visible($fectivo_dolares['total_egresos']) }}</b></td>
                   @endif
                 </tr>
                 <tr>
                   <td class="td-total"><b>TOTAL EFECTIVO</b></td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-total"><b>{{ $fectivo_soles['total'] }}</b></td>
+                  <td class="td-total"><b>{{ formato_numero_visible($fectivo_soles['total']) }}</b></td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-total"><b>{{ $fectivo_dolares['total'] }}</b></td>
+                  <td class="td-total"><b>{{ formato_numero_visible($fectivo_dolares['total']) }}</b></td>
                   @else
-                  <td class="td-total"><b>{{ $fectivo_soles['total'] }}</b></td>
-                  <td class="td-total"><b>{{ $fectivo_dolares['total'] }}</b></td>
+                  <td class="td-total"><b>{{ formato_numero_visible($fectivo_soles['total']) }}</b></td>
+                  <td class="td-total"><b>{{ formato_numero_visible($fectivo_dolares['total']) }}</b></td>
                   @endif
                 </tr>
                 @if($fectivo_soles['total_prestamo_cobranzacuentabancarias']>0 or $fectivo_dolares['total_prestamo_cobranzacuentabancarias']>0)
                 <tr>
                   <td class="td-ingresodeposito">Cobranzas</td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_cobranzacuentabancarias'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_cobranzacuentabancarias']) }}</td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_cobranzacuentabancarias'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_cobranzacuentabancarias']) }}</td>
                   @else
-                  <td class="td-moneda">{{ $fectivo_soles['total_prestamo_cobranzacuentabancarias'] }}</td>
-                  <td class="td-moneda">{{ $fectivo_dolares['total_prestamo_cobranzacuentabancarias'] }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_soles['total_prestamo_cobranzacuentabancarias']) }}</td>
+                  <td class="td-moneda">{{ formato_numero_visible($fectivo_dolares['total_prestamo_cobranzacuentabancarias']) }}</td>
                   @endif
                 </tr>
                 @endif
                 <tr>
                   <td class="td-totaldeposito"><b>TOTAL DEPÓSITO</b></td>
                   @if($aperturacierre->config_sistema_moneda_usar==1)
-                  <td class="td-totaldeposito"><b>{{ $fectivo_soles['totaldeposito'] }}</b></td>
+                  <td class="td-totaldeposito"><b>{{ formato_numero_visible($fectivo_soles['totaldeposito']) }}</b></td>
                   @elseif($aperturacierre->config_sistema_moneda_usar==2)
-                  <td class="td-totaldeposito"><b>{{ $fectivo_dolares['totaldeposito'] }}</b></td>
+                  <td class="td-totaldeposito"><b>{{ formato_numero_visible($fectivo_dolares['totaldeposito']) }}</b></td>
                   @else
-                  <td class="td-totaldeposito"><b>{{ $fectivo_soles['totaldeposito'] }}</b></td>
-                  <td class="td-totaldeposito"><b>{{ $fectivo_dolares['totaldeposito'] }}</b></td>
+                  <td class="td-totaldeposito"><b>{{ formato_numero_visible($fectivo_soles['totaldeposito']) }}</b></td>
+                  <td class="td-totaldeposito"><b>{{ formato_numero_visible($fectivo_dolares['totaldeposito']) }}</b></td>
                   @endif
                 </tr>
               </tbody>
@@ -320,7 +320,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_soles['ingresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montocierre}}</td>
+                                            <td>{{ formato_numero_visible($value->montocierre) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -343,7 +343,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_soles['egresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montoasignar}}</td>
+                                            <td>{{ formato_numero_visible($value->montoasignar) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -368,7 +368,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -393,7 +393,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -419,7 +419,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->proveedor}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -446,7 +446,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -473,7 +473,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->cliente}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -500,7 +500,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -527,7 +527,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fechadesembolsado }}</td>
                                           </tr>
                                           @endforeach
@@ -554,8 +554,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endforeach
                                       </tbody>
@@ -582,7 +582,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endif
@@ -611,8 +611,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endif
                                           @endforeach
@@ -669,7 +669,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -698,7 +698,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -733,7 +733,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -760,7 +760,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto_deposito }}</td>
+                                            <td>{{ formato_numero_visible($value->monto_deposito) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -794,7 +794,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_dolares['ingresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montocierre_dolares}}</td>
+                                            <td>{{ formato_numero_visible($value->montocierre_dolares) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -817,7 +817,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_dolares['egresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montoasignar_dolares}}</td>
+                                            <td>{{ formato_numero_visible($value->montoasignar_dolares) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -842,7 +842,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -867,7 +867,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -893,7 +893,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->proveedor}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -920,7 +920,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -947,7 +947,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->cliente}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -974,7 +974,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1001,7 +1001,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fechadesembolsado }}</td>
                                           </tr>
                                           @endforeach
@@ -1028,8 +1028,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endforeach
                                       </tbody>
@@ -1056,7 +1056,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endif
@@ -1085,8 +1085,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endif
                                           @endforeach
@@ -1143,7 +1143,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -1172,7 +1172,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -1207,7 +1207,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -1234,7 +1234,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto_deposito }}</td>
+                                            <td>{{ formato_numero_visible($value->monto_deposito) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -1268,7 +1268,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_soles['ingresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montocierre}}</td>
+                                            <td>{{ formato_numero_visible($value->montocierre) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1291,7 +1291,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_soles['egresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montoasignar}}</td>
+                                            <td>{{ formato_numero_visible($value->montoasignar) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1316,7 +1316,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1341,7 +1341,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1367,7 +1367,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->proveedor}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1394,7 +1394,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1421,7 +1421,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->cliente}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1448,7 +1448,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1475,7 +1475,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fechadesembolsado }}</td>
                                           </tr>
                                           @endforeach
@@ -1503,7 +1503,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endif
@@ -1532,8 +1532,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endif
                                           @endforeach
@@ -1590,7 +1590,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -1619,7 +1619,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -1654,7 +1654,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -1681,7 +1681,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto_deposito }}</td>
+                                            <td>{{ formato_numero_visible($value->monto_deposito) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -1709,7 +1709,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_dolares['ingresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montocierre_dolares}}</td>
+                                            <td>{{ formato_numero_visible($value->montocierre_dolares) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1732,7 +1732,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           @foreach($fectivo_dolares['egresoaperturaauxiliares'] as $value)
                                           <tr>
                                             <td>{{$value->usersrecepcionapellidos}}, {{$value->usersrecepcionnombre}}</td>
-                                            <td>{{$value->montoasignar_dolares}}</td>
+                                            <td>{{ formato_numero_visible($value->montoasignar_dolares) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1757,7 +1757,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1782,7 +1782,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->conceptomovimientonombre}} - {{$value->concepto}}</td>
-                                            <td>{{$value->monto}}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1808,7 +1808,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->proveedor}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1835,7 +1835,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1862,7 +1862,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{$value->cliente}}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1889,7 +1889,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-                                            <td>{{number_format($value->totalredondeado, 2, '.', '')}}</td>
+                                            <td>{{number_format($value->totalredondeado, 2, '.', ',')}}</td>
                                             <td>{{$value->fechaconfirmacion}}</td>
                                           </tr>
                                           @endforeach
@@ -1916,7 +1916,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fechadesembolsado }}</td>
                                           </tr>
                                           @endforeach
@@ -1943,8 +1943,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endforeach
                                       </tbody>
@@ -1971,7 +1971,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endif
@@ -2000,8 +2000,8 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', '') }}</td>
-                                            <td>{{ $value->fechaanuladodesembolso }}</td>
+                                            <td>{{ number_format($value->facturacion_montorecibido-$value->facturacion_vuelto, 2, '.', ',') }}</td>
+                                            <td>{{ formato_numero_visible($value->fechaanuladodesembolso) }}</td>
                                           </tr>
                                           @endif
                                           @endforeach
@@ -2058,7 +2058,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -2087,7 +2087,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
                                             <td>
-                                                  {{ $value->monto_efectivo }}
+                                                  {{ formato_numero_visible($value->monto_efectivo) }}
                                             </td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
@@ -2122,7 +2122,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto }}</td>
+                                            <td>{{ formato_numero_visible($value->monto) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach
@@ -2149,7 +2149,7 @@ $fectivo_dolares = efectivo($tienda->id,$aperturacierre->id,2);
                                           <tr>
                                             <td style="height: 40px;">{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                                             <td>{{ $value->cliente }}</td>
-                                            <td>{{ $value->monto_deposito }}</td>
+                                            <td>{{ formato_numero_visible($value->monto_deposito) }}</td>
                                             <td>{{ $value->fecharegistro }}</td>
                                           </tr>
                                           @endforeach

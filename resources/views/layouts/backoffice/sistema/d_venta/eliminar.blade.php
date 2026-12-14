@@ -34,8 +34,8 @@
                                 <td>{{$value->productocodigo}}</td>
                                 <td>{{$value->productonombre}}</td>
                                 <td>{{$value->cantidad}}</td>
-                                <td>{{$value->preciounitario}}</td>
-                                <td>{{$value->total }}</td>       
+                                <td>{{ formato_numero_visible($value->preciounitario) }}</td>
+                                <td>{{ formato_numero_visible($value->total) }}</td>
                                 </tr>
                               @endforeach 
                             </tbody>
@@ -43,7 +43,7 @@
                             <tbody>
                               <tr style="background-color: #066aad;color: #fff;height: 40px;">
                                 <td colspan="4" style="text-align: right;padding-right: 10px;">Total Venta:</td>
-                                <td>{{ $venta->totalventa }}</td>    
+                                <td>{{ formato_numero_visible($venta->totalventa) }}</td>
                                 </tr>
                             </tbody>
                             <tbody>
@@ -67,14 +67,14 @@
                                     <div style="float: left;background-color: #535e67;padding: 5px;border-radius: 5px;margin-right: 3px;">({{$descvalue->cantidadrepetido}}) {{$descvalue->productonombre}}</div>
                                     @endforeach 
                                   </td>
-                                  <td>{{$value->montodescuento}}</td>   
+                                  <td>{{ formato_numero_visible($value->montodescuento) }}</td>
                                 </tr>
                               @endforeach 
                             </tbody>
                             <tbody>
                               <tr style="background-color: #5b666f;color: #fff;height: 40px;">
                                   <td colspan="4" style="text-align: right;padding-right: 10px;">Total Descuento:</td>
-                                  <td>{{$venta->totaldescuento}}</td>      
+                                  <td>{{ formato_numero_visible($venta->totaldescuento) }}</td>
                               </tr>
                             </tbody>
                             @endif

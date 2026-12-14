@@ -127,7 +127,7 @@
                 <tr>
                     <td>DESEMBOLSADO</td>
                     <td>:</td>
-                    <td>{{$prestamodesembolso->monedasimbolo}} {{$prestamodesembolso->monto}}</td>
+                    <td>{{$prestamodesembolso->monedasimbolo}} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
                 </tr>
                 <tr>
                     <td>MORA X DÍA</td>
@@ -174,7 +174,7 @@
                 <tr>
                     <td>DESEMBOLSADO</td>
                     <td>:</td>
-                    <td>{{$prestamodesembolso->monedasimbolo}} {{$prestamodesembolso->monto}}</td>
+                    <td>{{$prestamodesembolso->monedasimbolo}} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
                 </tr>
                 <tr>
                     <td>MORA X DÍA</td>
@@ -213,7 +213,7 @@
                     <td>{{$prestamodesembolso->cliente_nombre}}</td>
                     <td>DESEMBOLSADO</td>
                     <td>:</td>
-                    <td>{{$prestamodesembolso->monedasimbolo}} {{$prestamodesembolso->monto}}</td>
+                    <td>{{$prestamodesembolso->monedasimbolo}} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
                 </tr>
                 <tr>
                     <td>DIRECCIÓN</td>
@@ -265,7 +265,7 @@
                 <tr>
                     <td>DESEMBOLSADO</td>
                     <td>:</td>
-                    <td>{{$prestamodesembolso->monedasimbolo}} {{$prestamodesembolso->monto}}</td>
+                    <td>{{$prestamodesembolso->monedasimbolo}} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
                 </tr>
                 <tr>
                     <td>MORA X DÍA</td>
@@ -300,8 +300,8 @@
                 <tr>
                     <td>{{ $value->numero }}</td>
                     <td>{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
-                    <td>{{ $value->saldomontototal }}</td>
-                    <td>{{ $value->total }}</td>
+                    <td>{{ formato_numero_visible($value->saldomontototal) }}</td>
+                    <td>{{ formato_numero_visible($value->total) }}</td>
                     @if($prestamodesembolso->total_abono>0)
                     <td>{{ $value->abono }}</td>
                     @endif

@@ -240,23 +240,23 @@
               $html .= '</tbody><tfoot class="table-dark" style="position: sticky;bottom: 0;">
                 <tr>
                   <td colspan="4" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">TOTAL S/.</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_cuotapagado, 2, '.', '').'</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_acuenta, 2, '.', '').'</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_interes_compensatorio, 2, '.', '').'</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_interes_moratorio, 2, '.', '').'</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_custodia, 2, '.', '').'</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_cuentaxcobrar, 2, '.', '').'</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_total, 2, '.', '').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_cuotapagado, 2, '.', ',').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_acuenta, 2, '.', ',').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_interes_compensatorio, 2, '.', ',').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_interes_moratorio, 2, '.', ',').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_custodia, 2, '.', ',').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_cuentaxcobrar, 2, '.', ',').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_total, 2, '.', ',').'</td>
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;" colspan="5"></td>
                 </tr>
               </tfoot>
             </table><br>
             <table style="width:100%;">
                 <tr>
-                  <th style="border-top: 2px solid #000;border-bottom: 2px solid #000;font-weight: bold;text-align:center;" colspan="19">RESUMEN: &nbsp;&nbsp;&nbsp; CAJA (S/.): '.number_format($total_caja, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                  BANCO (S/.): '.number_format($total_banco, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                  TRANSITORIO (S/.): '.number_format($total_extorno, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  TOTAL DE EFECT. (S/.): '.number_format($total_caja+$total_banco, 2, '.', '').'</th>
+                  <th style="border-top: 2px solid #000;border-bottom: 2px solid #000;font-weight: bold;text-align:center;" colspan="19">RESUMEN: &nbsp;&nbsp;&nbsp; CAJA (S/.): '.number_format($total_caja, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  BANCO (S/.): '.number_format($total_banco, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  TRANSITORIO (S/.): '.number_format($total_extorno, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  TOTAL DE EFECT. (S/.): '.number_format($total_caja+$total_banco, 2, '.', ',').'</th>
                 </tr>
             </table>';
             echo $html;

@@ -46,7 +46,7 @@
             ({{$value->clave}})
             @endif
           </td>
-          <td>{{ $value->cargo }}</td>
+          <td>{{ formato_numero_visible($value->cargo) }}</td>
           <td>
             @if($value->idestadousuario==1)
               <div class="td-badge"><span class="badge badge-pill badge-success"><i class="fa fa-check"></i> Activado</span></div>

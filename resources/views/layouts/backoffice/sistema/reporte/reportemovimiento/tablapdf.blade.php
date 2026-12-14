@@ -53,12 +53,12 @@
                     <td style="text-align:left;">{{$valuedetalle['concepto']}}</td>
                     <td style="text-align:left;">{{$valuedetalle['descripcion']}}</td>
                     <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fechaconfirmado']) }}</td>
-                    <td style="text-align:right;">{{$valuedetalle['monto']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['monto']) }}</td>
                 </tr>
                 @endforeach
                 <tr class="tabla_cabera">
                     <td colspan="6" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$value['total']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total']) }}</td>
                 </tr>
             </table>
             <div class="espacio"></div>
@@ -66,7 +66,7 @@
             <table class="tabla">
                 <tr class="tabla_cabera">
                     <td colspan="6" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;" width="9%">{{$totalfinal}}</td>
+                    <td style="text-align:right;" width="9%">{{ formato_numero_visible($totalfinal) }}</td>
                 </tr>
             </table>
         @elseif($listarpor==2)
@@ -92,12 +92,12 @@
                     <td style="text-align:left;">{{$valuedetalle['conceptomovimientonombre']}}</td>
                     <td style="text-align:left;">{{$valuedetalle['descripcion']}}</td>
                     <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fechaconfirmado']) }}</td>
-                    <td style="text-align:right;">{{$valuedetalle['monto']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['monto']) }}</td>
                 </tr>
                 @endforeach
                 <tr class="tabla_cabera">
                     <td colspan="5" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$value['total']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total']) }}</td>
                 </tr>
             </table>
             <div class="espacio"></div>

@@ -207,40 +207,40 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',100)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',50)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',20)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',10)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Billetes</td> 
-                                  <td class="td-subtotal" style="text-align: left;">{{number_format($cierretotalbilletessoles, 2, '.', '')}}</td> 
+                                  <td class="td-subtotal" style="text-align: left;">{{number_format($cierretotalbilletessoles, 2, '.', ',')}}</td>
                                 </tr>
                                </tbody>
                           </table>
@@ -261,47 +261,47 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',2)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',1)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion','0.50')->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.2)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.1)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Monedas</td> 
-                                  <td id="cierretotalmonedassoles" class="td-subtotal" style="text-align: left;">{{number_format($cierretotalmonedassoles, 2, '.', '')}}</td> 
+                                  <td id="cierretotalmonedassoles" class="td-subtotal" style="text-align: left;">{{number_format($cierretotalmonedassoles, 2, '.', ',')}}</td>
                                 </tr>
                                </tbody>
                           </table>
@@ -310,7 +310,7 @@
         
                     <div class="mensaje-success" style="background-color: #096315;">
                       Total Efectivo S/:
-                      <div id="cierretotalefectivosoles" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletessoles+$cierretotalmonedassoles, 2, '.', '')}}</div> 
+                      <div id="cierretotalefectivosoles" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletessoles+$cierretotalmonedassoles, 2, '.', ',')}}</div>
                     </div>
                     @elseif($s_aperturacierre->config_sistema_moneda_usar==2)
                     <div class="row">
@@ -330,54 +330,54 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',50)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',20)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',10)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',5)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',2)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',1)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Billetes</td> 
-                                  <td class="td-subtotal">{{number_format($cierretotalbilletesdolares, 2, '.', '')}}</td> 
+                                  <td class="td-subtotal">{{number_format($cierretotalbilletesdolares, 2, '.', ',')}}</td>
                                 </tr>
                                </tbody>
                           </table>
@@ -398,40 +398,40 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.25)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.10)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.05)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.01)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Monedas</td> 
-                                  <td id="cierretotalmonedasdolares" class="td-subtotal">{{number_format($cierretotalmonedasdolares, 2, '.', '')}}</td> 
+                                  <td id="cierretotalmonedasdolares" class="td-subtotal">{{number_format($cierretotalmonedasdolares, 2, '.', ',')}}</td>
                                 </tr>
                                </tbody>
                           </table>
@@ -440,7 +440,7 @@
         
                     <div class="mensaje-success" style="background-color: #096315;">
                       Total Efectivo $:
-                      <div id="cierretotalefectivodolares" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletesdolares+$cierretotalmonedasdolares, 2, '.', '')}}</div> 
+                      <div id="cierretotalefectivodolares" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletesdolares+$cierretotalmonedasdolares, 2, '.', ',')}}</div>
                     </div>
                     @elseif($s_aperturacierre->config_sistema_moneda_usar==3)
                     <div class="row">
@@ -460,40 +460,40 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',100)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',50)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',20)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',10)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletessoles = $cierretotalbilletessoles+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Billetes</td> 
-                                  <td class="td-subtotal" style="text-align: left;">{{number_format($cierretotalbilletessoles, 2, '.', '')}}</td> 
+                                  <td class="td-subtotal" style="text-align: left;">{{number_format($cierretotalbilletessoles, 2, '.', ',')}}</td>
                                 </tr>
                                 <tr>
                                   <th colspan="3" class="td-tipo">Monedas</th> 
@@ -503,47 +503,47 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',2)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',1)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.5)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.2)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.1)->where('idmoneda',1)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedassoles = $cierretotalmonedassoles+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Monedas</td> 
-                                  <td id="cierretotalmonedassoles" class="td-subtotal" style="text-align: left;">{{number_format($cierretotalmonedassoles, 2, '.', '')}}</td> 
+                                  <td id="cierretotalmonedassoles" class="td-subtotal" style="text-align: left;">{{number_format($cierretotalmonedassoles, 2, '.', ',')}}</td>
                                 </tr>
                                </tbody>
                           </table>
@@ -551,7 +551,7 @@
                           <div class="mensaje-success" style="background-color: #096315;">
                             Total Efectivo 
                             S/.:
-                            <div id="cierretotalefectivosoles" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletessoles+$cierretotalmonedassoles, 2, '.', '')}}</div> 
+                            <div id="cierretotalefectivosoles" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletessoles+$cierretotalmonedassoles, 2, '.', ',')}}</div>
                           </div>
                         </div>
                         <div class="col-md-6">
@@ -570,54 +570,54 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',50)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',20)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',10)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',5)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',2)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',1)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalbilletesdolares = $cierretotalbilletesdolares+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Billetes</td> 
-                                  <td class="td-subtotal">{{number_format($cierretotalbilletesdolares, 2, '.', '')}}</td> 
+                                  <td class="td-subtotal">{{number_format($cierretotalbilletesdolares, 2, '.', ',')}}</td>
                                 </tr>
                                 <tr>
                                   <th colspan="3" class="td-tipo">Monedas</th> 
@@ -627,46 +627,46 @@
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.25)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.10)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.05)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <?php $s_aperturacierrebilletaje = DB::table('s_aperturacierrebilletaje')->where('idtienda',$tienda->id)->where('idaperturacierre',$s_aperturacierre->id)->where('denominacion',0.01)->where('idmoneda',2)->first(); ?>
                                 <tr>
                                   <td class="td-text" style="text-align: right;">{{$s_aperturacierrebilletaje->denominacion}}</td> 
                                   <td class="td-text" style="text-align: center;">{{$s_aperturacierrebilletaje->cantidad}}</td> 
-                                  <td class="td-text">{{$s_aperturacierrebilletaje->total}}</td>
+                                  <td class="td-text">{{ formato_numero_visible($s_aperturacierrebilletaje->total) }}</td>
                                 </tr>
                                 <?php $cierretotalmonedasdolares = $cierretotalmonedasdolares+$s_aperturacierrebilletaje->total; ?>
                                 <tr class="warning">
                                   <td colspan="2" class="td-subtotal">Total Monedas</td> 
-                                  <td id="cierretotalmonedasdolares" class="td-subtotal">{{number_format($cierretotalmonedasdolares, 2, '.', '')}}</td> 
+                                  <td id="cierretotalmonedasdolares" class="td-subtotal">{{number_format($cierretotalmonedasdolares, 2, '.', ',')}}</td>
                                 </tr>
                                </tbody>
                           </table>
                               <div class="mensaje-success" style="background-color: #096315;">
                                 Total Efectivo $:
-                                <div id="cierretotalefectivodolares" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletesdolares+$cierretotalmonedasdolares, 2, '.', '')}}</div> 
+                                <div id="cierretotalefectivodolares" style="font-size: 20px;font-weight: bold;">{{number_format($cierretotalbilletesdolares+$cierretotalmonedasdolares, 2, '.', ',')}}</div>
                               </div>
                         </div>
                     </div>

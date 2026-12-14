@@ -48,9 +48,9 @@
                <td></td>
                <td>{{ $value->notadebito_serie}}</td>
                <td>{{ str_pad($value->notadebito_correlativo, 8, "0", STR_PAD_LEFT) }}</td>
-               <td>{{ $value->notadebito_valorventa}}</td>
-               <td>{{ $value->notadebito_totalimpuestos}}</td>
-               <td>{{ $value->notadebito_montoimpuestoventa}}</td>
+               <td>{{ formato_numero_visible($value->notadebito_valorventa) }}</td>
+               <td>{{ formato_numero_visible($value->notadebito_totalimpuestos) }}</td>
+               <td>{{ formato_numero_visible($value->notadebito_montoimpuestoventa) }}</td>
                <td>
                  @if($value->notadebito_tipomoneda=='PEN')
                     SOLES

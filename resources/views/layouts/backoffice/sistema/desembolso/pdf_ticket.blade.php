@@ -55,7 +55,7 @@
                         $formapago = 'TRANSITORIO';
                     }
                 @endphp
-                  <td><b>F. DESEMBOLSO:</b> {{ $formapago }} </td>
+                  <td><b>F. DESEMBOLSO:</b> {{ formato_numero_visible($formapago) }} </td>
               </tr>
               @if($idformapago==2)
               <tr>
@@ -78,8 +78,8 @@
                     <b>S/.:</b>
                 </td>
                 <td width="60px" style="border-top: 1px dashed #000;padding-top:5px;padding-bottom:5px;text-align:right;">
-                    {{ $credito->monto_solicitado }}<br>
-                    {{ $credito->descuento_saldo }}
+                    {{ formato_numero_visible($credito->monto_solicitado) }}<br>
+                    {{ formato_numero_visible($credito->descuento_saldo) }}
                 </td>
             </tr>
             <tr>
@@ -93,7 +93,7 @@
                 @if($credito->idmodalidad_credito == 2)
                 {{ $credito->neto_entregar }}
                 @else
-                {{ $credito->monto_solicitado }}
+                {{ formato_numero_visible($credito->monto_solicitado) }}
                 @endif
               </td>
             </tr>

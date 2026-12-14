@@ -106,21 +106,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_nivelaprobacion_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_nivelaprobacion_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_nivelaprobacion_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -165,21 +165,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_autonomiaadministracion_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_autonomiaadministracion_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_autonomiaadministracion_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -224,21 +224,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_autonomiagerencia_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_autonomiagerencia_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_autonomiagerencia_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -282,21 +282,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_asignacion_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_asignacion_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_asignacion_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -390,21 +390,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_nivelaprobacion_noprendario_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_nivelaprobacion_noprendario_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_nivelaprobacion_noprendario_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -448,21 +448,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_autonomiaadministracion_noprendario_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_autonomiaadministracion_noprendario_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_autonomiaadministracion_noprendario_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -506,21 +506,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_autonomiagerencia_noprendario_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_autonomiagerencia_noprendario_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_autonomiagerencia_noprendario_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
@@ -564,21 +564,21 @@
                         ?>
                         <span class="tipo_uno">
                           @foreach($data_asignacion_noprendario_uno as $permiso_val)
-                            <button type="button" class="btn btn-warning m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-warning m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_dos">
                           @foreach($data_asignacion_noprendario_dos as $permiso_val)
-                            <button type="button" class="btn btn-info m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}">
+                            <button type="button" class="btn btn-info m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach
                         </span>
                         <span class="tipo_tres">
                           @foreach($data_asignacion_noprendario_tres as $permiso_val)
-                            <button type="button" class="btn btn-success m-1" valor_option="{{ $permiso_val->valor }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
+                            <button type="button" class="btn btn-success m-1" valor_option="{{ formato_numero_visible($permiso_val->valor) }}" text_option="{{ $permiso_val->texto }}" style="background-color: #ace798 !important;">
                               {{ $permiso_val->texto }} <span class="badge text-bg-danger" onclick="removePermiso(this)"><i class="fa-solid fa-xmark"></i></span>
                             </button>
                           @endforeach

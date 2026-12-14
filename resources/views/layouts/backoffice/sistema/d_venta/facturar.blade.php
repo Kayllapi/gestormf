@@ -173,8 +173,8 @@ $facturacionboletafactura = DB::table('s_facturacionboletafactura')
                                 <td>{{$value->productocodigo}}</td>
                                 <td>{{$value->productonombre}} {{ $value->detalle!=''?'('.strtoupper($value->detalle).')':'' }}</td>
                                 <td>{{$value->cantidad}}</td>
-                                <td>{{$value->preciounitario}}</td>
-                                <td>{{$value->total}}</td>       
+                                <td>{{ formato_numero_visible($value->preciounitario) }}</td>
+                                <td>{{ formato_numero_visible($value->total) }}</td>
                                 </tr>
                        @endforeach 
                   </tbody>

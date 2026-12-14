@@ -213,9 +213,9 @@
                   <?php echo $td_propuesta; ?>
                   <td>{{ $value->descripcion_garantia }}</td>
                   
-                  <td class="campo_moneda">{{ $value->valor_mercado_garantia }}</td>
-                  <td class="campo_moneda">{{ $value->valor_comercial_garantia }}</td>
-                  <td class="campo_moneda">{{ $value->valor_realizacion_garantia }}</td>
+                  <td class="campo_moneda">{{ formato_numero_visible($value->valor_mercado_garantia) }}</td>
+                  <td class="campo_moneda">{{ formato_numero_visible($value->valor_comercial_garantia) }}</td>
+                  <td class="campo_moneda">{{ formato_numero_visible($value->valor_realizacion_garantia) }}</td>
                 </tr>
               @empty
               <tr sumar_garantia>
@@ -417,9 +417,9 @@
                   <?php echo $td_propuesta; ?>
                   <td>{{ $value->descripcion_garantia }}</td>
                   
-                  <td>{{ $value->valor_mercado_garantia }}</td>
-                  <td>{{ $value->valor_comercial_garantia }}</td>
-                  <td>{{ $value->valor_realizacion_garantia }}</td>
+                  <td>{{ formato_numero_visible($value->valor_mercado_garantia) }}</td>
+                  <td>{{ formato_numero_visible($value->valor_comercial_garantia) }}</td>
+                  <td>{{ formato_numero_visible($value->valor_realizacion_garantia) }}</td>
                 </tr>
               @empty
               <tr sumar_garantia>

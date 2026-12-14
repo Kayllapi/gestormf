@@ -26,7 +26,7 @@
             <td>{{ str_pad($value->creditocodigo, 8, "0", STR_PAD_LEFT) }}</td>
             <td>{{ $value->identificacion_cliente }}</td>
             <td>{{ $value->apellidos_cliente }}, {{ $value->nombre_cliente }}</td>
-            <td>{{ $value->total_moradescuento }}</td>
+            <td>{{ formato_numero_visible($value->total_moradescuento) }}</td>
             <td>{{ $value->motivo }}</td>
             <td>{{ date_format(date_create($value->fecharegistro),"d/m/Y h:i A") }}</td>
             <td>

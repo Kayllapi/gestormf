@@ -186,7 +186,7 @@
               $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="4" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">Total (S/.)</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_suma-$total_resta, 2, '.', '').'</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_suma-$total_resta, 2, '.', ',').'</td>
                   <td colspan="5" style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:right;font-weight: bold;"></td>
                 </tr>'; 
             echo $html;

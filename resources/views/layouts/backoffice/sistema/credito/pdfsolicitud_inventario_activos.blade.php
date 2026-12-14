@@ -230,15 +230,15 @@
                 <td>{{ $value->nombre }}</td>
                 <td>{{ $value->medida }}</td>
                 <td class="campo_moneda">{{ $value->cantidad }}</td>
-                <td class="campo_moneda">{{ $value->precio }}</td>
-                <td class="campo_moneda" >{{ $value->subtotalventa }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->precio) }}</td>
+                <td class="campo_moneda" >{{ formato_numero_visible($value->subtotalventa) }}</td>
               </tr>
             @endforeach
           </tbody>
           <tfoot>
             <tr>
               <td class="color_totales campo_moneda" style="font-weight: bold" colspan=4>Inventario total de productos  (S/.)</td>
-              <td class="color_totales campo_moneda" style="font-weight: bold">{{ $credito_cuantitativa_inventario ? $credito_cuantitativa_inventario->total_inventario : '0.00' }}</td>
+              <td class="color_totales campo_moneda" style="font-weight: bold">{{ formato_numero_visible($credito_cuantitativa_inventario ? $credito_cuantitativa_inventario->total_inventario : '0.00') }}</td>
             </tr>
           </tfoot>
         </table>
@@ -260,15 +260,15 @@
               <td>{{ $value->nombre }}</td>
               <td>{{$value->medida}}</td>
               <td class="campo_moneda">{{ $value->cantidad }}</td>
-              <td class="campo_moneda">{{ $value->precio }}</td>
-              <td class="campo_moneda" >{{ $value->subtotalventa }}</td>
+              <td class="campo_moneda">{{ formato_numero_visible($value->precio) }}</td>
+              <td class="campo_moneda" >{{ formato_numero_visible($value->subtotalventa) }}</td>
             </tr>
             @endforeach
           </tbody>
           <tfoot>
             <tr>
               <td class="color_totales campo_moneda" style="font-weight: bold" colspan=4>Total de activos inmuebles  (S/.)</td>
-              <td class="color_totales campo_moneda" style="font-weight: bold">{{ $credito_cuantitativa_inventario ? $credito_cuantitativa_inventario->total_inmuebles : '0.00' }}</td>
+              <td class="color_totales campo_moneda" style="font-weight: bold">{{ formato_numero_visible($credito_cuantitativa_inventario ? $credito_cuantitativa_inventario->total_inmuebles : '0.00') }}</td>
             </tr>
           </tfoot>
         </table>
@@ -289,15 +289,15 @@
                 <td>{{ $value->nombre }}</td>
                 <td >{{ $value->medida }}</td>
                 <td class="campo_moneda">{{ $value->cantidad }}</td>
-                <td class="campo_moneda">{{ $value->precio }}</td>
-                <td class="campo_moneda">{{ $value->subtotalventa }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->precio) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->subtotalventa) }}</td>
               </tr>
             @endforeach
           </tbody>
           <tfoot>
             <tr>
               <td class="color_totales campo_moneda" style="font-weight: bold" colspan=4>Total de activos muebles (S/.)</td>
-              <td class="color_totales campo_moneda" style="font-weight: bold">{{ $credito_cuantitativa_inventario ? $credito_cuantitativa_inventario->total_muebles : '0.00' }}</td>
+              <td class="color_totales campo_moneda" style="font-weight: bold">{{ formato_numero_visible($credito_cuantitativa_inventario ? $credito_cuantitativa_inventario->total_muebles : '0.00') }}</td>
             </tr>
           </tfoot>
         </table>

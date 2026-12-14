@@ -151,7 +151,7 @@
                   <td>{{$value->detalleoperacion}}</td>
                   <td>{{$value->descripcion}}</td>
                   <td>{{$cuenta}}</td>
-                  <td style="text-align: right;">S/. {{$value->total_pagar}}</td>
+                  <td style="text-align: right;">S/. {{ formato_numero_visible($value->total_pagar) }}</td>
                   <td>{{$value->codigoresponsable}}</td>
                   <td>{{$value->codigoresponsableeliminado}}</td>
                   <td>{{$value->tiendanombre}}</td>

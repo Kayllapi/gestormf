@@ -15,12 +15,12 @@
         @if($s_aperturacierre->config_sistema_moneda_usar==1)
         <div class="mensaje-success" style="background-color: #31353d;">
           Monto total cobrado S/:
-          <div style="font-size: 20px;font-weight: bold;">{{ $s_aperturacierre->montocobradoauxiliar }}</div> 
+          <div style="font-size: 20px;font-weight: bold;">{{ formato_numero_visible($s_aperturacierre->montocobradoauxiliar) }}</div>
         </div>  
         @elseif($s_aperturacierre->config_sistema_moneda_usar==2)
         <div class="mensaje-success" style="background-color: #31353d;">
           Monto total cobrado $:
-          <div style="font-size: 20px;font-weight: bold;">{{ $s_aperturacierre->montocobradoauxiliar_dolares }}</div> 
+          <div style="font-size: 20px;font-weight: bold;">{{ formato_numero_visible($s_aperturacierre->montocobradoauxiliar_dolares) }}</div>
         </div>  
         @elseif($s_aperturacierre->config_sistema_moneda_usar==3)
         <div class="mensaje-success" style="background-color: #31353d;">
@@ -29,18 +29,18 @@
             </div>
             <div class="col-sm-2">
               Monto total cobrado S/:
-              <div style="font-size: 20px;font-weight: bold;">{{ $s_aperturacierre->montocobradoauxiliar }}</div> 
+              <div style="font-size: 20px;font-weight: bold;">{{ formato_numero_visible($s_aperturacierre->montocobradoauxiliar) }}</div>
             </div>
             <div class="col-sm-2">
               Monto total cobrado $:
-              <div style="font-size: 20px;font-weight: bold;">{{ $s_aperturacierre->montocobradoauxiliar_dolares }}</div> 
+              <div style="font-size: 20px;font-weight: bold;">{{ formato_numero_visible($s_aperturacierre->montocobradoauxiliar_dolares) }}</div>
             </div>
         </div>
         </div>
         @else
         <div class="mensaje-success" style="background-color: #31353d;">
           Monto total cobrado S/:
-          <div style="font-size: 20px;font-weight: bold;">{{ $s_aperturacierre->montocobradoauxiliar }}</div> 
+          <div style="font-size: 20px;font-weight: bold;">{{ formato_numero_visible($s_aperturacierre->montocobradoauxiliar) }}</div>
         </div>  
         @endif     
     @endif
@@ -538,25 +538,25 @@ function billetaje_soles() {
    var cierretotal9 = cierremonto9*($('#cierrecantidadsoles9').val()==''?'0.00':cierrecantidad9);
    var cierretotal10 = cierremonto10*($('#cierrecantidadsoles10').val()==''?'0.00':cierrecantidad10);
    var cierretotal11 = cierremonto11*($('#cierrecantidadsoles11').val()==''?'0.00':cierrecantidad11);
-   $('#cierretotalsoles1').html(cierretotal1.toFixed(2));
-   $('#cierretotalsoles2').html(cierretotal2.toFixed(2));
-   $('#cierretotalsoles3').html(cierretotal3.toFixed(2));
-   $('#cierretotalsoles4').html(cierretotal4.toFixed(2));
-   $('#cierretotalsoles5').html(cierretotal5.toFixed(2));
-   $('#cierretotalsoles6').html(cierretotal6.toFixed(2));
-   $('#cierretotalsoles7').html(cierretotal7.toFixed(2));
-   $('#cierretotalsoles8').html(cierretotal8.toFixed(2));
-   $('#cierretotalsoles9').html(cierretotal9.toFixed(2));
-   $('#cierretotalsoles10').html(cierretotal10.toFixed(2));
-   $('#cierretotalsoles11').html(cierretotal11.toFixed(2));
+   $('#cierretotalsoles1').html(cierretotal1.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles2').html(cierretotal2.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles3').html(cierretotal3.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles4').html(cierretotal4.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles5').html(cierretotal5.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles6').html(cierretotal6.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles7').html(cierretotal7.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles8').html(cierretotal8.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles9').html(cierretotal9.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles10').html(cierretotal10.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalsoles11').html(cierretotal11.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   
    var cierretotalbilletes = cierretotal1+cierretotal2+cierretotal3+cierretotal4+cierretotal5;
    var cierretotalmonedas =  cierretotal6+cierretotal7+cierretotal8+cierretotal9+cierretotal10+cierretotal11;
    var cierretotalefectivo = cierretotalbilletes+cierretotalmonedas;
 
-   $('#cierretotalbilletessoles').html(cierretotalbilletes.toFixed(2));
-   $('#cierretotalmonedassoles').html(cierretotalmonedas.toFixed(2));
-   $('#cierretotalefectivosoles').html(cierretotalefectivo.toFixed(2));
+   $('#cierretotalbilletessoles').html(cierretotalbilletes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalmonedassoles').html(cierretotalmonedas.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalefectivosoles').html(cierretotalefectivo.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 }
 function billetaje_dolares() {
    var cierremonto1 = parseFloat($('#cierremontodolares1').html());
@@ -596,26 +596,26 @@ function billetaje_dolares() {
    var cierretotal11 = cierremonto11*($('#cierrecantidaddolares11').val()==''?'0.00':cierrecantidad11);
    var cierretotal12 = cierremonto12*($('#cierrecantidaddolares12').val()==''?'0.00':cierrecantidad12);
    var cierretotal13 = cierremonto13*($('#cierrecantidaddolares13').val()==''?'0.00':cierrecantidad13);
-   $('#cierretotaldolares1').html(cierretotal1.toFixed(2));
-   $('#cierretotaldolares2').html(cierretotal2.toFixed(2));
-   $('#cierretotaldolares3').html(cierretotal3.toFixed(2));
-   $('#cierretotaldolares4').html(cierretotal4.toFixed(2));
-   $('#cierretotaldolares5').html(cierretotal5.toFixed(2));
-   $('#cierretotaldolares6').html(cierretotal6.toFixed(2));
-   $('#cierretotaldolares7').html(cierretotal7.toFixed(2));
-   $('#cierretotaldolares9').html(cierretotal9.toFixed(2));
-   $('#cierretotaldolares10').html(cierretotal10.toFixed(2));
-   $('#cierretotaldolares11').html(cierretotal11.toFixed(2));
-   $('#cierretotaldolares12').html(cierretotal12.toFixed(2));
-   $('#cierretotaldolares13').html(cierretotal13.toFixed(2));
+   $('#cierretotaldolares1').html(cierretotal1.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares2').html(cierretotal2.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares3').html(cierretotal3.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares4').html(cierretotal4.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares5').html(cierretotal5.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares6').html(cierretotal6.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares7').html(cierretotal7.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares9').html(cierretotal9.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares10').html(cierretotal10.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares11').html(cierretotal11.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares12').html(cierretotal12.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotaldolares13').html(cierretotal13.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   
    var cierretotalbilletes = cierretotal1+cierretotal2+cierretotal3+cierretotal4+cierretotal5+cierretotal6+cierretotal7;
    var cierretotalmonedas =  cierretotal9+cierretotal10+cierretotal11+cierretotal12+cierretotal13;
    var cierretotalefectivo = cierretotalbilletes+cierretotalmonedas;
 
-   $('#cierretotalbilletesdolares').html(cierretotalbilletes.toFixed(2));
-   $('#cierretotalmonedasdolares').html(cierretotalmonedas.toFixed(2));
-   $('#cierretotalefectivodolares').html(cierretotalefectivo.toFixed(2));
+   $('#cierretotalbilletesdolares').html(cierretotalbilletes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalmonedasdolares').html(cierretotalmonedas.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+   $('#cierretotalefectivodolares').html(cierretotalefectivo.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 }
 </script>
 @endsection

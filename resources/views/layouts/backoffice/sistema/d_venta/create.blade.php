@@ -1557,7 +1557,7 @@ function calcularmonto(){
     carga_carritocompradetalle();  
   
     // deposito
-    $('#totalmonto_efectivo').html((Math.round10(total, -1)).toFixed(2));
+    $('#totalmonto_efectivo').html((Math.round10(total, -1)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 }
 function limpiarventa(){ 
     //location.href = '{{ url('backoffice/tienda/sistema/'.$tienda->id.'/venta/create') }}?view=ventarapida';   
@@ -1768,10 +1768,10 @@ $("#montorecibido").keyup(function() {
             total = total+parseFloat(formapago_montodeposito);
         });
 
-        $('#totalmonto_deposito').html(total.toFixed(2));
+        $('#totalmonto_deposito').html(total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
         var total_redondeado = parseFloat($('#total_redondeado').val());
         var total = total_redondeado-total;
-        $('#totalmonto_efectivo').html(parseFloat(total).toFixed(2));
+        $('#totalmonto_efectivo').html(parseFloat(total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
         console.log(parseFloat(total))
         $('.cont-montorecibido').css('display','block');
         $('#cont-vuelto').css('display','block');

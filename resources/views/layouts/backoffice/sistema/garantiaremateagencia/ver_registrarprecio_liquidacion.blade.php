@@ -5,7 +5,7 @@
         data:{
             view: 'registrar_precio_liquidacion',
             idcredito: '{{$credito->id}}',
-            saldo_deudaprogramada: '{{$saldo_deudaprogramada}}',
+            saldo_deudaprogramada: '{{ formato_numero_visible($saldo_deudaprogramada) }}',
         }
     },
     function(resultado){

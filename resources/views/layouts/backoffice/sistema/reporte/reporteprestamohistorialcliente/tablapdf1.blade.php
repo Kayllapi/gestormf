@@ -111,11 +111,11 @@
                     <td style="text-align:left;">{{$value->creditocodigo}}</td>
                     <td style="text-align:left;">{{$value->frecuencianombre}}</td>
                     <td>{{$value->estado}}</td>
-                    <td>{{$value->monedasimbolo}} {{$value->creditomonto}}</td>
-                    <td>{{$value->monedasimbolo}} {{$value->total_cuotafinal}}</td>
-                    <td>{{$value->monedasimbolo}} {{$cronograma['total_pendiente_cuotapago']}}</td>
-                    <td>{{$value->monedasimbolo}} {{$cronograma['total_cancelada_cuota']}}</td>
-                    <td>{{$value->monedasimbolo}} {{$cronograma['total_cancelada_moraapagar']}}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($value->creditomonto) }}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($value->total_cuotafinal) }}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($cronograma['total_pendiente_cuotapago']) }}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($cronograma['total_cancelada_cuota']) }}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($cronograma['total_cancelada_moraapagar']) }}</td>
                 </tr>
                 @endforeach
             </tbody>

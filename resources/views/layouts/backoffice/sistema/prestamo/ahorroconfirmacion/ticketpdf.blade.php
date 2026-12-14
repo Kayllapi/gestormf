@@ -50,7 +50,7 @@
               <tr>
                   <td class="tabla_informativa_subtitulo">CONFIRMADO</td>
                   <td class="tabla_informativa_punto">:</td>
-                  <td class="tabla_informativa_descripcion">{{ $prestamoahorro->monedasimbolo }} {{ $prestamoahorro->monto }}</td>
+                  <td class="tabla_informativa_descripcion">{{ $prestamoahorro->monedasimbolo }} {{ formato_numero_visible($prestamoahorro->monto) }}</td>
               </tr>
               @if($prestamoahorro->idprestamo_tipoahorro==2)
               <tr>

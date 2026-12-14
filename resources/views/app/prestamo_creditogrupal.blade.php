@@ -49,7 +49,7 @@
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">Monto</td>
-                                          <td class="tabla_texto">{{$prestamocreditogrupal->monto}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocreditogrupal->monto) }}</td>
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">Número de Cuotas</td>
@@ -93,22 +93,22 @@
                                       @if($prestamocreditogrupal->total_abono>0)
                                       <tr>
                                           <td class="tabla_titulo">Abono</td>
-                                          <td class="tabla_texto">{{$prestamocreditogrupal->total_abono}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocreditogrupal->total_abono) }}</td>
                                       </tr>
                                       @endif
                                       <tr>
                                           <td class="tabla_titulo">Interes Total</td>
-                                          <td class="tabla_texto">{{$prestamocreditogrupal->total_interes}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocreditogrupal->total_interes) }}</td>
                                       </tr>
                                       @if($prestamocreditogrupal->total_segurodesgravamen>0)
                                       <tr>
                                           <td class="tabla_titulo">Seguro Desgravamen</td>
-                                          <td class="tabla_texto">{{$prestamocreditogrupal->total_segurodesgravamen}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocreditogrupal->total_segurodesgravamen) }}</td>
                                       </tr>
                                       @endif
                                       <tr>
                                           <td class="tabla_titulo">Total a Pagar</td>
-                                          <td class="tabla_texto">{{$prestamocreditogrupal->total_cuotafinaltotal}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocreditogrupal->total_cuotafinaltotal) }}</td>
                                       </tr>
                                   </tbody>
                               </table>
@@ -149,8 +149,8 @@
                           <tr>
                               <td class="tabla_texto" style="text-align:center;">{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                               <td class="tabla_texto" style="text-align:center;">{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->amortizacion }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->interes }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->amortizacion) }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->interes) }}</td>
                               @if($prestamocreditogrupal->total_segurodesgravamen>0)
                               <td class="tabla_texto" style="text-align:right;">{{ $value->seguro }}</td>
                               @endif
@@ -158,32 +158,32 @@
                               <td class="tabla_texto" style="text-align:right;">{{ $value->gastoadministrativo }}</td>
                               @endif
                               @if($prestamocreditogrupal->total_acumulado>0)
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->cuotanormal }} ({{ $value->acumulado }})</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->cuotanormal) }} ({{ $value->acumulado }})</td>
                               @endif
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->total }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->total) }}</td>
                               @if($prestamocreditogrupal->total_abono>0)
                               <td class="tabla_texto" style="text-align:right;">{{ $value->abono }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->totalfinal }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->totalfinal) }}</td>
                               @endif
                           </tr>
                           @endforeach
                           <tr>
                               <td class="tabla_titulo" colspan="2" style="text-align:right;padding-bottom: 10px;padding-top: 10px;">TOTAL</td>
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_amortizacion}}</td>
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_interes}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_amortizacion) }}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_interes) }}</td>
                               @if($prestamocreditogrupal->total_segurodesgravamen>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_segurodesgravamen}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_segurodesgravamen) }}</td>
                               @endif
                               @if($prestamocreditogrupal->total_gastoadministrativo>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_gastoadministrativo}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_gastoadministrativo) }}</td>
                               @endif
                               @if($prestamocreditogrupal->total_acumulado>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_cuotanormal}} ({{$prestamocreditogrupal->total_acumulado}})</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_cuotanormal) }} ({{ formato_numero_visible($prestamocreditogrupal->total_acumulado) }})</td>
                               @endif
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_cuotafinal}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_cuotafinal) }}</td>
                               @if($prestamocreditogrupal->total_abono>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_abono}}</td>
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocreditogrupal->total_cuotafinaltotal}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_abono) }}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocreditogrupal->total_cuotafinaltotal) }}</td>
                               @endif
                           </tr>
                           <tbody>
@@ -205,7 +205,7 @@
                           @foreach($prestamo_creditos as $value)
                           <tr>
                               <td class="tabla_texto" style="text-align:left;">{{$value->clienteidentificacion}} - {{$value->cliente}}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{$value->monto}}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->monto) }}</td>
                               <td class="tabla_texto" style="text-align:right;">
                                 @if($value->idprestamo_comite==1)
                                 PRESIDENTA

@@ -29,7 +29,7 @@
       @foreach($facturacionnotacredito as $value)
         <tr>
           <td>{{ $value->notacredito_serie }}-{{ str_pad($value->notacredito_correlativo, 8, "0", STR_PAD_LEFT) }}</td>
-          <td>{{ $value->notacredito_montoimpuestoventa }} 
+          <td>{{ formato_numero_visible($value->notacredito_montoimpuestoventa) }}
               @if($value->notacredito_tipomoneda=='PEN')
                   SOLES
               @elseif($value->notacredito_tipomoneda=='USD')

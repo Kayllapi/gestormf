@@ -97,7 +97,7 @@
         <tbody>
           <tr>
             <td style="background-color: #c8c8c8 !important;color: #000 !important;">Monto solicitado:</td>
-            <td>S/ {{ $credito->monto_solicitado }}</td>
+            <td>S/ {{ formato_numero_visible($credito->monto_solicitado) }}</td>
             <td style="background-color: #c8c8c8 !important;color: #000 !important;">Nro de cuotas:</td>
             <td>{{ $credito->cuotas }}</td>
             <td style="background-color: #c8c8c8 !important;color: #000 !important;">Forma de Pago;</td>

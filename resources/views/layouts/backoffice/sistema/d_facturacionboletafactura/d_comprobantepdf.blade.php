@@ -210,8 +210,8 @@
                     <td class="center">{{ $value->codigoproducto }}</td>
                     <td>{{ $value->descripcion }}</td>
                     <td class="center">{{ $value->cantidad }}</td>
-                    <td class="center">{{$value->montopreciounitario}}</td>
-                    <td class="center">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', '') }}</td>
+                    <td class="center">{{ formato_numero_visible($value->montopreciounitario) }}</td>
+                    <td class="center">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', ',') }}</td>
                 </tr>
             @php $item ++ @endphp
             @endforeach
@@ -245,14 +245,14 @@
                <b>SUB. TOTAL S/.</b> 
               </td>
               <td class="center" width="55px">
-                {{ $facturacionboletafactura->venta_valorventa }}</td>
+                {{ formato_numero_visible($facturacionboletafactura->venta_valorventa) }}</td>
             </tr>
             <tr>
               <td class="right" width="80px">
                 <b>IGV(18%) S/.</b>
               </td>
               <td class="center" width="55px" >
-                {{ $facturacionboletafactura->venta_totalimpuestos }}
+                {{ formato_numero_visible($facturacionboletafactura->venta_totalimpuestos) }}
               </td>
             </tr>
             <tr>
@@ -260,7 +260,7 @@
                 <b>TOTAL S/.</b>
               </td>
               <td class="center" width="55px">
-                {{ $facturacionboletafactura->venta_montoimpuestoventa }}
+                {{ formato_numero_visible($facturacionboletafactura->venta_montoimpuestoventa) }}
               </td>
             </tr>
         </table>

@@ -569,7 +569,7 @@
         if(total!=parseFloat($('#cuotas_totalredondeado').val())){
             $('#totalmonto_efectivo').css('background-color','#ff1f44');
         }*/
-        $('#totalmonto_deposito').html(total.toFixed(2));
+        $('#totalmonto_deposito').html(total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
         var cuotas_totalredondeado = parseFloat($('#cuotas_totalredondeado').val());
         var cuotas_totalabono = parseFloat($('#cuotas_totalabono').val());
         var idtipopago = $('#idtipopago :selected').val();
@@ -579,7 +579,7 @@
             efectivo = montocompleto+cuotas_totalabono;
         }
         var total = efectivo-total;
-        $('#totalmonto_efectivo').html(parseFloat(total).toFixed(2));
+        $('#totalmonto_efectivo').html(parseFloat(total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
         $('#montorecibido').val('');
         calcular_vuelto_cuota();
     }

@@ -120,7 +120,7 @@
       <table style="width:100%; border: 1px solid #000;">
         <tr>
           <td><b>Cuenta:</b> C{{ str_pad($credito->cuenta, 8, "0", STR_PAD_LEFT) }}</td>
-          <td><b>Monto de préstamo S/.:</b> {{ $credito->monto_solicitado }}</td>
+          <td><b>Monto de préstamo S/.:</b> {{ formato_numero_visible($credito->monto_solicitado) }}</td>
         </tr>
         <tr>
           <td><b>Producto:</b> {{ $credito->nombreproductocredito }}</td>
@@ -128,19 +128,19 @@
         </tr>
         <tr>
           <td><b>Cliente:</b> {{ $credito->nombreclientecredito }}</td>
-          <td><b>Interes Compensatorio de Periodo a Pagar S/.:</b> {{ $credito->interes_total }}</td>
+          <td><b>Interes Compensatorio de Periodo a Pagar S/.:</b> {{ formato_numero_visible($credito->interes_total) }}</td>
         </tr>
         <tr>
           <td><b>RUC/DNI/CE:</b> {{ $credito->docuementocliente }}</td>
-          <td><b>Cargo x Custodia de Garantía S/.:</b> {{ $credito->total_cargo }}</td>
+          <td><b>Cargo x Custodia de Garantía S/.:</b> {{ formato_numero_visible($credito->total_cargo) }}</td>
         </tr>
         <tr>
           <td><b>Tipo de Cliente:</b> {{ $credito->tipo_operacion_credito_nombre }}</td>
-          <td><b>Ss. Recaudo S/.:</b> {{ $credito->total_comision }}</td>
+          <td><b>Ss. Recaudo S/.:</b> {{ formato_numero_visible($credito->total_comision) }}</td>
         </tr>
         <tr>
           <td><b>Frecuencia de pago:</b> {{ $credito->forma_pago_credito_nombre }}</td>
-          <td><b>Total a Pagar S/.:</b> {{ $credito->total_pagar }}</td>
+          <td><b>Total a Pagar S/.:</b> {{ formato_numero_visible($credito->total_pagar) }}</td>
         </tr>
         <tr>
           <td><b>Destino de Crédito:</b> {{ $credito->tipo_destino_credito_nombre }}</td>
@@ -198,7 +198,7 @@
           <td>{{ $value->garantias_codigo }} <b>{{ $value->garantias_noprendarias_tipo_garantia_noprendaria  }}:</b> {{ $value->descripcion }} 
           </td>
           <td>
-              {{$value->valor_realizacion}}
+              {{ formato_numero_visible($value->valor_realizacion) }}
           </td>
         </tr>
         <?php $i++ ?>
@@ -234,7 +234,7 @@
           <td width="5px">{{$i}}.-</td>
           <td>{{ $value->garantias_codigo }} <b>{{ $value->garantias_noprendarias_tipo_garantia_noprendaria  }}:</b> {{ $value->descripcion }} 
           <td>
-              {{$value->valor_realizacion}}
+              {{ formato_numero_visible($value->valor_realizacion) }}
           </td>
         </tr>
         <?php $i++ ?>
@@ -310,7 +310,7 @@
           <td colspan="2"><b>Depósitario (Custodia de Garantía):</b> {{ $credito->constituciongarantia_nombre }} </td>
         </tr>
         <tr>
-          <td colspan="2"><b>Depósitario:</b> {{ $credito->custodiagarantia_nombre }} - {{ $credito->custodiagarantia_comision }} % Mes
+          <td colspan="2"><b>Depósitario:</b> {{ $credito->custodiagarantia_nombre }} - {{ formato_numero_visible($credito->custodiagarantia_comision) }} % Mes
           </td>
         </tr>
         <tr>

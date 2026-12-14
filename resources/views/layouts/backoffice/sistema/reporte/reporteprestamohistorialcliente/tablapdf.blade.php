@@ -42,9 +42,9 @@
                 <tr>
                     <td style="text-align:center;">{{$valuedetalle['creditocodigo']}}</td>
                     <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['creditofechadesembolso']) }}</td>
-                    <td style="text-align:center;">{{$valuedetalle['creditodesembolso']}}</td>
+                    <td style="text-align:center;">{{ formato_numero_visible($valuedetalle['creditodesembolso']) }}</td>
                     <td style="text-align:center;">{{$valuedetalle['creditotasa']}}</td>
-                    <td style="text-align:center;">{{$valuedetalle['creditocuota']}}</td>
+                    <td style="text-align:center;">{{ formato_numero_visible($valuedetalle['creditocuota']) }}</td>
                     <td style="text-align:center;">{{$valuedetalle['creditonumerocuota']}}</td>
                     <td style="text-align:center;">{{$valuedetalle['creditofrecuencia']}}</td>
                     <td style="text-align:center;">{{$valuedetalle['creditotipo']}}</td>

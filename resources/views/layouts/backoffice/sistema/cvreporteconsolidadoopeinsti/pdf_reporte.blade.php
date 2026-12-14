@@ -109,7 +109,7 @@
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;">{{ $co_actual['tienda']->ticket_nombre }} | {{ $co_actual['agencia']->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;">{{ formato_numero_visible($co_actual['tienda']->ticket_nombre ) }} | {{ formato_numero_visible($co_actual['agencia']->nombreagencia ) }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
   </header>
   <footer>
     <p class="page" style="text-align:right;">Página </p>
@@ -117,7 +117,7 @@
   <main>
     <div class="container">
       <h4 align="center" style="margin: -5px;">REPORTE CONSOLIDADO DE OPERACIONES INSTITUCIONAL - COMPRA Y VENTA DE BIENES</h4>
-            <div ><b>AGENCIA: </b>{{ $co_actual['agencia']->nombreagencia }}  </div>
+            <div ><b>AGENCIA: </b>{{ formato_numero_visible($co_actual['agencia']->nombreagencia ) }}  </div>
           <table style="width:100%;">
             <tr>
               <th colspan="6" rowspan="2" style="border-bottom: 2px solid #000;border-top: 2px solid #000;">Saldos y Operaciones de Efectivo</th>
@@ -138,9 +138,9 @@
             </tr>
             <tr>
               <th style="border-bottom: 2px solid #000;">Arqueo</th>
-              <th style="border-bottom: 2px solid #000;">{{ sistema_fecha_pdf($co_actual['corte']) }}</th>
+              <th style="border-bottom: 2px solid #000;">{{ formato_numero_visible(sistema_fecha_pdf($co_actual['corte']) ) }}</th>
               <th style="border-bottom: 2px solid #000;">Arqueo</th>
-              <th style="border-bottom: 2px solid #000;">{{$co_anterior?date("d/m/Y",strtotime(date($co_anterior->corte))):'---'}}</th>
+              <th style="border-bottom: 2px solid #000;">{{ formato_numero_visible($co_anterior?date("d/m/Y",strtotime(date($co_anterior->corte))):'---') }}</th>
             </tr>
             <tr>
               <td style="text-align:left;width:80px;"><b>Saldos</b></td>
@@ -148,9 +148,9 @@
               <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Capital Asignada</td>
               <td colspan="2" style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['saldos_capitalasignada']}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['saldos_capitalasignada']) }}</b></td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_capitalasignada:'0.00'}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->saldos_capitalasignada:'0.00') }}</b></td>
             </tr>
             <tr>
               <td></td>
@@ -158,9 +158,9 @@
               <td colspan="4" style="text-align:left;">Cuenta Banco</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_actual['saldos_cuentabanco']}}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['saldos_cuentabanco']) }}</b></td>
               <td></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_cuentabanco:'0.00'}}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->saldos_cuentabanco:'0.00') }}</b></td>
             </tr>
             @php
               $saldosAnteriores = [];
@@ -186,7 +186,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">{{ $saldoAnteriorBanco }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($saldoAnteriorBanco) }}</td>
             </tr>
             @endforeach
             <tr>
@@ -195,19 +195,19 @@
               <td colspan="4" style="text-align:left;">Reserva CF</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_actual['saldos_reserva']}}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['saldos_reserva']) }}</b></td>
               <td></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_reserva:'0.00'}}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->saldos_reserva:'0.00') }}</b></td>
             </tr>
             <tr>
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">Caja</td>
               <td colspan="2"></td>
-              <td style="text-align:right;"><b>{{$co_actual['arqueo_caja']}}</b></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_actual['efectivo_caja_corte']}}</b></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->arqueo_caja:'0.00'}}</b></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->efectivo_caja_corte:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['arqueo_caja']) }}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['efectivo_caja_corte']) }}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->arqueo_caja:'0.00') }}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->efectivo_caja_corte:'0.00') }}</b></td>
             </tr>
             <tr>
               <td></td>
@@ -225,9 +225,9 @@
               <td colspan="4" style="text-align:left;">Bienes Comprados (En Stock)</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_actual['saldos_bienescomprados']}}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['saldos_bienescomprados']) }}</b></td>
               <td></td>
-              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->saldos_bienescomprados:'0.00'}}</b></td>
+              <td style="border-bottom: 1px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->saldos_bienescomprados:'0.00') }}</b></td>
             </tr>
             <tr>
               <td style="border-bottom: 2px solid #000;"></td>
@@ -246,27 +246,27 @@
               <td colspan="4" style="text-align:left;">Venta de Bienes</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_cvventa']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_cvventa']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_cvventa:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresocaja_ingreso_cvventa:'0.00') }}</b></td>
             </tr>
             <tr>
               <td></td>
               <td colspan="4" style="text-align:left;">Incremento de Capital</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_incrementocapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_incrementocapital']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_incrementocapital:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresocaja_ingreso_incrementocapital:'0.00') }}</b></td>
             </tr>
             <tr>
               <td style="border-bottom: 2px solid #000;"></td>
               <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Ingresos Extraordinarios</td>
               <td colspan="2" style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['ingresoyegresocaja_ingreso_ingresosextraordinarios']}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_ingreso_ingresosextraordinarios']) }}</b></td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_ingreso_ingresosextraordinarios:'0.00'}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresocaja_ingreso_ingresosextraordinarios:'0.00') }}</b></td>
             </tr>
             <tr>
               <td></td>
@@ -275,9 +275,9 @@
               <td></td>
               <td style="text-align:right;"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_egreso_cvcompra']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_cvcompra']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_cvcompra:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresocaja_egreso_cvcompra:'0.00') }}</b></td>
             </tr>
             <tr>
               <td></td>
@@ -285,9 +285,9 @@
               <td colspan="4" style="text-align:left;">Reducción de Capital</td>
               <td colspan="2"></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresocaja_egreso_reduccioncapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_reduccioncapital']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_reduccioncapital:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresocaja_egreso_reduccioncapital:'0.00') }}</b></td>
             </tr>
             <tr>
               <td style="border-bottom: 2px solid #000;"></td>
@@ -295,9 +295,9 @@
               <td colspan="4" style="border-bottom: 2px solid #000;text-align:left;">Gastos admistrativos y operativos</td>
               <td colspan="2" style="border-bottom: 2px solid #000;"></td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_actual['ingresoyegresocaja_egreso_gastosadministrativosyoperativos']}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresocaja_egreso_gastosadministrativosyoperativos']) }}</b></td>
               <td style="border-bottom: 2px solid #000;"></td>
-              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresocaja_egreso_gastosadministrativosyoperativos:'0.00'}}</b></td>
+              <td style="border-bottom: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresocaja_egreso_gastosadministrativosyoperativos:'0.00') }}</b></td>
             </tr>
             <tr>
               <td rowspan="5" style="text-align:left;"><b>Ingreso y Egreso por Cuenta 
@@ -307,13 +307,13 @@
               <td></td>
               <td>
                 @if($co_actual['ingresoyegresobanco_ingreso_cvventa_validacion_cantidad']>0)
-                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_cvventa_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="14px">
+                  <img src="{{ formato_numero_visible('data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_cvventa_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) ) }}" width="14px">
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_cvventa']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_ingreso_cvventa']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_ingreso_cvventa:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresobanco_ingreso_cvventa:'0.00') }}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_ingreso_cvventas'] as $value)
             <tr>
@@ -328,7 +328,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_ingreso_cvventas ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_ingreso_cvventas ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
             @endforeach
             <tr>
@@ -338,13 +338,13 @@
               <td></td>
               <td>
                 @if($co_actual['ingresoyegresobanco_ingreso_incrementocapital_validacion_cantidad']>0)
-                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_incrementocapital_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="14px">
+                  <img src="{{ formato_numero_visible('data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_incrementocapital_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) ) }}" width="14px">
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_incrementocapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_ingreso_incrementocapital']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_ingreso_incrementocapital:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresobanco_ingreso_incrementocapital:'0.00') }}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_ingreso_incrementocapital_bancos'] as $value)
             <tr>
@@ -360,7 +360,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_ingreso_incrementocapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_ingreso_incrementocapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
             @endforeach
             <tr>
@@ -370,13 +370,13 @@
               <td></td>
               <td>
                 @if($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion_cantidad']>0)
-                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="14px">
+                  <img src="{{ formato_numero_visible('data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) ) }}" width="14px">
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_ingreso_ingresosextraordinarios:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresobanco_ingreso_ingresosextraordinarios:'0.00') }}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_ingreso_ingresosextraordinarios_bancos'] as $value)
             <tr>
@@ -392,7 +392,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_ingreso_ingresosextraordinarios_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_ingreso_ingresosextraordinarios_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
             @endforeach
             <tr>
@@ -402,13 +402,13 @@
               <td style="border-top: 2px solid #000;"></td>
               <td style="border-top: 2px solid #000;">
                 @if($co_actual['ingresoyegresobanco_egreso_cvcompra_validacion_cantidad']>0)
-                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_cvcompra_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="14px">
+                  <img src="{{ formato_numero_visible('data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_cvcompra_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) ) }}" width="14px">
                 @endif
               </td>
               <td style="border-top: 2px solid #000;"></td>
-              <td style="border-top: 2px solid #000;text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_cvcompra']}}</b></td>
+              <td style="border-top: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_egreso_cvcompra']) }}</b></td>
               <td style="border-top: 2px solid #000;"></td>
-              <td style="border-top: 2px solid #000;text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_egreso_cvcompra:'0.00'}}</b></td>
+              <td style="border-top: 2px solid #000;text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresobanco_egreso_cvcompra:'0.00') }}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_egreso_cvcompras'] as $value)
             <tr>
@@ -424,7 +424,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;"><b>{{ collect($co_anterior->ingresoyegresobanco_egreso_cvcompras ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_egreso_cvcompras ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</b></td>
             </tr>
             @endforeach
             <tr>
@@ -434,13 +434,13 @@
               <td></td>
               <td>
                 @if($co_actual['ingresoyegresobanco_egreso_reduccioncapital_validacion_cantidad']>0)
-                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_reduccioncapital_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="14px">
+                  <img src="{{ formato_numero_visible('data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_reduccioncapital_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) ) }}" width="14px">
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_reduccioncapital']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_egreso_reduccioncapital']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_egreso_reduccioncapital:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresobanco_egreso_reduccioncapital:'0.00') }}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_egreso_reduccioncapital_bancos'] as $value)
             <tr>
@@ -456,7 +456,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_egreso_reduccioncapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_egreso_reduccioncapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
             @endforeach
             <tr>
@@ -466,13 +466,13 @@
               <td></td>
               <td>
                 @if($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion_cantidad']>0)
-                  <img src="{{ 'data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) }}" width="14px">
+                  <img src="{{ formato_numero_visible('data:image/png;base64,'.base64_encode(file_get_contents(public_path($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos_validacion']=='CHECK' ? 'backoffice/sistema/icono_check.png' : 'backoffice/sistema/icono_close.png'))) ) }}" width="14px">
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos']) }}</b></td>
               <td></td>
-              <td style="text-align:right;"><b>{{$co_anterior?$co_anterior->ingresoyegresobanco_egreso_gastosadministrativosyoperativos:'0.00'}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->ingresoyegresobanco_egreso_gastosadministrativosyoperativos:'0.00') }}</b></td>
             </tr>
             @foreach($co_actual['ingresoyegresobanco_egreso_gastosadministrativosyoperativos_bancos'] as $value)
             <tr>
@@ -488,7 +488,7 @@
               <td></td>
               <td style="text-align:right;">{{ $value['banco'] }}</td>
               <td></td>
-              <td style="text-align:right;">{{ collect($co_anterior->ingresoyegresobanco_egreso_gastosadministrativosyoperativos_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_egreso_gastosadministrativosyoperativos_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
             @endforeach
             <tr>
@@ -496,7 +496,7 @@
               <td style="border-top: 2px solid #000;"></td>
               <td colspan="4" style="text-align:left;border-top: 2px solid #000;"><b>HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )</b></td>
               <td colspan="2" style="border-top: 2px solid #000;"></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 2px solid #000;"><b>{{$co_actual['habilitacion_gestion_liquidez1']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 2px solid #000;"><b>{{ formato_numero_visible($co_actual['habilitacion_gestion_liquidez1']) }}</b></td>
               <td style="border-top: 2px solid #000;"></td>
               <td style="border-top: 2px solid #000;"></td>
               <td style="border-top: 2px solid #000;"></td>
@@ -505,9 +505,9 @@
             <tr>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>I.</b> Ret. de Reserva CF para Caja</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_reservacf_caja_sum']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_reservacf_caja_sum']) }}</b></td>
               <td colspan="2" ><b>I.</b> Dep. a Caja desde Reserva CF </td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_caja_reservacf']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_caja_reservacf']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -516,9 +516,9 @@
             <tr>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>II.</b> Ret. de Banco para Caja</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_banco_caja_sum']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_banco_caja_sum']) }}</b></td>
               <td colspan="2"><b>II.</b> Dep.  a Caja desde Banco </td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_caja_banco']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_caja_banco']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -543,9 +543,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>III.</b> Ret. de Caja para Reserva CF</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_caja_reservacf_sum']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_caja_reservacf_sum']) }}</b></td>
               <td colspan="2"><b>III.</b> Dep.  a Reserva CF desde Caja</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_caja']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_reservacf_caja']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -555,9 +555,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>IV.</b> Ret. de Caja para Banco</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_caja_banco_sum']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_caja_banco_sum']) }}</b></td>
               <td colspan="2"><b>IV.</b> Dep. a Banco desde Caja</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_banco_caja']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_banco_caja']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -583,7 +583,7 @@
               <td></td>
               <td colspan="4" style="text-align:left;"><b>HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( II )</b></td>
               <td colspan="2"></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;"><b>{{$co_actual['habilitacion_gestion_liquidez2']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['habilitacion_gestion_liquidez2']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -593,9 +593,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>V.</b> Ret. de Banco para Reserva CF</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_banco_reservacf_sum']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_banco_reservacf_sum']) }}</b></td>
               <td colspan="2"><b>V.</b> Dep. a Reserva CF desde Banco</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_banco']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_reservacf_banco']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -621,7 +621,7 @@
               <td></td>
               <td colspan="4" style="text-align:left;"><b>APERTURA Y CIERRE DE CAJA</b></td>
               <td colspan="2"></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;"><b>{{$co_actual['cierre_caja_apertura']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['cierre_caja_apertura']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -631,9 +631,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>I.</b> Ret. de Reserva CF para Caja</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_reservacf_caja_total']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_reservacf_caja_total']) }}</b></td>
               <td colspan="2"><b>I.</b> Dep. a Caja desde Reserva CF</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_caja_reservacf_total']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_caja_reservacf_total']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -643,9 +643,9 @@
               <td></td>
               <td></td>
               <td colspan="3" style="text-align:left;"><b>III.</b> Ret. de Caja para Reserva CF</td>
-              <td style="text-align:right;padding-right:30px;"><b>{{$co_actual['ret_caja_reservacf_total']}}</b></td>
+              <td style="text-align:right;padding-right:30px;"><b>{{ formato_numero_visible($co_actual['ret_caja_reservacf_total']) }}</b></td>
               <td colspan="2"><b>III.</b> Dep. a Reserva CF desde Caja</td>
-              <td style="text-align:right;"><b>{{$co_actual['dep_reservacf_caja_total']}}</b></td>
+              <td style="text-align:right;"><b>{{ formato_numero_visible($co_actual['dep_reservacf_caja_total']) }}</b></td>
               <td></td>
               <td></td>
               <td></td>
@@ -671,9 +671,9 @@
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['total_efectivo_ejercicio']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['total_efectivo_ejercicio']) }}</b></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->total_efectivo_ejercicio:'0.00'}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->total_efectivo_ejercicio:'0.00') }}</b></td>
             </tr>
             <tr>
               <td colspan="11"></td>
@@ -685,9 +685,9 @@
               <td></td>
               <td></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_actual['incremental_capital_asignado']}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['incremental_capital_asignado']) }}</b></td>
               <td></td>
-              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{$co_anterior?$co_anterior->incremental_capital_asignado:'0.00'}}</b></td>
+              <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->incremental_capital_asignado:'0.00') }}</b></td>
             </tr>
             <tr>
               <td colspan="11"></td>

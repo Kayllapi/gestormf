@@ -72,8 +72,8 @@
      <tr>
          <td></td>
          <td></td>
-         <td style="padding: 8px;text-align: right;">{{number_format($total_efectivo, 2, '.', '')}}</td>
-         <td style="padding: 8px;text-align: right;">{{number_format($total_deposito, 2, '.', '')}}</td>
+         <td style="padding: 8px;text-align: right;">{{number_format($total_efectivo, 2, '.', ',')}}</td>
+         <td style="padding: 8px;text-align: right;">{{number_format($total_deposito, 2, '.', ',')}}</td>
          <td></td>
          <td></td>
          <td></td>

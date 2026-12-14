@@ -18,18 +18,18 @@
     </div>
 @else
     <div class="alert alert-info" style="font-size: 13px; text-align: left; border: 1px solid #f8ebc4 !important; background-color: #f8ebc4 !important;">
-        Monto a abonar: <b>S/. {{ number_format($monto, 2, '.', '') }}</b>.
+        Monto a abonar: <b>S/. {{ number_format($monto, 2, '.', ',') }}</b>.
         @if(!empty($resultado['cuota_reducida']))
             <b>Reducción de Cuota:</b> se recalcularían las cuotas pendientes sobre el saldo capital
-            restante de <b>S/. {{ $resultado['monto_saldo_nuevo'] }}</b>; la nueva cuota sería de
-            aproximadamente <b>S/. {{ $resultado['cuota_pago_nueva'] }}</b> (mismas fechas, mismo
+            restante de <b>S/. {{ formato_numero_visible($resultado['monto_saldo_nuevo']) }}</b>; la nueva cuota sería de
+            aproximadamente <b>S/. {{ formato_numero_visible($resultado['cuota_pago_nueva']) }}</b> (mismas fechas, mismo
             N° de cuotas).
         @elseif(!empty($resultado['plazo_reducido']))
             <b>Reducción de Plazo:</b> las cuotas restantes conservan su monto original y solo
             adelantan sus fechas; se eliminarían <b>{{ $resultado['cuotas_eliminadas'] }}</b>
             cuota(s) ya cubiertas por el abono, dejando el saldo capital
-            restante en <b>S/. {{ $resultado['monto_saldo_nuevo'] }}</b>, y el crédito terminaría el
-            <b>{{ $resultado['fecha_ultimopago_nueva'] }}</b>.
+            restante en <b>S/. {{ formato_numero_visible($resultado['monto_saldo_nuevo']) }}</b>, y el crédito terminaría el
+            <b>{{ formato_numero_visible($resultado['fecha_ultimopago_nueva']) }}</b>.
         @else
             El pago cubre las cuotas seleccionadas sin generar cambios adicionales al
             cronograma (si eligió "Cancelación Total", esto significa que el crédito quedaría
@@ -41,15 +41,15 @@
         <table class="table table-sm table-bordered" style="width:100%;max-width:420px;">
             <tr>
                 <td>Total de deuda</td>
-                <td style="text-align:right;">S/. {{ number_format($total_sin_descuento, 2, '.', '') }}</td>
+                <td style="text-align:right;">S/. {{ number_format($total_sin_descuento, 2, '.', ',') }}</td>
             </tr>
             <tr>
                 <td>Descuento (Interés + Carg. x Cust. G./Ot. + Ss. Recau.)</td>
-                <td style="text-align:right;color:#198754;">- S/. {{ number_format($total_descuento, 2, '.', '') }}</td>
+                <td style="text-align:right;color:#198754;">- S/. {{ number_format($total_descuento, 2, '.', ',') }}</td>
             </tr>
             <tr style="font-weight:bold;background-color:#f8f9fa;">
                 <td>Monto exacto a cancelar</td>
-                <td style="text-align:right;">S/. {{ number_format($total_sin_descuento - $total_descuento, 2, '.', '') }}</td>
+                <td style="text-align:right;">S/. {{ number_format($total_sin_descuento - $total_descuento, 2, '.', ',') }}</td>
             </tr>
         </table>
     @endif
@@ -98,7 +98,7 @@
                     $label = 'SE CANCELA CON ESTE PAGO';
                     $color = '#d1e7dd';
                 } elseif ($monto_cambio) {
-                    $label = 'MONTO RECALCULADO (cuota antes: '.number_format($monto_antes->cuota_real, 2, '.', '').')';
+                    $label = 'MONTO RECALCULADO (cuota antes: '.number_format($monto_antes->cuota_real, 2, '.', ',').')';
                     $color = '#f8ebc4';
                 } elseif ($fecha_antes && $fecha_antes != $c->fechapago) {
                     $label = 'FECHA REPROGRAMADA (antes: N° '.$numero_antes.', '.date_format(date_create($fecha_antes),'d-m-Y').')';
@@ -117,11 +117,11 @@
             <tr style="background-color: {{ $color }} !important;">
                 <td>{{ $c->numerocuota }}</td>
                 <td>{{ date_format(date_create($c->fechapago), 'd-m-Y') }}</td>
-                <td>{{ $c->amortizacion }}</td>
-                <td>{{ $c->interes }}</td>
-                <td>{{ $c->cargo }}</td>
-                <td>{{ $c->comision }}</td>
-                <td>{{ $c->cuota_real }}</td>
+                <td>{{ formato_numero_visible($c->amortizacion) }}</td>
+                <td>{{ formato_numero_visible($c->interes) }}</td>
+                <td>{{ formato_numero_visible($c->cargo) }}</td>
+                <td>{{ formato_numero_visible($c->comision) }}</td>
+                <td>{{ formato_numero_visible($c->cuota_real) }}</td>
                 <td><b>{{ $label }}</b></td>
             </tr>
         @endforeach
@@ -149,11 +149,11 @@
         <thead>
             <tr style="font-weight:bold;">
                 <th colspan="2" style="text-align: right;">TOTALES:</th>
-                <th>{{ number_format($total_capital, 2, '.', '') }}</th>
-                <th>{{ number_format($total_interes, 2, '.', '') }}</th>
-                <th>{{ number_format($total_cargo, 2, '.', '') }}</th>
-                <th>{{ number_format($total_comision, 2, '.', '') }}</th>
-                <th>{{ number_format($total_cuota, 2, '.', '') }}</th>
+                <th>{{ number_format($total_capital, 2, '.', ',') }}</th>
+                <th>{{ number_format($total_interes, 2, '.', ',') }}</th>
+                <th>{{ number_format($total_cargo, 2, '.', ',') }}</th>
+                <th>{{ number_format($total_comision, 2, '.', ',') }}</th>
+                <th>{{ number_format($total_cuota, 2, '.', ',') }}</th>
                 <th></th>
             </tr>
         </thead>

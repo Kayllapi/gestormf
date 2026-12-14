@@ -32,7 +32,7 @@
         <tr style="{{$color}}" idprestamo_ahorroretirolibre="{{$value->id}}">
             <td style="text-align: center;">{{str_pad($value->codigo, 8, "0", STR_PAD_LEFT)}}</td>
             <td style="text-align: center;">{{date_format(date_create($value->fecharetiro), "d/m/Y h:i:s A")}}</td>
-            <td style="text-align: right;">{{$value->monto_efectivo}}</td>
+            <td style="text-align: right;">{{ formato_numero_visible($value->monto_efectivo) }}</td>
             <td style="text-align: center;">{{$value->cajero_nombre}}</td>
             <td>
                 @if($value->idestadoahorroretirolibre==1)
@@ -61,7 +61,7 @@
      <tr>
          <td></td>
          <td style="padding: 10px 5px;text-align: right;">TOTAL</td>
-         <td style="padding: 10px 5px;text-align: right;">{{number_format($total_efectivo, 2, '.', '')}}</td>
+         <td style="padding: 10px 5px;text-align: right;">{{number_format($total_efectivo, 2, '.', ',')}}</td>
          <td></td>
          <td></td>
          <td></td>

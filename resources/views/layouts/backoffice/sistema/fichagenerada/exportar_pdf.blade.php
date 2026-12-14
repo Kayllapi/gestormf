@@ -181,10 +181,10 @@
                     $html .= '
                           <tr>
                               <th style="border-top: 2px solid #000;text-align:right;" colspan="7">TOTAL</th>
-                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_valorcomercial, 2, '.', '').'</th>
-                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_descuento, 2, '.', '').'</th>
-                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_cobertura, 2, '.', '').'</th>
-                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_precio, 2, '.', '').'</th>
+                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_valorcomercial, 2, '.', ',').'</th>
+                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_descuento, 2, '.', ',').'</th>
+                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_cobertura, 2, '.', ',').'</th>
+                              <th style="border-top: 2px solid #000;text-align:right;">'.number_format($total_precio, 2, '.', ',').'</th>
                               <th style="border-top: 2px solid #000;" colspan="4"></th>
                           </tr>';
                 }

@@ -62,12 +62,12 @@
                         <td>{{$valuedetalle['clienteidentificacion']}} - {{$valuedetalle['cliente']}}</td>
                         <td style="text-align:center;">{{$valuedetalle['creditocodigo']}}</td>
                         <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fechadesembolso']) }}</td>
-                        <td style="text-align:right;">{{$valuedetalle['desembolso']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['desembolso']) }}</td>
                         <td style="text-align:right;">{{$valuedetalle['cancelado']}}</td>
                         <td style="text-align:right;">{{$valuedetalle['pendiente']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['interes']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['interes']) }}</td>
                         @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                        <td style="text-align:right;">{{$valuedetalle['interesdescontado']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['interesdescontado']) }}</td>
                         @endif
                         <td style="text-align:right;">{{$valuedetalle['pagar']}}</td>
                         <!--td style="text-align:right;">{{$valuedetalle['cancelado']}}</td>
@@ -77,16 +77,16 @@
                     @endforeach
                     <tr class="tabla_cabera">
                         <td style="text-align:right;" colspan="4">TOTAL</td>
-                        <td style="text-align:right;">{{$value['total_desembolso']}}</td>
-                        <td style="text-align:right;">{{$value['total_cancelado']}}</td>
-                        <td style="text-align:right;">{{$value['total_pendiente']}}</td>
-                        <td style="text-align:right;">{{$value['total_interes']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_desembolso']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_cancelado']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pendiente']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_interes']) }}</td>
                         @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                        <td style="text-align:right;">{{$value['total_interesdescontado']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_interesdescontado']) }}</td>
                         @endif
-                        <td style="text-align:right;">{{$value['total_pagar']}}</td>
-                        <!--td style="text-align:right;">{{$value['total_cancelado']}}</td>
-                        <td style="text-align:right;">{{$value['total_pendiente']}}</td-->
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pagar']) }}</td>
+                        <!--td style="text-align:right;">{{ formato_numero_visible($value['total_cancelado']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pendiente']) }}</td-->
                     </tr>
             </table>
             @endforeach
@@ -118,14 +118,14 @@
                         <td>{{$valuedetalle['clienteidentificacion']}} - {{$valuedetalle['cliente']}}</td>
                         <td style="text-align:center;">{{$valuedetalle['creditocodigo']}}</td>
                         <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fechadesembolso']) }}</td>
-                        <td style="text-align:right;">{{$valuedetalle['desembolso']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['desembolso']) }}</td>
                         <td style="text-align:right;">{{$valuedetalle['cancelado']}}</td>
                         <td style="text-align:right;">{{$valuedetalle['pendiente']}}</td>
                         @if(modulo($tienda->id,Auth::user()->id,'reportecredito_listarporasesor')['resultado']=='CORRECTO')
                         @else
-                        <td style="text-align:right;">{{$valuedetalle['interes']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['interes']) }}</td>
                         @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                        <td style="text-align:right;">{{$valuedetalle['interesdescontado']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['interesdescontado']) }}</td>
                         @endif
                         <td style="text-align:right;">{{$valuedetalle['pagar']}}</td>
                         @endif
@@ -134,16 +134,16 @@
                     @endforeach
                     <tr class="tabla_cabera">
                         <td style="text-align:right;" colspan="4">TOTAL</td>
-                        <td style="text-align:right;">{{$value['total_desembolso']}}</td>
-                        <td style="text-align:right;">{{$value['total_cancelado']}}</td>
-                        <td style="text-align:right;">{{$value['total_pendiente']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_desembolso']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_cancelado']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pendiente']) }}</td>
                         @if(modulo($tienda->id,Auth::user()->id,'reportecredito_listarporasesor')['resultado']=='CORRECTO')
                         @else
-                        <td style="text-align:right;">{{$value['total_interes']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_interes']) }}</td>
                         @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                        <td style="text-align:right;">{{$value['total_interesdescontado']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_interesdescontado']) }}</td>
                         @endif
-                        <td style="text-align:right;">{{$value['total_pagar']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pagar']) }}</td>
                         @endif
                     </tr>
             </table>
@@ -180,14 +180,14 @@
                         <td>{{$valuedetalle['clienteidentificacion']}} - {{$valuedetalle['cliente']}} <?php echo $valuedetalle['estadocobranza']; ?></td>
                         <td style="text-align:center;">{{$valuedetalle['creditocodigo']}}</td>
                         <td style="text-align:center;">{{ sistema_fecha_pdf($valuedetalle['fechadesembolso']) }}</td>
-                        <td style="text-align:right;">{{$valuedetalle['desembolso']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['desembolso']) }}</td>
                         <td style="text-align:right;">{{$valuedetalle['cancelado']}}</td>
                         <td style="text-align:right;">{{$valuedetalle['pendiente']}}</td>
                         @if(modulo($tienda->id,Auth::user()->id,'reportecredito_listarporasesor')['resultado']=='CORRECTO')
                         @else
-                        <td style="text-align:right;">{{$valuedetalle['interes']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['interes']) }}</td>
                         @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                        <td style="text-align:right;">{{$valuedetalle['interesdescontado']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['interesdescontado']) }}</td>
                         @endif
                         <td style="text-align:right;">{{$valuedetalle['pagar']}}</td>
                         @endif
@@ -196,16 +196,16 @@
                     @endforeach
                     <tr class="tabla_cabera">
                         <td style="text-align:right;" colspan="4">TOTAL</td>
-                        <td style="text-align:right;">{{$value['total_desembolso']}}</td>
-                        <td style="text-align:right;">{{$value['total_cancelado']}}</td>
-                        <td style="text-align:right;">{{$value['total_pendiente']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_desembolso']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_cancelado']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pendiente']) }}</td>
                         @if(modulo($tienda->id,Auth::user()->id,'reportecredito_listarporasesor')['resultado']=='CORRECTO')
                         @else
-                        <td style="text-align:right;">{{$value['total_interes']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_interes']) }}</td>
                         @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                        <td style="text-align:right;">{{$value['total_interesdescontado']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_interesdescontado']) }}</td>
                         @endif
-                        <td style="text-align:right;">{{$value['total_pagar']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total_pagar']) }}</td>
                         @endif
                     </tr>
             </table>
@@ -215,16 +215,16 @@
                 <table class="tabla">
                 <tr class="tabla_cabera">
                     <td style="text-align:right;" colspan="4">TOTAL</td>
-                    <td style="text-align:right;width:8%;">{{$totalfinal_desembolso}}</td>
-                    <td style="text-align:right;width:8%;">{{$totalfinal_cancelado}}</td>
-                    <td style="text-align:right;width:8%;">{{$totalfinal_pendiente}}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_desembolso) }}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_cancelado) }}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_pendiente) }}</td>
                     @if(modulo($tienda->id,Auth::user()->id,'reportecredito_listarporasesor')['resultado']=='CORRECTO')
                     @else
-                    <td style="text-align:right;width:8%;">{{$totalfinal_interes}}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_interes) }}</td>
                     @if(configuracion($tienda->id,'prestamo_estadodescuentointeres')['resultado']=='CORRECTO')
-                    <td style="text-align:right;width:8%;">{{$totalfinal_interesdescontado}}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_interesdescontado) }}</td>
                     @endif
-                    <td style="text-align:right;width:8%;">{{$totalfinal_pagar}}</td>
+                    <td style="text-align:right;width:8%;">{{ formato_numero_visible($totalfinal_pagar) }}</td>
                     @endif
                 </tr>
                 </table>

@@ -65,7 +65,7 @@
           <td>{{ $value->categorianombre }}</td>
           <td>{{ $value->marcanombre }}</td>
           <td>{{ $value->unidadmedida }}</td>
-          <td>{{ $value->precioalpublico }}</td>
+          <td>{{ formato_numero_visible($value->precioalpublico) }}</td>
           <td>{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
           <td>{{ $tiempo }}</td>
           <td>{{ date_format($alertavencimiento,"d/m/Y") }} ({{ $value->alertavencimiento>0?'-'.$value->alertavencimiento:$value->alertavencimiento }} días)</td>

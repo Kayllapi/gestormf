@@ -140,7 +140,7 @@
     $('#totalMalo').html(totalMalo);
     $('#totalRegular').html(totalRegular);
     $('#totalBueno').html(totalBueno);
-    $('#totalGeneral').html(totalGeneral.toFixed(2));
+    $('#totalGeneral').html(totalGeneral.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   }
   function selectRespuesta() {
     var data = [];

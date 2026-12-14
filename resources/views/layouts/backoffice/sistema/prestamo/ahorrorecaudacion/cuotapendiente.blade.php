@@ -19,10 +19,10 @@
         @foreach($cronograma['cuotas_pendientes'] as $value)
         <tr style="{{$value['tabla_colortr']}};">
             <td style="padding: 8px;text-align: right;width: 10px;">{{$value['tabla_numero']}}</td>
-            <td style="padding: 8px;text-align: center;">{{$value['tabla_fechaahorro']}}</td>
-            <td style="padding: 8px;text-align: right;">{{$value['tabla_cuota']}}</td>
-            <td style="padding: 8px;text-align: right;background-color: orange;color: white;">{{$value['tabla_interesganado']}}</td>
-            <td style="padding: 8px;text-align: right;">{{$value['tabla_total']}}</td>
+            <td style="padding: 8px;text-align: center;">{{ formato_numero_visible($value['tabla_fechaahorro']) }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value['tabla_cuota']) }}</td>
+            <td style="padding: 8px;text-align: right;background-color: orange;color: white;">{{ formato_numero_visible($value['tabla_interesganado']) }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value['tabla_total']) }}</td>
             <td style="padding: 8px;text-align: right;">{{$value['tabla_retirar']}}</td>
         </tr>
         @endforeach
@@ -30,10 +30,10 @@
         <tfoot style="background: #31353d; color: #fff;">
           <tr>
               <td style="padding: 8px;text-align: right;" colspan="2">TOTAL</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_cuota']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_interesganado']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_total']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_activa_retirar']}}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_cuota']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_interesganado']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_total']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_activa_retirar']) }}</td>
           </tr>
         </tfoot>
     </table>
@@ -62,15 +62,15 @@
         @foreach($cronograma['cuotas_pendientes'] as $value)
         <tr style="{{$value['tabla_colortr']}};" {{$value['tabla_class']}}>
             <td style="padding: 8px;text-align: right;width: 10px;">{{$value['tabla_numero']}}</td>
-            <td style="padding: 8px;text-align: right;width: 90px;">{{$value['tabla_fechaahorro']}}</td>
-            <td style="padding: 8px;text-align: right;">{{$value['tabla_cuota']}}</td>
+            <td style="padding: 8px;text-align: right;width: 90px;">{{ formato_numero_visible($value['tabla_fechaahorro']) }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value['tabla_cuota']) }}</td>
             <td style="padding: 8px;text-align: right;">{{$value['tabla_atraso']}} días</td>
             <td style="padding: 8px;text-align: right;">{{$value['tabla_mora']}}</td>
             <td style="padding: 8px;text-align: right;background-color: #ff1f43;color: white;">{{$value['tabla_moradescontado']}}</td>
             <td style="padding: 8px;text-align: right;background-color: #0ec529;color: white;">{{$value['tabla_moraapagar']}}</td>
-            <td style="padding: 8px;text-align: right;background-color: orange;color: white;">{{$value['tabla_cuotatotal']}}</td>
+            <td style="padding: 8px;text-align: right;background-color: orange;color: white;">{{ formato_numero_visible($value['tabla_cuotatotal']) }}</td>
             <td style="padding: 8px;text-align: right;">{{$value['tabla_acuenta']}}</td>
-            <td style="padding: 8px;text-align: right;">{{$value['tabla_cuotaapagar']}}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value['tabla_cuotaapagar']) }}</td>
         </tr>
         <?php $acuenta_anterior = $value['tabla_acuenta']; ?>
         @endforeach
@@ -78,14 +78,14 @@
         <tfoot style="background: #31353d; color: #fff;">
           <tr>
               <td style="padding: 8px;text-align: right;" colspan="2">TOTAL</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_cuota']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_atraso']}} días</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_mora']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_moradescontado']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_moraapagar']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_cuotapago']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_acuenta']}}</td>
-              <td style="padding: 8px;text-align: right;">{{$cronograma['total_pendiente_cuotaapagar']}}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_cuota']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_atraso']) }} días</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_mora']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_moradescontado']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_moraapagar']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_cuotapago']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_acuenta']) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($cronograma['total_pendiente_cuotaapagar']) }}</td>
           </tr>
         </tfoot>
     </table>

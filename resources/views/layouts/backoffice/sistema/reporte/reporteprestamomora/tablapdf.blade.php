@@ -36,7 +36,7 @@
                           ASESOR: {{$value['asesor']}}
                         </td>
                         <td style="text-align:center;">
-                          TOTAL DE DESEMBOLSOS: {{$value['desembolso']}}
+                          TOTAL DE DESEMBOLSOS: {{ formato_numero_visible($value['desembolso']) }}
                         </td>
                     </tr>
                 </table>
@@ -63,19 +63,19 @@
                         <td style="text-align:right;<?php echo $valuedetalle['mora_3']>0? 'background-color:'.configuracion($tienda->id,'sistema_color')['valor'].'40;':'' ?>">{{$valuedetalle['mora_3']}}</td>
                         <td style="text-align:right;<?php echo $valuedetalle['mora_4']>0? 'background-color:'.configuracion($tienda->id,'sistema_color')['valor'].'40;':'' ?>">{{$valuedetalle['mora_4']}}</td>
                         <td style="text-align:right;<?php echo $valuedetalle['mora_5']>0? 'background-color:'.configuracion($tienda->id,'sistema_color')['valor'].'40;':'' ?>">{{$valuedetalle['mora_5']}}</td>
-                        <td style="text-align:right;background-color:<?php echo configuracion($tienda->id,'sistema_color')['valor'] ?>90;">{{$valuedetalle['mora_total']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['deuda']}}</td>
+                        <td style="text-align:right;background-color:<?php echo configuracion($tienda->id,'sistema_color')['valor'] ?>90;">{{ formato_numero_visible($valuedetalle['mora_total']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['deuda']) }}</td>
                     </tr>
                     @endforeach
                     <tr class="tabla_cabera">
                         <td style="text-align:right;" colspan="3">TOTAL</td>
-                        <td style="text-align:right;">{{$value['moratotal_1']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_2']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_3']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_4']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_5']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_total']}}</td>
-                        <td style="text-align:right;">{{$value['deudatotal']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_1']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_2']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_3']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_4']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_5']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_total']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['deudatotal']) }}</td>
                     </tr>
                 </table>
                 <div class="espacio"></div>
@@ -88,7 +88,7 @@
                           ASESOR: {{$value['asesor']}}
                         </td>
                         <td style="text-align:center;">
-                          TOTAL DE DESEMBOLSOS: {{$value['desembolso']}}
+                          TOTAL DE DESEMBOLSOS: {{ formato_numero_visible($value['desembolso']) }}
                         </td>
                     </tr>
                 </table>
@@ -115,19 +115,19 @@
                         <td style="text-align:right;<?php echo $valuedetalle['mora_3']>0? 'background-color:'.configuracion($tienda->id,'sistema_color')['valor'].'40;':'' ?>">{{$valuedetalle['mora_3']}}</td>
                         <td style="text-align:right;<?php echo $valuedetalle['mora_4']>0? 'background-color:'.configuracion($tienda->id,'sistema_color')['valor'].'40;':'' ?>">{{$valuedetalle['mora_4']}}</td>
                         <td style="text-align:right;<?php echo $valuedetalle['mora_5']>0? 'background-color:'.configuracion($tienda->id,'sistema_color')['valor'].'40;':'' ?>">{{$valuedetalle['mora_5']}}</td>
-                        <td style="text-align:right;background-color:<?php echo configuracion($tienda->id,'sistema_color')['valor'] ?>90;">{{$valuedetalle['mora_total']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['deuda']}}</td>
+                        <td style="text-align:right;background-color:<?php echo configuracion($tienda->id,'sistema_color')['valor'] ?>90;">{{ formato_numero_visible($valuedetalle['mora_total']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['deuda']) }}</td>
                     </tr>
                     @endforeach
                     <tr class="tabla_cabera">
                         <td style="text-align:right;" colspan="3">TOTAL</td>
-                        <td style="text-align:right;">{{$value['moratotal_1']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_2']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_3']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_4']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_5']}}</td>
-                        <td style="text-align:right;">{{$value['moratotal_total']}}</td>
-                        <td style="text-align:right;">{{$value['deudatotal']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_1']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_2']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_3']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_4']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_5']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['moratotal_total']) }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['deudatotal']) }}</td>
                     </tr>
                 </table>
                 <div class="espacio"></div>

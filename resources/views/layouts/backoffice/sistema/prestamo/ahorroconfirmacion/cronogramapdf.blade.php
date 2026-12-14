@@ -22,7 +22,7 @@
                 <td class="tabla_informativa_descripcion" style="width:50%;">{{ $prestamoahorro->cliente_nombre }}</td>
                 <td class="tabla_informativa_subtitulo" style="width:14%;">CONFIRMADO</td>
                 <td class="tabla_informativa_punto" style="width:1%;">:</td>
-                <td class="tabla_informativa_descripcion" style="width:20%;">{{ $prestamoahorro->monedasimbolo }} {{ $prestamoahorro->monto }}</td>
+                <td class="tabla_informativa_descripcion" style="width:20%;">{{ $prestamoahorro->monedasimbolo }} {{ formato_numero_visible($prestamoahorro->monto) }}</td>
             </tr>
             <tr>
                 <td class="tabla_informativa_subtitulo">ASESOR</td>
@@ -71,14 +71,14 @@
                 <tr>
                     <td style="text-align:center;">{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                     <td style="text-align:center;">{{ date_format(date_create($value->fechaahorro),"d/m/Y") }}</td>
-                    <td style="text-align:right;">{{ $value->cuota }}</td>
-                    <td style="text-align:right;">{{ $value->interesganado }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->cuota) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->interesganado) }}</td>
                 </tr>
                 @endforeach
                 <tr class="tabla_resultado">
                     <td colspan="2" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$prestamoahorro->total_cuota}}</td>
-                    <td style="text-align:right;">{{$prestamoahorro->total_interesganado}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamoahorro->total_cuota) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamoahorro->total_interesganado) }}</td>
                 </tr>
         </table>
         <div class="espacio"></div>

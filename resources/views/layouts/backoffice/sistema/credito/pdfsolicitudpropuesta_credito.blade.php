@@ -277,7 +277,7 @@
               </tr>
               @endforeach --}}
               <tr>
-                <td style="text-align: right">S/. {{ $credito_cuantitativa_control_limites->total_financiado_deudor }}</td>
+                <td style="text-align: right">S/. {{ formato_numero_visible($credito_cuantitativa_control_limites->total_financiado_deudor) }}</td>
               </tr>
             </tbody>
           </table>
@@ -305,11 +305,11 @@
           <tbody>
             <tr>
               <td>Monto a Financiar (S/.):</td>
-              <td class="border-td campo_numero">{{ $credito->monto_solicitado }}</td>
+              <td class="border-td campo_numero">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
               <td>Días de Gracia:</td>
               <td class="border-td campo_numero">{{ $credito->dia_gracia }}</td>
               <td>Cuota de Pago</td>
-              <td class="border-td campo_numero">{{ $credito->cuota_pago }}</td>
+              <td class="border-td campo_numero">{{ formato_numero_visible($credito->cuota_pago) }}</td>
             </tr>
             <tr>
               <td>{{ $credito->modalidad_calculo == 'Interes Compuesto' ? 'TEM' : 'TNM' }}(%):</td>
@@ -341,9 +341,9 @@
               <tr sumar_garantia>
                 <td>{{ $value->nombretipogarantia }}</td>
                 <td>{{ $value->descripcion_garantia }}</td>
-                <td class="campo_numero">{{ $value->valor_mercado_garantia }}</td>
-                <td class="campo_numero">{{ $value->valor_comercial_garantia }}</td>
-                <td class="campo_numero">{{ $value->valor_realizacion_garantia }}</td>
+                <td class="campo_numero">{{ formato_numero_visible($value->valor_mercado_garantia) }}</td>
+                <td class="campo_numero">{{ formato_numero_visible($value->valor_comercial_garantia) }}</td>
+                <td class="campo_numero">{{ formato_numero_visible($value->valor_realizacion_garantia) }}</td>
               </tr>
             @empty
             <tr sumar_garantia>
@@ -406,9 +406,9 @@
                 <td>{{ $value->nombretipogarantia }}</td>
                 <td>{{ $value->descripcion_garantia }}</td>
 
-                <td class="campo_numero">{{ $value->valor_mercado_garantia }}</td>
-                <td class="campo_numero">{{ $value->valor_comercial_garantia }}</td>
-                <td class="campo_numero">{{ $value->valor_realizacion_garantia }}</td>
+                <td class="campo_numero">{{ formato_numero_visible($value->valor_mercado_garantia) }}</td>
+                <td class="campo_numero">{{ formato_numero_visible($value->valor_comercial_garantia) }}</td>
+                <td class="campo_numero">{{ formato_numero_visible($value->valor_realizacion_garantia) }}</td>
               </tr>
             @empty
             <tr sumar_garantia>
@@ -483,7 +483,7 @@
               <tr>
                 <td>Destino:</td>
                 <td style="width:200px" class="border-td" colspan="2">{{ $credito->tipo_destino_credito_nombre}}</td>
-                <td style="width:50px" class="border-td campo_numero">{{ $credito->monto_solicitado }}</td>
+                <td style="width:50px" class="border-td campo_numero">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
                 <td style="width:50px">Detalle:</td>
                 <td style="width:230px" class="border-td">
                   @if($credito->idevaluacion == 1)
@@ -537,20 +537,20 @@
                   <tr>
                       {{-- SOLO en la primera fila --}}
                       @if($index == 0)
-                          <td rowspan="{{ $total }}"></td>
-                          <td rowspan="{{ $total }}">Ampliación de deuda</td>
+                          <td rowspan="{{ formato_numero_visible($total) }}"></td>
+                          <td rowspan="{{ formato_numero_visible($total) }}">Ampliación de deuda</td>
                       @endif
                       {{-- Datos dinámicos --}}
                       <td style="width:250px" class="border-td">
                           C{{ str_pad($credito_det->cuenta, 8, "0", STR_PAD_LEFT) }} - {{$credito_det->nombreproductocredito}}
                       </td>
                       <td class="border-td campo_numero">
-                          {{ $value_det['monto_compra_deuda'] }}
+                          {{ formato_numero_visible($value_det['monto_compra_deuda']) }}
                       </td>
                       {{-- SOLO en la primera fila --}}
                       @if($index == 0)
-                          <td rowspan="{{ $total }}">Detalle:</td>
-                          <td rowspan="{{ $total }}" class="border-td">
+                          <td rowspan="{{ formato_numero_visible($total) }}">Detalle:</td>
+                          <td rowspan="{{ formato_numero_visible($total) }}" class="border-td">
                               {{ $credito_propuesta ? $credito_propuesta->detalle_monto_compra_deuda : '' }}
                           </td>
                       @endif
@@ -560,7 +560,7 @@
               <tr>
                 <td></td>
                 <td colspan="2">Neto a Entregar (S/)</td>
-                <td class="border-td campo_numero">{{ $credito_propuesta ? (number_format($credito->monto_solicitado - $credito_propuesta->monto_compra_deuda, 2, '.', '')) : '0.00' }}</td>
+                <td class="border-td campo_numero">{{ $credito_propuesta ? (number_format($credito->monto_solicitado - $credito_propuesta->monto_compra_deuda, 2, '.', ',')) : '0.00' }}</td>
                 <td colspan="2" rowspan="{{count($monto_compra_deuda_det)}}"></td>
               </tr>
             </tbody>
@@ -1025,9 +1025,9 @@
                     style="background-color: #e5e5e5 !important;
                       color: #000 !important;
                       border: 1px solid #000000;">
-                      <b>{{ $solvencia_cuota_total }}</b>
+                      <b>{{ formato_numero_visible($solvencia_cuota_total) }}</b>
                   </td>
-                  <td class="doble-subrayado">{{ $solvencia_cuota_total_res }}</td>
+                  <td class="doble-subrayado">{{ formato_numero_visible($solvencia_cuota_total_res) }}</td>
                   <td class="doble-subrayado"
                     style="background-color: #e5e5e5 !important;
                       color: #000 !important;
@@ -1106,9 +1106,9 @@
                 <tr>
                   <td>Endeudamiento Patrim. con propuesta</td>
                   <td>Veces</td>
-                  <td class="campo_numero">{{ $solvencia_endeudamiento_propuesta }}</td>
-                  <td><div class="cuadro-input">{{ $solvencia_endeudamiento_propuesta_res }}</div></td>
-                  <td colspan=2><div class="cuadro-input">{{ $solvencia_endeudamiento_propuesta_res_coment }}</div></td>
+                  <td class="campo_numero">{{ formato_numero_visible($solvencia_endeudamiento_propuesta) }}</td>
+                  <td><div class="cuadro-input">{{ formato_numero_visible($solvencia_endeudamiento_propuesta_res) }}</div></td>
+                  <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($solvencia_endeudamiento_propuesta_res_coment) }}</div></td>
                   <td><div class="cuadro-input">Usualmente &lt;1 (maximo considerado 0.85). Particularidad; en los giros de alta rotación ó servicios puede ser >1</div></td>
                 </tr>
                 @endif
@@ -1116,15 +1116,15 @@
                 <tr>
                   <td>Préstamo / capital de trabajo Neto</td>
                   <td>%</td>
-                  <td class="campo_numero">{{ $solvencia_capital_trabajo_neto }}</td>
-                  <td><div class="cuadro-input">{{ $solvencia_capital_trabajo_neto_res }}</div></td>
-                  <td colspan=2><div class="cuadro-input">{{ $solvencia_capital_trabajo_neto_res_coment }}</div></td>
+                  <td class="campo_numero">{{ formato_numero_visible($solvencia_capital_trabajo_neto) }}</td>
+                  <td><div class="cuadro-input">{{ formato_numero_visible($solvencia_capital_trabajo_neto_res) }}</div></td>
+                  <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($solvencia_capital_trabajo_neto_res_coment) }}</div></td>
                   <td><div class="cuadro-input">Usualmente:&lt;100% (maximo considerado 85%). Particularidad: en giros de alta rotación ó servicios puede ser >100% o (-)</div></td>
                 </tr>
                 <tr>
                   <td>Capital de trabajo</td>
                   <td>S/</td>
-                  <td class="campo_numero">{{ $solvencia_capital_trabajo }}</td>
+                  <td class="campo_numero">{{ formato_numero_visible($solvencia_capital_trabajo) }}</td>
                   <td></td>
                   <td colspan=2>{{ $credito_propuesta ? $credito_propuesta->solvencia_capital_trabajo_res_coment : '' }}</td>
                   <td><div class="cuadro-input">Giros de alta rotación ó servicios puede ser (-)</div></td>
@@ -1151,9 +1151,9 @@
                 <tr>
                   <td>Plazo promedio de pago proveedores</td>
                   <td>Días</td>
-                  <td class="campo_numero">{{ $gestion_promedio_pago }}</td>
-                  <td><div class="cuadro-input">{{ $gestion_promedio_pago_res }}</div></td>
-                  <td colspan=2><div class="cuadro-input">{{ $gestion_promedio_pago_res_coment }}</div></td>
+                  <td class="campo_numero">{{ formato_numero_visible($gestion_promedio_pago) }}</td>
+                  <td><div class="cuadro-input">{{ formato_numero_visible($gestion_promedio_pago_res) }}</div></td>
+                  <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($gestion_promedio_pago_res_coment) }}</div></td>
                   <td><div class="cuadro-input">CALCE: Plazo Prom.Cobranza &lt; Plazo Prom. Pago</div></td>
                 </tr>
                 @endif
@@ -1227,7 +1227,7 @@
                       border: 1px solid #000000;">
                       <b>{{ $res_solvencia_relacion_cuota_resumida }}</b>
                   </td>
-                  <td><span class="doble-subrayado">{{ $res_solvencia_relacion_cuota_res }}</span></td>
+                  <td><span class="doble-subrayado">{{ formato_numero_visible($res_solvencia_relacion_cuota_res) }}</span></td>
                   <td class="doble-subrayado"
                     style="background-color: #e5e5e5 !important;
                       color: #000 !important;
@@ -1244,18 +1244,18 @@
                 <tr>
                   <td>R. Cuota Mensual/Ingreso Mensual</td>
                   <td>%</td>
-                  <td class="campo_moneda">{{ $res_ratios_cuota_ingreso_mensual }}</td>
-                  <td><span class="">{{ $res_ratios_cuota_ingreso_mensual_res }}</span></td>
-                  <td colspan=2><div class="cuadro-input">{{ $res_ratios_cuota_ingreso_mensual_res_coment }}</div></td>
+                  <td class="campo_moneda">{{ formato_numero_visible($res_ratios_cuota_ingreso_mensual) }}</td>
+                  <td><span class="">{{ formato_numero_visible($res_ratios_cuota_ingreso_mensual_res) }}</span></td>
+                  <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($res_ratios_cuota_ingreso_mensual_res_coment) }}</div></td>
                   <td><div class="cuadro-input">Debe ser <= que {{ configuracion($tienda->id,'relacion_couta_ingreso')['valor'] }}%. Considerar N° de entidades para determinar</div></td>
                 </tr>
                 @if($res_ratios_venta_cuota_diaria > 0)
                   <tr>
                     <td>R. Cuota diaria/ Venta diaria</td>
                     <td>%</td>
-                    <td class="campo_moneda">{{ $res_ratios_venta_cuota_diaria }}</td>
-                    <td><span class="" style="{{$res_ratios_venta_cuota_diaria_style}}">{{ $res_ratios_venta_cuota_diaria_res }}</span></td>
-                    <td colspan=2><div class="cuadro-input">{{ $res_ratios_venta_cuota_diaria_res_coment }}</div></td>
+                    <td class="campo_moneda">{{ formato_numero_visible($res_ratios_venta_cuota_diaria) }}</td>
+                    <td><span class="" style="{{ formato_numero_visible($res_ratios_venta_cuota_diaria_style) }}">{{ formato_numero_visible($res_ratios_venta_cuota_diaria_res) }}</span></td>
+                    <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($res_ratios_venta_cuota_diaria_res_coment) }}</div></td>
                     <td><div class="cuadro-input">Debe ser <= que {{ configuracion($tienda->id,'relacion_cuota_venta')['valor'] }}%</div></td>
                   </tr>
                 @endif
@@ -1263,9 +1263,9 @@
                   <tr>
                     <td>R. Cuota Semanal/ Venta semanal </td>
                     <td>%</td>
-                    <td class="campo_moneda">{{ $res_ratios_venta_cuota_semanal }}</td>
-                    <td><span class="">{{ $res_ratios_venta_cuota_semanal_res }}</span></td>
-                    <td colspan=2><div class="cuadro-input">{{ $res_ratios_venta_cuota_semanal_res_coment }}</div></td>
+                    <td class="campo_moneda">{{ formato_numero_visible($res_ratios_venta_cuota_semanal) }}</td>
+                    <td><span class="">{{ formato_numero_visible($res_ratios_venta_cuota_semanal_res) }}</span></td>
+                    <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($res_ratios_venta_cuota_semanal_res_coment) }}</div></td>
                     <td><div class="cuadro-input">Debe ser <= que {{ configuracion($tienda->id,'relacion_cuota_venta')['valor'] }}%</div></td>
                   </tr>
                 @endif
@@ -1273,9 +1273,9 @@
                   <tr>
                     <td>R. Cuota Quincenal/ Vta. quincenal </td>
                     <td>%</td>
-                    <td class="campo_moneda">{{ $res_ratios_venta_cuota_quincenal }}</td>
-                    <td><span class="" style="{{$res_ratios_venta_cuota_quincenal_style}}">{{ $res_ratios_venta_cuota_quincenal_res }}</span></td>
-                    <td colspan=2><div class="cuadro-input">{{ $res_ratios_venta_cuota_quincenal_res_coment }}</div></td>
+                    <td class="campo_moneda">{{ formato_numero_visible($res_ratios_venta_cuota_quincenal) }}</td>
+                    <td><span class="" style="{{ formato_numero_visible($res_ratios_venta_cuota_quincenal_style) }}">{{ formato_numero_visible($res_ratios_venta_cuota_quincenal_res) }}</span></td>
+                    <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($res_ratios_venta_cuota_quincenal_res_coment) }}</div></td>
                     <td><div class="cuadro-input">Debe ser <= que {{ configuracion($tienda->id,'relacion_cuota_venta')['valor'] }}%</div></td>
                   </tr>
                 @endif
@@ -1283,9 +1283,9 @@
                   <tr>
                     <td>R. Cuota Mensual/Venta Mensual ( Frec. Mensual)</td>
                     <td>%</td>
-                    <td class="campo_moneda">{{ $res_ratios_venta_cuota_mensual }}</td>
-                    <td><span class="" style="{{$res_ratios_venta_cuota_mensual_style}}">{{ $res_ratios_venta_cuota_mensual_res }}</span></td>
-                    <td colspan=2><div class="cuadro-input">{{ $res_ratios_venta_cuota_mensual_res_coment }}</div></td>
+                    <td class="campo_moneda">{{ formato_numero_visible($res_ratios_venta_cuota_mensual) }}</td>
+                    <td><span class="" style="{{ formato_numero_visible($res_ratios_venta_cuota_mensual_style) }}">{{ formato_numero_visible($res_ratios_venta_cuota_mensual_res) }}</span></td>
+                    <td colspan=2><div class="cuadro-input">{{ formato_numero_visible($res_ratios_venta_cuota_mensual_res_coment) }}</div></td>
                     <td><div class="cuadro-input">Debe ser <= que {{ configuracion($tienda->id,'relacion_cuota_venta')['valor'] }}%. Considerar determinante el N° de entidades</div></td>
                   </tr>
                 @endif
@@ -1355,8 +1355,8 @@
               <tr>
                 <td class="doble-subrayado">Cuota total/excedente total</td>
                 <td class="doble-subrayado">%</td>
-                <td class="doble-subrayado">{{ $solvencia_cuota_total }}</td>
-                <td><span class="doble-subrayado">{{ $solvencia_cuota_total_res }}</span></td>
+                <td class="doble-subrayado">{{ formato_numero_visible($solvencia_cuota_total) }}</td>
+                <td><span class="doble-subrayado">{{ formato_numero_visible($solvencia_cuota_total_res) }}</span></td>
                 <td class="doble-subrayado"
                     style="background-color: #e5e5e5 !important;
                       color: #000 !important;

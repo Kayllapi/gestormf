@@ -110,8 +110,8 @@
 			<tr>
 				<td style="white-space: nowrap;text-align: center;">{{ $value->cantidad }}</td>
 				<td>{{ $value->productocodigo!=''?$value->productocodigo.': ':'' }}{{ $value->productonombre }}</td>
-				<td style="white-space: nowrap;text-align: right;">{{ $value->preciounitario }}</td>
-				<td style="white-space: nowrap;text-align: right;">{{ $subtotal }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($value->preciounitario) }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($subtotal) }}</td>
 			</tr>
 			@if($value->descuento>0)
 			<tr>
@@ -124,16 +124,16 @@
 			@endforeach
 			<tr>
 				<td colspan="3" style="border-left: 0px;border-bottom: : 0px;border-top: : 0px;white-space: nowrap;text-align: right;">Sub Total:</td>
-				<td style="white-space: nowrap;text-align: right;">{{ number_format($total, 2, '.', '') }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ number_format($total, 2, '.', ',') }}</td>
 			</tr>
 			<tr>
 				<td colspan="3" style="border-left: 0px;border-bottom: : 0px;border-top: : 0px;white-space: nowrap;text-align: right;">Descuento:</td>
-				<td style="white-space: nowrap;text-align: right;">{{ number_format($decuento, 2, '.', '') }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ number_format($decuento, 2, '.', ',') }}</td>
 			</tr>
 			<tr>
 				<td colspan="2" style="border: 0px;"></td>
 				<td style="border-left: 0px;border-bottom: : 0px;border-top: : 0px;white-space: nowrap;text-align: right;">Total:</td>
-				<td style="white-space: nowrap;text-align: right;">{{ number_format($total-$decuento, 2, '.', '') }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ number_format($total-$decuento, 2, '.', ',') }}</td>
 			</tr>
 		</tbody>
 	</table>

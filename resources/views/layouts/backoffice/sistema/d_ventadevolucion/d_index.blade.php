@@ -28,7 +28,7 @@
        @foreach($ventadevolucion as $value)
         <tr>
           <td>{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
-          <td>{{$value->total}}</td>
+          <td>{{ formato_numero_visible($value->total) }}</td>
           <td>{{$value->nombremoneda}}</td>
           <td>{{$value->fecharegistro}}</td>
           <td>{{$value->nombreresponsable}}</td>

@@ -35,7 +35,7 @@
               <tr>
                   <td class="tabla_informativa_subtitulo">DESEMBOLSO</td>
                   <td class="tabla_informativa_punto">:</td>
-                  <td class="tabla_informativa_descripcion">{{$prestamodesembolso->monto}}</td>
+                  <td class="tabla_informativa_descripcion">{{ formato_numero_visible($prestamodesembolso->monto) }}</td>
                   <td class="tabla_informativa_subtitulo" style="color:#c42626;">MORA</td>
                   <td class="tabla_informativa_punto" style="color:#c42626;">:</td>
                   <?php
@@ -120,8 +120,8 @@
               <tr>
                   <td style="text-align: center;">{{$value['tabla_numero']}}</td>
                   <td style="text-align: center;">{{ sistema_fecha_pdf($value['tabla_fechavencimiento']) }}</td>
-                  <td style="text-align: right;">{{number_format($totalapagar, 2, '.', '')}}</td>
-                  <td style="text-align: right;">{{$value['tabla_cuota']}}</td>
+                  <td style="text-align: right;">{{number_format($totalapagar, 2, '.', ',')}}</td>
+                  <td style="text-align: right;">{{ formato_numero_visible($value['tabla_cuota']) }}</td>
                   <td style="text-align: center;">{{$value['tabla_moraapagar']>0?$value['tabla_moraapagar']:''}}</td>
                   @if($s_prestamo_cobranzadetalle->codigo!=$codigocobranza)
                   <td style="text-align: right;" rowspan="{{$cant_prestamo_cobranzadetalle}}">
@@ -135,7 +135,7 @@
                               $monto = $valuedetalle->cronograma_pagado;
                           }
                     ?>
-                    {{$monto}}<br>
+                    {{ formato_numero_visible($monto) }}<br>
                     <?php $montototal = $montototal+$monto; ?>
                     @endforeach
                   </td>
@@ -156,8 +156,8 @@
               <tr>
                   <td style="text-align: center;">{{$value['tabla_numero']}}</td>
                   <td style="text-align: center;">{{ sistema_fecha_pdf($value['tabla_fechavencimiento']) }}</td>
-                  <td style="text-align: right;">{{number_format($totalapagar, 2, '.', '')}}</td>
-                  <td style="text-align: right;">{{$value['tabla_cuota']}}</td>
+                  <td style="text-align: right;">{{number_format($totalapagar, 2, '.', ',')}}</td>
+                  <td style="text-align: right;">{{ formato_numero_visible($value['tabla_cuota']) }}</td>
                   <td style="text-align: center;"></td>
                   <td></td>
                   <td></td>

@@ -24,9 +24,9 @@
     <tbody>
       @foreach($usuariosaldo as $value)
           <td>{{ $value->fecharegistro }}</td>
-          <td>{{ $value->usuariosaldoruc }}</td>
+          <td>{{ formato_numero_visible($value->usuariosaldoruc) }}</td>
           <td>{{ $value->usuariosaldoapellidos }},{{ $value->usuariosaldonombre }}</td>
-          <td>{{ $value->monto }}</td>
+          <td>{{ formato_numero_visible($value->monto) }}</td>
           <td>{{ $value->responsablenombre }}</td>
           <td>{{ $value->motivo }}</td>
           <td>{{ $value->fechaanulacion }}</td>

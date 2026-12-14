@@ -139,8 +139,8 @@ $cuentabancarias = DB::table('s_cuentabancaria')
             var formapago_montodeposito =  $('#formapago_montodeposito'+num).val()!=''?$('#formapago_montodeposito'+num).val():0;
             totaldeposito = totaldeposito+parseFloat(formapago_montodeposito);
         });
-        $('#totalmonto_deposito').html(totaldeposito.toFixed(2));
-        $('#totalmonto_efectivo').html(parseFloat(totalefectivo-totaldeposito).toFixed(2));
+        $('#totalmonto_deposito').html(totaldeposito.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        $('#totalmonto_efectivo').html(parseFloat(totalefectivo-totaldeposito).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     }
     function formapago_contado_seleccionar(){
         var data = [];

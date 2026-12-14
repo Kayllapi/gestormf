@@ -125,7 +125,7 @@
                 <td style="width:1px;">
                     <b>:</b>
                 </td>
-                <td>{{ $cvcompra->valorcompra }} SOLES</td>
+                <td>{{ formato_numero_visible($cvcompra->valorcompra) }} SOLES</td>
             </tr>
         </table>
         <div class="linea"></div>

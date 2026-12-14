@@ -41,10 +41,10 @@
               <td class="tabla_titulo" style="text-align:center;">FRECUENCIA DE PAGOS</td>
             </tr>
             <tr>
-              <td style="text-align:center;">{{$prestamocredito->monto}}</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamocredito->monto) }}</td>
               <td style="text-align:center;">{{$prestamocredito->tasa}}</td>
               <td style="text-align:center;">{{$prestamocredito->numerocuota}}</td>
-              <td style="text-align:center;">{{$prestamocredito->monedasimbolo}} {{$prestamocredito->cuota}}</td>
+              <td style="text-align:center;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($prestamocredito->cuota) }}</td>
               <td style="text-align:center;">{{$prestamocredito->frecuencia_nombre}}</td>
             </tr>
         </table>
@@ -89,11 +89,11 @@
                   <td style="text-align:center;">{{ $num }}</td>
                   <td style="text-align:left;">{{ $value->producto }}</td>
                   <td style="text-align:center;">{{ $value->cantidad }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciounitario }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal_semanal }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal_quincenal }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal_mensual }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciounitario) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal_semanal) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal_quincenal) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal_mensual) }}</td>
                 </tr>
                 <?php 
                 $total_preciounitario = $total_preciounitario+$value->preciounitario; 
@@ -106,11 +106,11 @@
                 @endforeach
                 <tr>
                   <td class="tabla_titulo" colspan="3" style="text-align:right;">TOTAL</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciounitario, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_diario, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_semanal, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_quincenal, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_mensual, 2, '.', '')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciounitario, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_diario, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_semanal, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_quincenal, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_mensual, 2, '.', ',')}}</td>
                 </tr>
             </table>
             @endif
@@ -143,11 +143,11 @@
                   <td style="text-align:center;">{{ $num }}</td>
                   <td style="text-align:left;">{{ $value->producto }}</td>
                   <td style="text-align:center;">{{ $value->cantidad }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciounitario }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal_semanal }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal_quincenal }}</td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->preciototal_mensual }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciounitario) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal_semanal) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal_quincenal) }}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->preciototal_mensual) }}</td>
                 </tr>
                 <?php 
                 $total_preciounitario = $total_preciounitario+$value->preciounitario; 
@@ -160,11 +160,11 @@
                 @endforeach
                 <tr>
                   <td class="tabla_titulo" colspan="3" style="text-align:right;">TOTAL</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciounitario, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_diario, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_semanal, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_quincenal, 2, '.', '')}}</td>
-                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_mensual, 2, '.', '')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciounitario, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_diario, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_semanal, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_quincenal, 2, '.', ',')}}</td>
+                  <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_preciototal_mensual, 2, '.', ',')}}</td>
                 </tr>
             </table>
             @endif
@@ -216,7 +216,7 @@
             <tr>
               <td style="text-align:center;">{{ $num }}</td>
               <td style="text-align:left;">{{ $value->concepto }}</td>
-              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->monto }}</td>
+              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
             </tr>
             <?php 
             $total_monto = $total_monto+$value->monto; 
@@ -225,7 +225,7 @@
             @endforeach
             <tr>
               <td class="tabla_titulo" colspan="2" style="text-align:right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', '')}}</td>
+              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', ',')}}</td>
             </tr>
         </table>
         @endif
@@ -247,8 +247,8 @@
             @foreach ($laboralegresopago as $value)
             <tr>
               <td style="text-align:center;">{{ $num }}</td>
-              <td style="text-align:left;">{{ $value->conceptoegresopago }}</td>
-              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->monto }}</td>
+              <td style="text-align:left;">{{ formato_numero_visible($value->conceptoegresopago) }}</td>
+              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
             </tr>
             <?php 
             $total_monto = $total_monto+$value->monto; 
@@ -257,7 +257,7 @@
             @endforeach
             <tr>
               <td class="tabla_titulo" colspan="2" style="text-align:right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', '')}}</td>
+              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', ',')}}</td>
             </tr>
         </table>
         @endif
@@ -280,7 +280,7 @@
             <tr>
               <td style="text-align:center;">{{ $num }}</td>
               <td style="text-align:left;">{{ $value->conceptootroingreso }}</td>
-              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->monto }}</td>
+              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
             </tr>
             <?php 
             $total_monto = $total_monto+$value->monto; 
@@ -289,7 +289,7 @@
             @endforeach
             <tr>
               <td class="tabla_titulo" colspan="2" style="text-align:right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', '')}}</td>
+              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', ',')}}</td>
             </tr>
         </table>
         @endif
@@ -312,7 +312,7 @@
             <tr>
               <td style="text-align:center;">{{ $num }}</td>
               <td style="text-align:left;">{{ $value->concepto }}</td>
-              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->monto }}</td>
+              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
             </tr>
             <?php 
             $total_monto = $total_monto+$value->monto; 
@@ -321,7 +321,7 @@
             @endforeach
             <tr>
               <td class="tabla_titulo" colspan="2" style="text-align:right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', '')}}</td>
+              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', ',')}}</td>
             </tr>
         </table>
         @endif
@@ -344,7 +344,7 @@
             <tr>
               <td style="text-align:center;">{{ $num }}</td>
               <td style="text-align:left;">{{ $value->conceptootrogasto }}</td>
-              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ $value->monto }}</td>
+              <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
             </tr>
             <?php 
             $total_monto = $total_monto+$value->monto; 
@@ -353,7 +353,7 @@
             @endforeach
             <tr>
               <td class="tabla_titulo" colspan="2" style="text-align:right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', '')}}</td>
+              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_monto, 2, '.', ',')}}</td>
             </tr>
         </table>
         @endif
@@ -419,13 +419,13 @@
                     </tr>
                     <tr>
                       <td class="tabla_titulo" style="text-align:right;width:60%;">MONTO SOLICITADO</td>
-                      <td style="text-align:right;width:40%;">{{$prestamocredito->monedasimbolo}} {{$prestamocredito->monto}}</td>
+                      <td style="text-align:right;width:40%;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($prestamocredito->monto) }}</td>
                     </tr>
                     <tr>
                       <td class="tabla_titulo" style="text-align:right;">INTERES</td>
                       <td style="text-align:right;">
                         {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                        {{$prestamocredito_resultado['prestamocredito']->total_interes}}
+                        {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_interes) }}
                       </td>
                     </tr>
                     @if($prestamocredito_resultado['prestamocredito']->total_segurodesgravamen>0)
@@ -433,7 +433,7 @@
                       <td class="tabla_titulo" style="text-align:right;">SEGURO DESGRAVAMEN</td>
                       <td style="text-align:right;">
                         {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                        {{$prestamocredito_resultado['prestamocredito']->total_segurodesgravamen}}
+                        {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_segurodesgravamen) }}
                       </td>
                     </tr>
                     @endif
@@ -442,13 +442,13 @@
                       <td class="tabla_titulo" style="text-align:right;">ABONO</td>
                       <td style="text-align:right;">
                         {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                        {{$prestamocredito_resultado['prestamocredito']->total_abono}}
+                        {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_abono) }}
                       </td>
                     </tr>
                     @endif
                     <tr>
                       <td class="tabla_titulo" style="text-align:right;">MONTO A PAGAR</td>
-                      <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{$prestamocredito->total_cuotafinal}}</td>
+                      <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($prestamocredito->total_cuotafinal) }}</td>
                     </tr>
                     <tr>
                       <td class="tabla_titulo" style="text-align:right;">Nº DE CUOTAS</td>
@@ -460,11 +460,11 @@
                     </tr>
                     <tr>
                       <td class="tabla_titulo" style="text-align:right;">CUOTA</td>
-                      <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{$prestamocredito->cuota}}</td>
+                      <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($prestamocredito->cuota) }}</td>
                     </tr>
                     <tr>
                       <td class="tabla_titulo" style="text-align:right;">CUOTA MENSUALIZADA</td>
-                      <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{$prestamocredito_resultado['cuotamensualizada']}}</td>
+                      <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($prestamocredito_resultado['cuotamensualizada']) }}</td>
                     </tr>
                     <tr>
                       <td style="border-width:0px;">&nbsp;</td>

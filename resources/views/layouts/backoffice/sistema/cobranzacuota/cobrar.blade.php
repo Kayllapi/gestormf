@@ -100,7 +100,7 @@
                   <table class="table table-sm table-bordered" style="margin-bottom:0;border-color: transparent !important;">
                       <tr>
                           <th style="text-align:left;"><b>Total de deuda inicial programada</b></th>
-                          <th style="text-align:right;">S/. {{ number_format($total_cancelacion_sin_descuento, 2, '.', '') }}</th>
+                          <th style="text-align:right;">S/. {{ number_format($total_cancelacion_sin_descuento, 2, '.', ',') }}</th>
                       </tr>
                       <tr id="fila_monto_abonar" style="display:none;">
                           <td style="text-align:left;"><b>Monto a Abonar</b></td>
@@ -108,11 +108,11 @@
                       </tr>
                       <tr>
                           <td style="text-align:left;"><b>Descuento (Interés + Carg. x Cust. G./Ot. + Ss. Recau.)</b></td>
-                          <td style="text-align:right;" id="td_descuento_pagoanticipado">S/. {{ number_format($total_cancelacion_descuento, 2, '.', '') }}</td>
+                          <td style="text-align:right;" id="td_descuento_pagoanticipado">S/. {{ number_format($total_cancelacion_descuento, 2, '.', ',') }}</td>
                       </tr>
                       <tr style="background-color: #efefef;">
                           <td style="text-align:left;" id="td_label_saldo_pagoanticipado"><b>Monto a cancelar</b></td>
-                          <td style="text-align:right;" id="td_saldo_pagoanticipado"><b>S/. {{ number_format($total_cancelacion_saldo, 2, '.', '') }}</b></td>
+                          <td style="text-align:right;" id="td_saldo_pagoanticipado"><b>S/. {{ number_format($total_cancelacion_saldo, 2, '.', ',') }}</b></td>
                       </tr>
                   </table>
                 </div>
@@ -237,15 +237,15 @@ input::selection {
 
   function pintar_tabla_caso12(montoIngresado){
       $('#fila_monto_abonar').css('display','table-row');
-      $('#td_monto_abonar').text('S/. '+montoIngresado.toFixed(2));
-      $('#td_descuento_pagoanticipado').text('S/. '+totalDescuentoCaso12.toFixed(2));
+      $('#td_monto_abonar').text('S/. '+montoIngresado.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#td_descuento_pagoanticipado').text('S/. '+totalDescuentoCaso12.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
       $('#td_label_saldo_pagoanticipado').html('<b>Saldo capital de deuda a reprogramar</b>');
       // Mismo saldo que calcula la previsualizacion real (Caso 1/2): mientras el AJAX de
       // show_descuento_pagoanticipado no responda todavia, se muestra "Calculando..." en vez de
       // estimar con una formula aparte (que no reproduce, p.ej., las cuotas extra que el Caso 1
       // puede eliminar por el ahorro de interes).
       if(montoSaldoNuevoCaso12 !== null){
-          $('#td_saldo_pagoanticipado').html('<b>S/. '+montoSaldoNuevoCaso12.toFixed(2)+'</b>');
+          $('#td_saldo_pagoanticipado').html('<b>S/. '+montoSaldoNuevoCaso12.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })+'</b>');
       }else{
           $('#td_saldo_pagoanticipado').html('<i>Calculando...</i>');
       }
@@ -259,14 +259,14 @@ input::selection {
           $('#alerta_monto_cancelacion').css('display','block');
       }else if(modalidad=='cancelacion_total'){
           $('#fila_monto_abonar').css('display','none');
-          $('#td_descuento_pagoanticipado').text('S/. '+totalDescuentoCancelacion.toFixed(2));
+          $('#td_descuento_pagoanticipado').text('S/. '+totalDescuentoCancelacion.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
           $('#td_label_saldo_pagoanticipado').html('<b>Monto a cancelar</b>');
-          $('#td_saldo_pagoanticipado').html('<b>S/. '+saldoTotalConDescuentoCancelacion.toFixed(2)+'</b>');
+          $('#td_saldo_pagoanticipado').html('<b>S/. '+saldoTotalConDescuentoCancelacion.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })+'</b>');
           $('#info_saldo_pagoanticipado').css('display','block');
           var montoIngresado = parseFloat($('#cobrar_total_recibido').val()) || 0;
           if(montoIngresado.toFixed(2) != saldoTotalConDescuentoCancelacion.toFixed(2)){
               var diferencia = montoIngresado > saldoTotalConDescuentoCancelacion ? 'MAYOR' : 'MENOR';
-              $('#alerta_monto_cancelacion .alert').text('Monto ingresado (S/. '+montoIngresado.toFixed(2)+') es '+diferencia+' a la cancelación (S/. '+saldoTotalConDescuentoCancelacion.toFixed(2)+').');
+              $('#alerta_monto_cancelacion .alert').text('Monto ingresado (S/. '+montoIngresado.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })+') es '+diferencia+' a la cancelación (S/. '+saldoTotalConDescuentoCancelacion.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })+').');
               $('#alerta_monto_cancelacion').css('display','block');
           }else{
               $('#alerta_monto_cancelacion').css('display','none');
@@ -277,7 +277,7 @@ input::selection {
           $('#info_saldo_pagoanticipado').css('display','block');
           actualizar_descuento_caso12(montoIngresado);
           if(montoIngresado >= saldoTotalConDescuentoCancelacion){
-              $('#alerta_monto_cancelacion .alert').text('El monto ingresado (S/. '+montoIngresado.toFixed(2)+') no puede ser igual ni mayor al monto de cancelación total (S/. '+saldoTotalConDescuentoCancelacion.toFixed(2)+'). Si desea cancelar el crédito completo, seleccione el caso 3 (Cancelación Total).');
+              $('#alerta_monto_cancelacion .alert').text('El monto ingresado (S/. '+montoIngresado.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })+') no puede ser igual ni mayor al monto de cancelación total (S/. '+saldoTotalConDescuentoCancelacion.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })+'). Si desea cancelar el crédito completo, seleccione el caso 3 (Cancelación Total).');
               $('#alerta_monto_cancelacion').css('display','block');
           }else{
               $('#alerta_monto_cancelacion').css('display','none');

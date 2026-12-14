@@ -174,9 +174,9 @@
           }
               $html .= '
                 <tr>
-                  <th style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;" colspan="11">RESUMEN: &nbsp;&nbsp;&nbsp; Total (S/.): '.number_format($total, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  Caja (S/.): '.number_format($total_caja, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                  Banco (S/.): '.number_format($total_banco, 2, '.', '').'</th>
+                  <th style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;" colspan="11">RESUMEN: &nbsp;&nbsp;&nbsp; Total (S/.): '.number_format($total, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  Caja (S/.): '.number_format($total_caja, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  Banco (S/.): '.number_format($total_banco, 2, '.', ',').'</th>
                 </tr>';
                 
             echo $html;

@@ -157,7 +157,7 @@
                                 <td>{{$value['tipo_garantia']}}</td>
                                 <td>{{$value['descripcion']}}</td>
                                 <td>{{$value['modelo']}}</td>
-                                <td style="text-align:right;">{{$value['valorcomercial']}}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($value['valorcomercial']) }}</td>
                                 <td>{{$value['accesorios']}}</td>
                                 <td style="text-align:right;">{{$value['cobertura']}}</td>
                                 <td>{{$value['color']}}</td>

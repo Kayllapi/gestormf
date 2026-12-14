@@ -101,7 +101,7 @@
                             <div class="post-opt">
                               <ul>
                                     @if($valueproducto->preciopormayor>0)
-                                    <!--li><i class="fa fa-tags"></i> <span style="text-decoration: line-through;">s/. {{ $valueproducto->preciopormayor }}</span></li-->
+                                    <!--li><i class="fa fa-tags"></i> <span style="text-decoration: line-through;">s/. {{ formato_numero_visible($valueproducto->preciopormayor) }}</span></li-->
                                     @endif
                                     <li><i class="fa fa-tags"></i> <a href="#">{{ $valueproducto->precioalpublico }}</a>  </li>
                                 </ul>

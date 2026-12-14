@@ -188,7 +188,7 @@
                           ORIGINAL
                       @endif
                   </td>
-                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{$value->valorestimado}}</td>
+                  <td style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->valorestimado) }}</td>
                   <?php $total_valor = $total_valor+$value->valorestimado;  ?>
                   <?php $num++; ?>
                 </tr>
@@ -206,7 +206,7 @@
               <td class="tabla_titulo" colspan="5" style="text-align:center;">PERSONAS QUE FIRMAN LA LETRA DE CAMBIO, PAGARE Y CONTRATO</td>
               <td class="tabla_titulo" style="text-align:center;">DNI</td>
               <td class="tabla_titulo" style="text-align:right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_valor, 2, '.', '')}}</td>
+              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->monedasimbolo}} {{number_format($total_valor, 2, '.', ',')}}</td>
             </tr>
             <tr>
               <td colspan="2" class="tabla_titulo">TITULAR</td>
@@ -272,9 +272,9 @@
               <td class="tabla_titulo" style="text-align:center;" colspan="2">CALIFICACIÓN</td>
             </tr>
             <tr>
-              <td style="text-align:center;">{{$prestamocredito->monto}}</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamocredito->monto) }}</td>
               <td style="text-align:center;">{{$prestamocredito->tasa}}</td>
-              <td style="text-align:center;">{{$prestamocredito->monedasimbolo}} {{$prestamocredito->cuota}}</td>
+              <td style="text-align:center;">{{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($prestamocredito->cuota) }}</td>
               <td style="text-align:center;">{{$prestamocredito->numerocuota}} CUOTAS</td>
               <td style="text-align:center;">{{$prestamocredito->frecuencia_nombre}}</td>
               <td style="text-align:center;">{{date_format(date_create($prestamocredito->fechainicio),"d/m/Y")}}</td>
@@ -325,9 +325,9 @@
               <td class="tabla_titulo" style="text-align:center;">FRECUENCIA</td>
             </tr>
             <tr>
-              <td style="text-align:center;">{{$prestamocredito->monto}}</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamocredito->monto) }}</td>
               <td style="text-align:center;">{{$prestamocredito->tasa}}</td>
-              <td style="text-align:center;">{{$prestamocredito->cuota}} CUOTAS</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamocredito->cuota) }} CUOTAS</td>
               <td style="text-align:center;">{{$prestamocredito->numerocuota}}</td>
               <td style="text-align:center;">{{date_format(date_create($prestamocredito->fechainicio),"d/m/Y")}}</td>
               <td style="text-align:center;">{{$prestamocredito->frecuencia_nombre}}</td>

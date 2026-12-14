@@ -141,9 +141,9 @@
                 <tr>
                   <td></td>
                   <td colspan="7" style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">TOTAL S/.</td>
-                  <td style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">'.number_format($total_desembolsado, 2, '.', '').'</td>
-                  <td style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">'.number_format($total_saldo, 2, '.', '').'</td>
-                  <td style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">'.number_format($total_deuda, 2, '.', '').'</td>
+                  <td style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">'.number_format($total_desembolsado, 2, '.', ',').'</td>
+                  <td style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">'.number_format($total_saldo, 2, '.', ',').'</td>
+                  <td style="border-bottom: 2px solid #000;border-top: 2px solid #000;text-align:right;">'.number_format($total_deuda, 2, '.', ',').'</td>
                   <td colspan="9" style="border-bottom: 2px solid #000;border-top: 2px solid #000;"></td>
                 </tr>';
             echo $html;

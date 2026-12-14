@@ -151,8 +151,8 @@
                       EN PROCESO
                       @endif
                     </td>
-                    <td style="text-align: right;">S/. {{ $value->monto_solicitado }}</td>
-                    <td style="text-align: right;">S/. {{ $cronograma['saldo_capital'] }}</td>
+                    <td style="text-align: right;">S/. {{ formato_numero_visible($value->monto_solicitado) }}</td>
+                    <td style="text-align: right;">S/. {{ formato_numero_visible($cronograma['saldo_capital']) }}</td>
                   </tr>
             <?php $i++ ?>
             @endforeach
@@ -225,8 +225,8 @@
                       EN PROCESO
                       @endif
                     </td>
-                    <td style="text-align: right;">S/. {{ $value->monto_solicitado }}</td>
-                    <td style="text-align: right;">S/. {{ $cronograma['saldo_capital'] }}</td>
+                    <td style="text-align: right;">S/. {{ formato_numero_visible($value->monto_solicitado) }}</td>
+                    <td style="text-align: right;">S/. {{ formato_numero_visible($cronograma['saldo_capital']) }}</td>
                   </tr>
             <?php $i++ ?>
             @endforeach

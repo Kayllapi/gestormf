@@ -28,7 +28,7 @@
             <td>{{ $value->nombrecategoria}}</td>
             <td>{{ $value->nombremarca}}</td>
             <td>{{ $value->nombreummedida}}</td>
-            <td>{{ $value->precioalpublico}}</td>
+            <td>{{ formato_numero_visible($value->precioalpublico) }}</td>
             <td>
             @if($value->s_idestado==1)
               <div class="td-badge"><span class="badge badge-pill badge-success"><i class="fa fa-check"></i> Activado</span></div>

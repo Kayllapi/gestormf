@@ -135,14 +135,14 @@
                 <tr>
                     <td style="padding: 8px;text-align: right;width: 10px;">{{$value->numero}}</td>
                     <td style="padding: 8px;text-align: right;width: 90px;">{{$value->fechavencimiento}}</td>
-                    <td style="padding: 8px;text-align: right;">{{$value->cuota}}</td>
+                    <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->cuota) }}</td>
                     <td style="padding: 8px;text-align: right;">{{$value->atraso}} días</td>
                     <td style="padding: 8px;text-align: right;">{{$value->mora}}</td>
                     <td style="padding: 8px;text-align: right;background-color: #ff1f43;color: white;">{{$value->moradescuento}}</td>
                     <td style="padding: 8px;text-align: right;background-color: #0ec529;color: white;">{{$value->moraapagar}}</td>
-                    <td style="padding: 8px;text-align: right;background-color: orange;color: white;">{{$value->cuotapago}}</td>
+                    <td style="padding: 8px;text-align: right;background-color: orange;color: white;">{{ formato_numero_visible($value->cuotapago) }}</td>
                     <td style="padding: 8px;text-align: right;">{{$value->acuenta}}</td>
-                    <td style="padding: 8px;text-align: right;">{{$value->cuotaapagar}}</td>
+                    <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->cuotaapagar) }}</td>
                 </tr>
                 <?php
                 $total_pendiente_cuota = $total_pendiente_cuota+$value->cuota;
@@ -159,14 +159,14 @@
                    <tfoot style="background: #31353d; color: #fff;">
                       <tr>
                           <td style="padding: 8px;text-align: right;" colspan="2">TOTAL</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_cuota, 2, '.', '')}}</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_atraso, 2, '.', '')}} días</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_mora, 2, '.', '')}}</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_moradescontado, 2, '.', '')}}</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_moraapagar, 2, '.', '')}}</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_cuotapago, 2, '.', '')}}</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_acuenta, 2, '.', '')}}</td>
-                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_cuotaapagar, 2, '.', '')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_cuota, 2, '.', ',')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_atraso, 2, '.', ',')}} días</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_mora, 2, '.', ',')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_moradescontado, 2, '.', ',')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_moraapagar, 2, '.', ',')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_cuotapago, 2, '.', ',')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_acuenta, 2, '.', ',')}}</td>
+                          <td style="padding: 8px;text-align: right;">{{number_format($total_pendiente_cuotaapagar, 2, '.', ',')}}</td>
                       </tr>
                    </tfoot>
                 </table>

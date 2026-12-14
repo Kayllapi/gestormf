@@ -337,8 +337,8 @@
                                 <td class="border-tr-left txt-center" width="70px">{{ $value->unidad }}</td>
                                 <td class="border-tr-left txt-center" width="70px">{{ $value->codigoproducto }}</td>
                                 <td class="border-tr-left">{{ strtoupper($value->descripcion) }}</td>
-                                <td class="border-tr-left txt-right" width="80px">{{ $value->montopreciounitario }}</td>
-                                <td class="border-tr-left border-tr-right txt-right" width="80px">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', '') }}</td>
+                                <td class="border-tr-left txt-right" width="80px">{{ formato_numero_visible($value->montopreciounitario) }}</td>
+                                <td class="border-tr-left border-tr-right txt-right" width="80px">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', ',') }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -351,17 +351,17 @@
                     <tr>
                         <th colspan="9" class="txt-right">SUBTOTAL</th>
                         <th width="20px" class="txt-right">S/.</th>
-                        <th class="txt-right">{{ $facturacionboletafactura->venta_valorventa }}</th>
+                        <th class="txt-right">{{ formato_numero_visible($facturacionboletafactura->venta_valorventa) }}</th>
                     </tr>
                     <tr>
                         <th colspan="9" class="txt-right">IGV 18.00 %</th>
                         <th width="20px" class="txt-right">S/.</th>
-                        <th class="txt-right">{{ $facturacionboletafactura->venta_totalimpuestos }}</th>
+                        <th class="txt-right">{{ formato_numero_visible($facturacionboletafactura->venta_totalimpuestos) }}</th>
                     </tr>
                     <tr>
                         <th colspan="9" class="txt-right">TOTAL</th>
                         <th width="20px" class="txt-right">S/.</th>
-                        <th class="txt-right">{{ $facturacionboletafactura->venta_montoimpuestoventa }}</th>
+                        <th class="txt-right">{{ formato_numero_visible($facturacionboletafactura->venta_montoimpuestoventa) }}</th>
                     </tr>
                 </table>
             </div>

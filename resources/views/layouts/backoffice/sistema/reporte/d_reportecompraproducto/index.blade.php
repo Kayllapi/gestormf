@@ -99,9 +99,9 @@
           <td>{{ str_pad($value->codigo, 13, "0", STR_PAD_LEFT) }} - {{ $value->nombreproducto}}</td>
            <td>{{ $value->nombreComprobante }}</td>
           <td>{{ str_pad($value->seriecorrelativo, 8, "0", STR_PAD_LEFT) }}</td>
-           <td>{{ $value->preciounitario }}</td>
+           <td>{{ formato_numero_visible($value->preciounitario) }}</td>
            <td>{{ $value->cantidad }}</td>
-           <td>{{ $value->preciototal }}</td>
+           <td>{{ formato_numero_visible($value->preciototal) }}</td>
            <td>{{ $value->nombreproveedor}}</td>
            <td>{{ date_format(date_create($value->fechacompra), 'd/m/Y h:i:s A') }}</td>
            <td>{{ $value->apellidosresponsable}},{{ $value->nombreresponsable}}</td>

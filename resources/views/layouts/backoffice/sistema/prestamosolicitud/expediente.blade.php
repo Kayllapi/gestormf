@@ -14,8 +14,8 @@
             <tr>
                 <td>
                   <b>Código:</b> {{$valuedetalle['creditocodigo']}}<br>
-                  <b>Desembolso:</b> {{$valuedetalle['creditodesembolso']}}<br>
-                  <b>Fecha:</b> {{$valuedetalle['creditofechadesembolso']}}<br>
+                  <b>Desembolso:</b> {{ formato_numero_visible($valuedetalle['creditodesembolso']) }}<br>
+                  <b>Fecha:</b> {{ formato_numero_visible($valuedetalle['creditofechadesembolso']) }}<br>
                 </td>
                 <td>
                   <a class="btn btn-warning" href="javascript:;" onclick="expedientedetalle_index({{$valuedetalle['idcredito']}})"><i class="fa fa-angle-right"></i> Mostrar</a>

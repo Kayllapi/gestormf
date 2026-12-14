@@ -124,16 +124,16 @@
                     <td style="text-align:left;">{{$value->clientenombre}}, {{$value->clienteapellidos}}</td>
                     <td style="text-align:left;">{{$value->clientedireccion}}</td>
                     <td style="text-align:left;">{{$value->clientenumerotelefono}}</td>
-                    <td>{{$value->monto}}</td>
-                    <td>{{$value->total_cuotafinal}}</td>
-                    <td>{{$value->cronograma_total_cancelada_cuotapago}}</td>
-                    <td>{{$value->cronograma_total_pendiente_cuotapago}}</td>
-                    <td>{{$value->cuota}}</td>
+                    <td>{{ formato_numero_visible($value->monto) }}</td>
+                    <td>{{ formato_numero_visible($value->total_cuotafinal) }}</td>
+                    <td>{{ formato_numero_visible($value->cronograma_total_cancelada_cuotapago) }}</td>
+                    <td>{{ formato_numero_visible($value->cronograma_total_pendiente_cuotapago) }}</td>
+                    <td>{{ formato_numero_visible($value->cuota) }}</td>
                     <td>
                       @if($value->cronograma_total_vencida_atraso>0)
                       {{$value->cronograma_total_vencida_atraso}}
                       @else
-                      {{$value->cronograma_total_restante_atraso}}
+                      {{ formato_numero_visible($value->cronograma_total_restante_atraso) }}
                       @endif
                     </td>
                     <td>{{$value->cronograma_total_vencida_cuota}}</td>
@@ -154,15 +154,15 @@
                 @endforeach
                 <tr>
                     <td style="border-bottom-color:#fff;border-left-color:#fff;" colspan="3">TOTAL</td>
-                    <td>{{number_format($desembolso, 2, '.', '')}}</td>
-                    <td>{{number_format($deudacapital, 2, '.', '')}}</td>
-                    <td>{{number_format($deudapagada, 2, '.', '')}}</td>
-                    <td>{{number_format($deudapendiente, 2, '.', '')}}</td>
-                    <td>{{number_format($cuotafija, 2, '.', '')}}</td>
+                    <td>{{number_format($desembolso, 2, '.', ',')}}</td>
+                    <td>{{number_format($deudacapital, 2, '.', ',')}}</td>
+                    <td>{{number_format($deudapagada, 2, '.', ',')}}</td>
+                    <td>{{number_format($deudapendiente, 2, '.', ',')}}</td>
+                    <td>{{number_format($cuotafija, 2, '.', ',')}}</td>
                     <td style="border-bottom-color:#fff;"></td>
-                    <td>{{number_format($cuota, 2, '.', '')}}</td>
-                    <td>{{number_format($mora, 2, '.', '')}}</td>
-                    <td>{{number_format($deuda, 2, '.', '')}}</td>
+                    <td>{{number_format($cuota, 2, '.', ',')}}</td>
+                    <td>{{number_format($mora, 2, '.', ',')}}</td>
+                    <td>{{number_format($deuda, 2, '.', ',')}}</td>
                     <td style="border-bottom-color:#fff;border-right-color:#fff;"></td>
                 </tr>
             </tbody>

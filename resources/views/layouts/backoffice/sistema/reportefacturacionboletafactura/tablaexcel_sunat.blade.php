@@ -88,9 +88,9 @@
              </td>
              <td <?php $style ?>>{{ $value->cliente_numerodocumento}}</td>
              <td <?php $style ?>>{{ $value->cliente_razonsocial}}</td>
-             <td <?php $style ?>>{{ $venta_valorventa}}</td>
-             <td <?php $style ?>>{{ $venta_totalimpuestos}}</td>
-             <td <?php $style ?>>{{ $venta_montoimpuestoventa}}</td>
+             <td <?php $style ?>>{{ formato_numero_visible($venta_valorventa) }}</td>
+             <td <?php $style ?>>{{ formato_numero_visible($venta_totalimpuestos) }}</td>
+             <td <?php $style ?>>{{ formato_numero_visible($venta_montoimpuestoventa) }}</td>
              <td <?php $style ?>>
               @if($value->comunicacionbaja_correlativo!='' && $value->venta_tipodocumento=='01')
                   Anulado (CB: {{$value->comunicacionbaja_correlativo}}) 
@@ -131,9 +131,9 @@
         <tr>
           <th></th>
           <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;text-align:right;" colspan="10">TOTAL</th>
-          <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;">{{number_format($total_venta_valorventa, 2, '.', '')}}</th>
-          <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;">{{number_format($total_venta_totalimpuestos, 2, '.', '')}}</th>
-          <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;">{{number_format($total_venta_montoimpuestoventa, 2, '.', '')}}</th>
+          <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;">{{number_format($total_venta_valorventa, 2, '.', ',')}}</th>
+          <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;">{{number_format($total_venta_totalimpuestos, 2, '.', ',')}}</th>
+          <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;">{{number_format($total_venta_montoimpuestoventa, 2, '.', ',')}}</th>
           <th style="border: 1px solid black; font-weight: 900; background-color: #31353d; color: #ffffff;"></th>
         </tr>
     </tbody>

@@ -170,9 +170,9 @@
                                 <td>{{$value->descripcion}}</td>
                                 <td>{{$value->garantias_serie_motor_partida}}</td>
                                 <td>{{$value->garantias_modelo_tipo}}</td>
-                                <td style="text-align:right;">{{$value->valor_comercial}}</td>
-                                <td style="text-align:right;">{{number_format($valor_comercial_descuento, 2, '.', '')}}</td>
-                                <td style="text-align:right;">{{$value->valor_realizacion}}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($value->valor_comercial) }}</td>
+                                <td style="text-align:right;">{{number_format($valor_comercial_descuento, 2, '.', ',')}}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($value->valor_realizacion) }}</td>
                                 <td style="text-align:right;">{{$value->precioliquidacion}}</td>
                                 <td>{{$value->garantias_accesorio_doc}}</td>
                                 <td>{{$value->garantias_color}}</td>
@@ -190,10 +190,10 @@
                 <tfoot>
                     <tr>
                         <th style="border-top: 2px solid #000;text-align:right;" colspan="7">TOTAL</th>
-                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_valorcomercial, 2, '.', '')}}</th>
-                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_descuento, 2, '.', '')}}</th>
-                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_cobertura, 2, '.', '')}}</th>
-                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_precio, 2, '.', '')}}</th>
+                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_valorcomercial, 2, '.', ',')}}</th>
+                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_descuento, 2, '.', ',')}}</th>
+                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_cobertura, 2, '.', ',')}}</th>
+                        <th style="border-top: 2px solid #000;text-align:right;">{{number_format($total_precio, 2, '.', ',')}}</th>
                         <th style="border-top: 2px solid #000;" colspan="4"></th>
                     </tr>
                 </tfoot>

@@ -149,11 +149,11 @@
                 <td colspan="5"><div style="border-top: 1px dashed #31353d;width:100%;"></div></td>
               </tr>
               <tr>
-                <td style="text-align: right;">{{number_format($capital, 2, '.', '')}}</td>
-                <td style="text-align: right;">{{number_format($interes, 2, '.', '')}}</td>
-                <td style="text-align: right;">{{number_format($cuota, 2, '.', '')}}</td>
-                <td style="text-align: right;">{{number_format($moraapagar, 2, '.', '')}}</td>
-                <td style="text-align: right;">{{number_format($total, 2, '.', '')}}</td>
+                <td style="text-align: right;">{{number_format($capital, 2, '.', ',')}}</td>
+                <td style="text-align: right;">{{number_format($interes, 2, '.', ',')}}</td>
+                <td style="text-align: right;">{{number_format($cuota, 2, '.', ',')}}</td>
+                <td style="text-align: right;">{{number_format($moraapagar, 2, '.', ',')}}</td>
+                <td style="text-align: right;">{{number_format($total, 2, '.', ',')}}</td>
               </tr>
               @endif
               <tr>
@@ -167,7 +167,7 @@
               @elseif($acuenta>0)
               <tr>
                 <td class="tabla_informativa_subtitulo" colspan="4" style="text-align: right;">A CUENTA (ANTERIOR) 2</td>
-                <td class="tabla_informativa_descripcion" style="text-align: right;width:40px;;">{{number_format($acuenta-$cobranza->cronograma_acuentaproxima, 2, '.', '')}}</td>
+                <td class="tabla_informativa_descripcion" style="text-align: right;width:40px;;">{{number_format($acuenta-$cobranza->cronograma_acuentaproxima, 2, '.', ',')}}</td>
               </tr>
               @endif
               <tr>
@@ -199,7 +199,7 @@
               <tr>
                 <td class="tabla_informativa_subtitulo">CUOTA</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $value->total }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($value->total) }}</td>
               </tr>
               @if($value->moradescuento>0)
               <tr>
@@ -241,7 +241,7 @@
               <!--tr>
                 <td class="tabla_informativa_subtitulo">TOTAL</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $value->cuotaapagar }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($value->cuotaapagar) }}</td>
               </tr-->
               @endif
               @endforeach
@@ -260,13 +260,13 @@
               <!--tr>
                 <td class="tabla_informativa_subtitulo">TOTAL CUOTAS</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $cobranza->cronograma_total }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($cobranza->cronograma_total) }}</td>
               </tr-->
               @if($cobranza->cronograma_total!=$cobranza->cronograma_totalredondeado)
               <tr>
                 <td class="tabla_informativa_subtitulo">TOTAL REDONDEADO</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $cobranza->cronograma_totalredondeado }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($cobranza->cronograma_totalredondeado) }}</td>
               </tr>
               @endif
               @if($cobranza->cronograma_totalredondeado+$cobranza->cronograma_abono>0)
@@ -289,13 +289,13 @@
               <tr>
                 <td class="tabla_informativa_subtitulo">DESC. INTERES (-)</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $cobranza->cronograma_interesdescuento }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($cobranza->cronograma_interesdescuento) }}</td>
               </tr>
               @endif
               <tr>
                 <td class="tabla_informativa_subtitulo">TOTAL A PAGAR</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ number_format($cobranza->cronograma_totalredondeado+$cobranza->cronograma_abono, 2, '.', '') }}</td>
+                <td class="tabla_informativa_descripcion">{{ number_format($cobranza->cronograma_totalredondeado+$cobranza->cronograma_abono, 2, '.', ',') }}</td>
               </tr>
               <tr>
                 <td colspan="3" style="text-align: center; height:10px;"><div style="border-top: 1px dashed #31353d;width:100%;"></div></td>
@@ -326,7 +326,7 @@
               <!--tr>
                 <td class="tabla_informativa_subtitulo">TOTAL PAGADO</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ number_format($cobranza->cronograma_pagado+$cobranza->cronograma_deposito, 2, '.', '') }}</td>
+                <td class="tabla_informativa_descripcion">{{ number_format($cobranza->cronograma_pagado+$cobranza->cronograma_deposito, 2, '.', ',') }}</td>
               </tr-->
               @endif
               <tr>

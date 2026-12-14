@@ -100,7 +100,7 @@
         <tr>
           <td>{{ str_pad($value->codigoventa, 8, "0", STR_PAD_LEFT) }}</td>
           <td>{{ str_pad($value->codigoimpresion, 8, "0", STR_PAD_LEFT) }}</td>
-          <td>{{ $value->total}}</td>
+          <td>{{ formato_numero_visible($value->total) }}</td>
           <td>{{ $value->nombremoneda}}</td>
           <td>{{ date_format(date_create($value->fechaconfirmacion),"d/m/Y h:i:s A")}}</td>
           <td>{{ $value->apellidosresponsable}},{{ $value->nombreresponsable}}</td>

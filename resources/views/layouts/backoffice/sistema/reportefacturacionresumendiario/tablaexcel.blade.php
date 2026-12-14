@@ -56,8 +56,8 @@
           <td>{{ $value->clientenumero }}</td>
           <td>{{ $value->cliente }}</td>
           <td>{{ $value->operacionesgravadas }}</td>
-          <td>{{ $value->montoigv }}</td>
-          <td>{{ $value->total }}</td>
+          <td>{{ formato_numero_visible($value->montoigv) }}</td>
+          <td>{{ formato_numero_visible($value->total) }}</td>
           <td>{{ $value->estado==1?'Adicionado':($value->estado==2?'Modificado':($value->estado==3?'Anulado':'---')) }}</td>
           <td>{{ $value->responsablenombre }}</td>
           <td>

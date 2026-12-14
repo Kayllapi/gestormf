@@ -238,24 +238,24 @@
               <tr>
                 <td style="" rowspan="2">CLIENTE</td>
                 <td style="">P.Natural</td>
-                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_cliente_natural, 2, '.', '') : '0.00' }}</td>
+                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_cliente_natural, 2, '.', ',') : '0.00' }}</td>
               </tr>
               <tr>
                 <td style="">P.Jurídica</td>
-                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_cliente_juridico, 2, '.', '') : '0.00' }}</td>
+                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_cliente_juridico, 2, '.', ',') : '0.00' }}</td>
               </tr>
               <tr>
                 <td style="" rowspan="2">PAREJA</td>
                 <td style="">P.Natural</td>
-                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_pareja_natural, 2, '.', '') : '0.00' }}</td>
+                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_pareja_natural, 2, '.', ',') : '0.00' }}</td>
               </tr>
               <tr>
                 <td style="">P.Jurídica</td>
-                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_pareja_juridico, 2, '.', '') : '0.00' }}</td>
+                <td class="campo_moneda">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->cantidad_pareja_juridico, 2, '.', ',') : '0.00' }}</td>
               </tr>
               <tr>
                 <td style="text-align: right;font-weight: bold;" colspan=2>TOTAL</td>
-                <td class="campo_moneda" style="font-weight: bold;">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->total_deuda, 2, '.', '') : '0.00' }}</td>
+                <td class="campo_moneda" style="font-weight: bold;">{{ $credito_evaluacion_resumida ? number_format($credito_evaluacion_resumida->total_deuda, 2, '.', ',') : '0.00' }}</td>
               </tr>
             </tbody>
           </table>
@@ -413,7 +413,7 @@
                 <tr>
                   <td numero>{{ $value->numero }}</td>
                   <td dia>{{ $value->dia }}</td>
-                  <td valor class="campo_moneda">{{ number_format($value->valor, 2, '.', '') }}</td>
+                  <td valor class="campo_moneda">{{ number_format($value->valor, 2, '.', ',') }}</td>
                 </tr>
               @endforeach
             @endif
@@ -437,7 +437,7 @@
                 @foreach($semanas as $value)
                   <tr>
                     <td semana>{{ $value->semana }}</td>
-                    <td valor class="campo_moneda">{{ number_format($value->valor, 2, '.', '') }}</td>
+                    <td valor class="campo_moneda">{{ number_format($value->valor, 2, '.', ',') }}</td>
                   </tr>
                 @endforeach
               @endif
@@ -688,17 +688,17 @@
               </td> 
               <td class="campo_moneda">{{ $credito->cuotas }}</td>
               <td>Cuota Fija</td>
-              <td class="campo_moneda">{{ $credito->monto_solicitado }}</td>
+              <td class="campo_moneda">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
               <td class="campo_moneda">{{ $credito->tasa_tem }} %</td>
-              <td class="campo_moneda">{{ $credito->cuota_comision }}</td>
-              <td class="campo_moneda">{{ $credito->cuota_cargo }}</td>
-              <td class="campo_moneda">{{ $credito->cuota_pago }}</td>
+              <td class="campo_moneda">{{ formato_numero_visible($credito->cuota_comision) }}</td>
+              <td class="campo_moneda">{{ formato_numero_visible($credito->cuota_cargo) }}</td>
+              <td class="campo_moneda">{{ formato_numero_visible($credito->cuota_pago) }}</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
               <td class="color_totales" colspan=9 align="right" style="font-weight: bold;">PAGO MES (S/.)</td>
-              <td class="color_totales campo_moneda" style="font-weight: bold;">{{ $credito->total_propuesta }}</td>
+              <td class="color_totales campo_moneda" style="font-weight: bold;">{{ formato_numero_visible($credito->total_propuesta) }}</td>
             </tr>
           </tfoot>
         </table>

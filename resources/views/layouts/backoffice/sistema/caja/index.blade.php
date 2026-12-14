@@ -34,14 +34,14 @@
           <td>{{$value->nombre}}</td>
           <?php $saldo = 0 ?>
           @if(configuracion($tienda->id,'sistema_moneda_usar')['valor']==1)
-          <td>{{ $saldo = efectivocaja($tienda->id,$value->id,1)['total'] }}</td>
+          <td>{{ formato_numero_visible($saldo = efectivocaja($tienda->id,$value->id,1)['total']) }}</td>
           @elseif(configuracion($tienda->id,'sistema_moneda_usar')['valor']==2)
-          <td>{{ $saldo = efectivocaja($tienda->id,$value->id,2)['total'] }}</td>
+          <td>{{ formato_numero_visible($saldo = efectivocaja($tienda->id,$value->id,2)['total']) }}</td>
           @elseif(configuracion($tienda->id,'sistema_moneda_usar')['valor']==3)
-          <td>{{ $saldo = efectivocaja($tienda->id,$value->id,1)['total'] }}</td>
+          <td>{{ formato_numero_visible($saldo = efectivocaja($tienda->id,$value->id,1)['total']) }}</td>
           <td>{{ $saldo = saldo.efectivocaja($tienda->id,$value->id,2)['total'] }}</td>
           @else
-          <td>{{ $saldo = efectivocaja($tienda->id,$value->id,1)['total'] }}</td>
+          <td>{{ formato_numero_visible($saldo = efectivocaja($tienda->id,$value->id,1)['total']) }}</td>
           @endif
           <td>
             <div class="header-user-menu menu-option" id="menu-opcion">

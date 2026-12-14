@@ -110,7 +110,7 @@
                     <b>:</b>
                 </td>
                 <td>
-                    {{ $pago_cuota }}
+                    {{ formato_numero_visible($pago_cuota) }}
                 </td>
             </tr>
           </table>  
@@ -124,7 +124,7 @@
                     <b>:</b>
                 </td>
                 <td>
-                    {{ $pago_diasatraso }}
+                    {{ formato_numero_visible($pago_diasatraso) }}
                 </td>
             </tr>
           </table>   
@@ -150,7 +150,7 @@
                     <b>S/.:</b>
                 </td>
                 <td width="60px" style="padding-top:5px;padding-bottom:5px;text-align:right;">
-                    {{ number_format($montos_cxc['recibido'], 2, '.', '') }}
+                    {{ number_format($montos_cxc['recibido'], 2, '.', ',') }}
                 </td>
             </tr>
             <tr>
@@ -180,10 +180,10 @@
                   @endif
                 </td>
                 <td width="60px" style="border-top: 0.8px dashed #000;padding-top:5px;padding-bottom:5px;text-align:right;">
-                    {{ number_format($t_cuotapagado, 2, '.', '') }}<br>
-                    {{ number_format($t_acuenta, 2, '.', '') }}<br>
-                    {{ number_format($t_penalidad+$t_tenencia+$t_compensatorio, 2, '.', '') }}<br>
-                    {{ number_format($montos_cxc['cxc'], 2, '.', '') }}<br>
+                    {{ number_format($t_cuotapagado, 2, '.', ',') }}<br>
+                    {{ number_format($t_acuenta, 2, '.', ',') }}<br>
+                    {{ number_format($t_penalidad+$t_tenencia+$t_compensatorio, 2, '.', ',') }}<br>
+                    {{ number_format($montos_cxc['cxc'], 2, '.', ',') }}<br>
                 </td>
             </tr>
             <tr>
@@ -194,7 +194,7 @@
                     <b>S/.:</b>
                 </td>
               <td style="border-bottom: 0.8px dashed #000;border-top: 0.8px dashed #000;padding-top:5px;padding-bottom:5px;text-align:right;">
-                    {{ number_format($montos_cxc['total'], 2, '.', '') }}
+                    {{ number_format($montos_cxc['total'], 2, '.', ',') }}
               </td>
             </tr>
             <tr>
@@ -205,7 +205,7 @@
                     <b>S/.:</b>
                 </td>
               <td style="padding-top:5px;padding-bottom:5px;text-align:right;">
-                {{ $credito_cobranzacuota->vuelto }}
+                {{ formato_numero_visible($credito_cobranzacuota->vuelto) }}
               </td>
             </tr>
           </table>     
@@ -223,7 +223,7 @@
                     <b>S/.:</b>
                 </td>
               <td width="60px" style="border-bottom: 0.5px solid #000;padding-top:5px;padding-bottom:5px;text-align:right;">
-                {{ $total_pendientepago }}
+                {{ formato_numero_visible($total_pendientepago) }}
               </td>
             </tr>
           </table> 

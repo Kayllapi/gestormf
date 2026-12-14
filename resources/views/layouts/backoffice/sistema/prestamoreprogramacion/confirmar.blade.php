@@ -12,7 +12,7 @@
           <label>Crédito del Cliente</label>
           <select id="idcliente" disabled>
               <option value="{{$s_prestamo_credito->id}}">
-                {{$s_prestamo_credito->estado}} / {{$s_prestamo_credito->codigo}} / {{$s_prestamo_credito->cliente_identificacion}} - {{$s_prestamo_credito->cliente_apellidos}}, {{$s_prestamo_credito->cliente_nombre}} / {{date_format(date_create($s_prestamo_credito->fechadesembolsado),"d-m-Y")}} / {{$s_prestamo_credito->monedasimbolo}} {{$s_prestamo_credito->monto}}</option>
+                {{$s_prestamo_credito->estado}} / {{$s_prestamo_credito->codigo}} / {{$s_prestamo_credito->cliente_identificacion}} - {{$s_prestamo_credito->cliente_apellidos}}, {{$s_prestamo_credito->cliente_nombre}} / {{date_format(date_create($s_prestamo_credito->fechadesembolsado),"d-m-Y")}} / {{$s_prestamo_credito->monedasimbolo}} {{ formato_numero_visible($s_prestamo_credito->monto) }}</option>
           </select>
       </div>
       <div id="cont-clientecredito"></div>

@@ -90,7 +90,7 @@
                     <td style="border-left:3px solid #31353d;padding-left:5px;">FECHA VCTO.</td>
                     <td>: {{$fechafin!=''?date_format(date_create($fechafin),"d/m/Y"):''}}</td>
                     <td style="width:70px;border-left:3px solid #31353d;padding-left:5px;">DEUDA TOTAL</td>
-                    <td style="width:120px;">: {{$montototal}}</td>
+                    <td style="width:120px;">: {{ formato_numero_visible($montototal) }}</td>
                 </tr>
         </table>
         <br>
@@ -115,22 +115,22 @@
                     <tr>
                         <td style="text-align:right;">{{$valuecuota['tabla_numero']}}</td>
                         <td style="text-align:right;">{{ sistema_fecha_pdf($valuecuota['tabla_fechavencimiento']) }}</td>
-                        <td style="text-align:right;">{{$valuecuota['tabla_cuota']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuecuota['tabla_cuota']) }}</td>
                         <td style="text-align:right;">{{$valuecuota['tabla_atraso']}} días</td>
                         <td style="text-align:right;">{{$valuecuota['tabla_mora']}}</td>
-                        <td style="text-align:right;">{{$valuecuota['tabla_cuotatotal']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuecuota['tabla_cuotatotal']) }}</td>
                         <td style="text-align:right;">{{$valuecuota['tabla_acuenta']}}</td>
-                        <td style="text-align:right;">{{$valuecuota['tabla_cuotaapagar']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuecuota['tabla_cuotaapagar']) }}</td>
                     </tr>
                 @endforeach
                 <tr class="tablacabecera2">
                     <td colspan="2" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$value['total_cuota']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total_cuota']) }}</td>
                     <td></td>
-                    <td style="text-align:right;">{{$value['total_mora']}}</td>
-                    <td style="text-align:right;">{{$value['total_total']}}</td>
-                    <td style="text-align:right;">{{$value['total_acuenta']}}</td>
-                    <td style="text-align:right;">{{$value['total_apagar']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total_mora']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total_total']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total_acuenta']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['total_apagar']) }}</td>
                 </tr>
             </table>
         @endforeach

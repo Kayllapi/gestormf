@@ -87,7 +87,7 @@ class CvasignacioncapitalController extends Controller
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
                               <td>{$value->credito_tipooperacionnombre}</td>
                               <td>{$value->credito_tipodestinonombre}</td>
-                              <td style='text-align: right;'>{$value->monto}</td>
+                              <td style='text-align: right;'>".number_format($value->monto, 2, '.', ',')."</td>
                               <td>{$cuenta}</td>
                               <td>{$numerooperacion}</td>
                               <td>{$value->descripcion}</td>
@@ -332,7 +332,7 @@ class CvasignacioncapitalController extends Controller
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
                               <td><span style='{$subrayado_sincolor}'>{$value->credito_tipooperacionnombre}</span></td>
                               <td>{$value->credito_tipodestinonombre}</td>
-                              <td style='text-align: right;{$style}'><span style='{$subrayado}'>{$signo}{$value->monto}</span></td>
+                              <td style='text-align: right;{$style}'><span style='{$subrayado}'>{$signo}".number_format($value->monto, 2, '.', ',')."</span></td>
                               <td>{$cuenta}</td>
                               <td style='width: 100px;'>{$btn_validar}</td>
                               <td>{$numerooperacion}</td>
@@ -355,7 +355,7 @@ class CvasignacioncapitalController extends Controller
               $html .= '
                 <tr style="bottom: 0;">
                   <td colspan="5" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Total (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_suma-$total_resta, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_suma-$total_resta, 2, '.', ',').'</td>
                   <td colspan="6" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
                 </tr>'; 
             return array(
@@ -395,7 +395,7 @@ class CvasignacioncapitalController extends Controller
                     //->where($where)
                     ->sum('cvasignacioncapital.monto');
                 
-                $monto = number_format($monto_suma-$monto_resta, 2, '.', '');  
+                $monto = number_format($monto_suma-$monto_resta, 2, '.', ',');
               
                 $html .= "<tr>
                               <td>{$value->nombreagencia}</td>

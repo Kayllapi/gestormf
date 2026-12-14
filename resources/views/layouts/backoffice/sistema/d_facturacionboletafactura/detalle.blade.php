@@ -65,8 +65,8 @@
                             <td>{{$value->productocodigo}}</td>
                             <td>{{$value->productonombre}}</td>
                             <td>{{$value->cantidad}}</td>
-                            <td>{{$value->montopreciounitario}}</td>
-                            <td>{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', '') }}</td>  
+                            <td>{{ formato_numero_visible($value->montopreciounitario) }}</td>
+                            <td>{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', ',') }}</td>
                         </tr>
                     @endforeach 
                 </tbody>

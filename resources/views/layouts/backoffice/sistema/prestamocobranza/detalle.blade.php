@@ -51,7 +51,7 @@
         </tr>
         <tr>
           <td style="font-weight: bold;">CUOTA (+)<div style="float:right">:</div></td>
-          <td>{{ $cobranza->monedasimbolo }} {{ $value->cuota }}</td>
+          <td>{{ $cobranza->monedasimbolo }} {{ formato_numero_visible($value->cuota) }}</td>
         </tr>
         @if($value->moradescuento>0)
         <tr>
@@ -76,7 +76,7 @@
         @if(count($cobranzadetalle)>1)
         <tr>
           <td style="font-weight: bold;">TOTAL <div style="float:right">:</div></td>
-          <td>{{ $cobranza->monedasimbolo }} {{ $value->cuotaapagar }}</td>
+          <td>{{ $cobranza->monedasimbolo }} {{ formato_numero_visible($value->cuotaapagar) }}</td>
         </tr>
         <tr>
           <td colspan="2" style="text-align: center; height:10px;height: 1px;background-color: #eeeeee;padding: 2px;"></td>
@@ -90,7 +90,7 @@
         @endif
         <tr style="background-color: #eeeeee;">
           <td style="text-align: right;font-weight: bold;">TOTAL A PAGAR<div style="float:right;width: 10px;">:</div></td>
-          <td>{{ $cobranza->monedasimbolo }} {{ $cobranza->cronograma_total }}</td>
+          <td>{{ $cobranza->monedasimbolo }} {{ formato_numero_visible($cobranza->cronograma_total) }}</td>
         </tr>
         @endif
         @if($cobranza->cronograma_acuentaanterior>0)
@@ -125,7 +125,7 @@
         @if($cobranza->cronograma_acuentatotal>0 && $cobranza->cronograma_acuentaanterior>0)
         <tr style="background-color: #eeeeee;">
           <td style="text-align: right;font-weight: bold;">TOTAL A CUENTA<div style="float:right;width: 10px;">:</div></td>
-          <td>{{ $cobranza->monedasimbolo }} {{ $cobranza->cronograma_acuentatotal }}</td>
+          <td>{{ $cobranza->monedasimbolo }} {{ formato_numero_visible($cobranza->cronograma_acuentatotal) }}</td>
         </tr>
         @endif
     </table>

@@ -92,8 +92,8 @@
             <td>{{ $value->productocodigo }}</td>
             <td>{{ $value->productonombre }}</td>
             <td>{{ $value->cantidad }}</td>
-            <td>{{ $value->preciounitario }}</td> 
-            <td>{{ number_format($value->cantidad*$value->preciounitario, 2, '.', '') }}</td>    
+            <td>{{ formato_numero_visible($value->preciounitario) }}</td>
+            <td>{{ number_format($value->cantidad*$value->preciounitario, 2, '.', ',') }}</td>
             <td>{{ $value->fechavencimiento }}</td>
             </tr>
           @endforeach

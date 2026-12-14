@@ -52,9 +52,9 @@
                             <td>{{ $value->correlativo }}</td>
                             <td>{{ $value->cliente_razonsocial }}</td>
                             <td>{{ $value->venta_tipomoneda }}</td>
-                            <td>{{ $value->venta_subtotal }}</td>
+                            <td>{{ formato_numero_visible($value->venta_subtotal) }}</td>
                             <td>{{ $value->venta_igv }}</td>
-                            <td>{{ $value->venta_montoimpuestoventa }}</td>
+                            <td>{{ formato_numero_visible($value->venta_montoimpuestoventa) }}</td>
                             <td>{{ $value->descripcionmotivobaja }}</td>
                             <td></td>
                          </tr>

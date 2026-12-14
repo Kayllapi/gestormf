@@ -85,8 +85,8 @@
               CLIENTE: {{ strtoupper($value->cliente) }}<br>
               SERIE-CORRELATIVO: {{ $value->serienumero }}<br>
               OP. GRAVADA: {{ $value->operacionesgravadas }}<br>
-              IGV: {{ $value->montoigv }}<br>
-              TOTAL: {{ $value->total }}<br>
+              IGV: {{ formato_numero_visible($value->montoigv) }}<br>
+              TOTAL: {{ formato_numero_visible($value->total) }}<br>
               ESTADO: {{ $value->estado==1?'ADICIONADO':($value->estado==2?'MODIFICADO':($value->estado==3?'ANULADO':'---')) }}<br>
             </td>
           </tr>

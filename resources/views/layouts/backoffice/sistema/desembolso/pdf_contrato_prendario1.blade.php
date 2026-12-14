@@ -158,8 +158,8 @@ Ambas partes y de forma separada, declaran tener la capacidad necesaria y la fac
     Hechas las declaraciones respectivas, ambas partes están de acuerdo en celebrar el presente contrato de CRÉDITO, 
     producto <b>{{ $credito->nombreproductocredito }}</b>, de conformidad con las siguientes cláusulas: 
 <br><br>
-    <b>I.</b> EL ACREEDOR otorga a EL/LOS PRESTATARIO(S), la suma de S/. {{ $credito->monto_solicitado }}, en condición de préstamo, 
-    con pago {{strtoupper($credito->forma_pago_credito_nombre)}} en {{$credito->cuotas}} cuota(s), debiéndose pagar un total de S/. {{ $credito->total_pagar }} al terminar el plazo, 
+    <b>I.</b> EL ACREEDOR otorga a EL/LOS PRESTATARIO(S), la suma de S/. {{ formato_numero_visible($credito->monto_solicitado) }}, en condición de préstamo,
+    con pago {{strtoupper($credito->forma_pago_credito_nombre)}} en {{$credito->cuotas}} cuota(s), debiéndose pagar un total de S/. {{ formato_numero_visible($credito->total_pagar) }} al terminar el plazo,
     que incluye capital más los intereses, servicios y otros, conforme lo informado y aceptación de estos por parte de 
     EL/LOS PRESTATARIO(S). La entrega del monto total del préstamo, hoja de resumen del mismo y el cronograma de pagos, 
     se realizan en el momento de firmado del presente contrato. 
@@ -256,7 +256,7 @@ Ambas partes y de forma separada, declaran tener la capacidad necesaria y la fac
     al suscribir el presente contrato, o en su defecto para la Ejecución de la Garantía conforme Ley N° 28677. En mi 
     condición de EL/LOS PRESTATARIO(S), declaro haber recibido la hoja de resumen del préstamo, cronograma de pagos y 
     la información respectiva sobre las políticas y condiciones del préstamo, aceptando los mismos y haber recibido 
-    el dinero a mi entera satisfacción siendo el monto de S/. {{ $credito->monto_solicitado }}. En fe a la verdad, se suscribe el presente 
+    el dinero a mi entera satisfacción siendo el monto de S/. {{ formato_numero_visible($credito->monto_solicitado) }}. En fe a la verdad, se suscribe el presente
     documento en la ciudad de {{ $ubigeo_tienda->distrito }}, a {{ $fecha_texto }}.
 </div>
 

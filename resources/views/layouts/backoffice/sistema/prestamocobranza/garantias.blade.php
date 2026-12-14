@@ -16,7 +16,7 @@
         <tr>
           <td>{{$value->producto}}</td>
           <td>{{$value->descripcion}}</td>
-          <td>{{$value->valorestimado}}</td>
+          <td>{{ formato_numero_visible($value->valorestimado) }}</td>
           <td>
             @if($value->idprestamo_documento==1)
                 SIN DOCUMENTOS

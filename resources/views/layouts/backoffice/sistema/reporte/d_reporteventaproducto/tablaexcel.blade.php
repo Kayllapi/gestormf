@@ -46,9 +46,9 @@
            <td>{{ str_pad($value->codigoventa, 8, "0", STR_PAD_LEFT) }}</td>
            <td>{{ str_pad($value->codigo, 13, "0", STR_PAD_LEFT) }} - {{ $value->nombreproducto}}</td>
            <td>{{ $value->nombreComprobante }}</td>
-           <td>{{ $value->preciounitario }}</td>
+           <td>{{ formato_numero_visible($value->preciounitario) }}</td>
            <td>{{ $value->cantidad }}</td>
-           <td>{{ $value->total }}</td>
+           <td>{{ formato_numero_visible($value->total) }}</td>
            <td>{{ $value->nombreunidadmedida}}</td>
            <td>{{ $value->apellidocliente}},{{ $value->nombrecliente}}</td>
            <td>{{ $value->tipoentreganombre }}</td>

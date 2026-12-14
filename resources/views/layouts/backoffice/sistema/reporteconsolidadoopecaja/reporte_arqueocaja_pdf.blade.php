@@ -155,32 +155,32 @@
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_1->denominacion}}</td>
                         <td style="width:33%;text-align: right;">{{$arqueocaja_denominacion_1->cantidad}}</td>
-                        <td style="width:33%;text-align:right;">S/. {{$arqueocaja_denominacion_1->total}}</td>
+                        <td style="width:33%;text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_1->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_2->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_2->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_2->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_2->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_3->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_3->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_3->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_3->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_4->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_4->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_4->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_4->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_5->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_5->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_5->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_5->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_6->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_6->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_6->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_6->total) }}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -203,27 +203,27 @@
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_7->denominacion}}</td>
                         <td style="width:33%;text-align: right;">{{$arqueocaja_denominacion_7->cantidad}}</td>
-                        <td style="width:33%;text-align:right;">S/. {{$arqueocaja_denominacion_7->total}}</td>
+                        <td style="width:33%;text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_7->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_8->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_8->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_8->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_8->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_9->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_9->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_9->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_9->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_10->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_10->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_10->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_10->total) }}</td>
                       </tr>
                       <tr>
                         <td style="text-align: right;">S/ {{$arqueocaja_denominacion_11->denominacion}}</td>
                         <td style="text-align: right;">{{$arqueocaja_denominacion_11->cantidad}}</td>
-                        <td style="text-align:right;">S/. {{$arqueocaja_denominacion_11->total}}</td>
+                        <td style="text-align:right;">S/. {{ formato_numero_visible($arqueocaja_denominacion_11->total) }}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -242,11 +242,11 @@
                       </tr>
                       <tr>
                         <td>II. Efectivo Físico en Caja al Arqueo (S/.)<b>:</b></td>
-                        <td>S/. {{$arqueocaja->total}}</td>
+                        <td>S/. {{ formato_numero_visible($arqueocaja->total) }}</td>
                       </tr>
                       <tr>
                         <td>III. Diferencia de Arqueo (S/.)<b>:</b></td>
-                        <td>S/. {{ number_format((float) $arqueocaja->total - (float) $efectivo_caja_corte, 2, '.', '') }}</td>
+                        <td>S/. {{ number_format((float) $arqueocaja->total - (float) $efectivo_caja_corte, 2, '.', ',') }}</td>
                       </tr>
                     </tbody>
                   </table>

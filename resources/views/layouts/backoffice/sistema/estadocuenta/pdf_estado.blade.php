@@ -157,7 +157,7 @@
               <td>C{{$value->cuenta}}</td>
               <td>{{$cp}}</td>
               <td>{{$value->nombreproductocredito}}</td>
-              <td style="text-align: right;">S/. {{$value->monto_solicitado}}</td>
+              <td style="text-align: right;">S/. {{ formato_numero_visible($value->monto_solicitado) }}</td>
               <td>{{date_format(date_create($value->fecha_desembolso),'d/m/Y h:i:s A')}}</td>
               <td>{{ strtoupper($value->forma_pago_credito_nombre) }}</td>
               <td style="text-align: right;">{{$value->cuotas}}</td>

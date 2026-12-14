@@ -27,7 +27,7 @@
         @foreach ($refinanciaciones as $value)
           <tr>
             <td>{{ $value->fecharegistro }}</td>
-            <td>{{ $value->monto }}</td>
+            <td>{{ formato_numero_visible($value->monto) }}</td>
             <td>{{ $value->numerocuota }}</td>
             <td>{{ $value->fechainicio }}</td>
             <td>{{ $value->frecuencia_nombre }}</td>

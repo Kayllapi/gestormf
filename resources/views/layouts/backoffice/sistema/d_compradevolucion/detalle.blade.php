@@ -45,8 +45,8 @@
                       <tr style="background-color: #008cea;color: #fff;height: 40px;">
                             <td>{{$value->concepto}}</td>
                             <td>{{$value->cantidad}}</td>
-                            <td>{{$value->preciounitario}}</td>
-                            <td>{{$value->preciototal}}</td>       
+                            <td>{{ formato_numero_visible($value->preciounitario) }}</td>
+                            <td>{{ formato_numero_visible($value->preciototal) }}</td>
                        </tr>
                        @endforeach 
                     </tbody>

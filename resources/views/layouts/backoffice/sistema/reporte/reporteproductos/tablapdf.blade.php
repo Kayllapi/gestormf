@@ -36,7 +36,7 @@
               <td width="60px" style="text-align:center;">{{ $value['categoria'] }}</td>
               <td width="80px" style="text-align:center;">{{ $value['marca'] }}</td>
               <td width="30px" style="text-align:center;">{{ $value['unidad_medida'] }}</td>
-              <td width="40px" style="text-align:right;">{{ $value['precio'] }}</td>
+              <td width="40px" style="text-align:right;">{{ formato_numero_visible($value['precio']) }}</td>
               <td width="40px" style="text-align:right;">{{ $value['estado'] }}</td>
           </tr>
           @endforeach

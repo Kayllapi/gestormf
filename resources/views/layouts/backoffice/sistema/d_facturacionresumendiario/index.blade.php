@@ -31,7 +31,7 @@
           <td>{{ str_pad($value->resumen_correlativo, 8, "0", STR_PAD_LEFT) }}</td>
           <td>{{ date_format(date_create($value->resumen_fecharesumen), 'd-m-Y h:i:s A') }}</td>
           <td>{{ $value->tipodocumento=='03'?'BOLETA':($value->tipodocumento=='07'?'NOTA DE CRÉDITO':'---') }} <br> {{ $value->serienumero }}</td>
-          <td>{{ $value->total }}</td>
+          <td>{{ formato_numero_visible($value->total) }}</td>
           <td>{{ $value->estado==1?'Adicionado':($value->estado==2?'Modificado':($value->estado==3?'Anulado':'---')) }}</td>
           <td>{{ $value->clientenumero }} - {{ $value->cliente }}</td>
           <td>{{ $value->emisor_ruc }} - {{ $value->emisor_razonsocial }}</td>

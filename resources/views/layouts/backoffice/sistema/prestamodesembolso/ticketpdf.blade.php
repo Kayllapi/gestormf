@@ -64,7 +64,7 @@
               <tr>
                   <td class="tabla_informativa_subtitulo">DESEMBOLSADO</td>
                   <td class="tabla_informativa_punto">:</td>
-                  <td class="tabla_informativa_descripcion">{{ $prestamodesembolso->monedasimbolo }} {{ $prestamodesembolso->monto }}</td>
+                  <td class="tabla_informativa_descripcion">{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
               </tr>
           </table>        
           <div class="espacio"></div>

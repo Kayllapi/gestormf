@@ -201,9 +201,9 @@
               $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="5" style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;">TOTAL S/.</td>
-                  <td style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_monto_solicitado, 2, '.', '').'</td>
+                  <td style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_monto_solicitado, 2, '.', ',').'</td>
                   <td style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;"></td>
-                  <td style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_saldo_pendientepago, 2, '.', '').'</td>
+                  <td style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;">'.number_format($total_saldo_pendientepago, 2, '.', ',').'</td>
                   <td colspan="14" style="border-bottom: 2px solid #000;text-align:right;font-weight: bold;"></td>
                 </tr>';
                 

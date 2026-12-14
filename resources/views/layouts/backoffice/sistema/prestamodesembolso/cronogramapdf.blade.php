@@ -30,7 +30,7 @@
                 <td class="tabla_informativa_descripcion">{{ $prestamodesembolso->facturacion_cliente_identificacion }}</td>
                 <td class="tabla_informativa_subtitulo">DESEMBOLSADO</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $prestamodesembolso->monedasimbolo }} {{ $prestamodesembolso->monto }}</td>
+                <td class="tabla_informativa_descripcion">{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
             </tr>
             <tr>
                 <td class="tabla_informativa_subtitulo">ASESOR</td>
@@ -83,8 +83,8 @@
                 <tr>
                     <td style="text-align:center;">{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                     <td style="text-align:center;">{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
-                    <td style="text-align:right;">{{ $value->amortizacion }}</td>
-                    <td style="text-align:right;">{{ $value->interes }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->amortizacion) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->interes) }}</td>
                     @if($prestamodesembolso->total_segurodesgravamen>0)
                     <td style="text-align:right;">{{ $value->seguro }}</td>
                     @endif
@@ -92,32 +92,32 @@
                     <td style="text-align:right;">{{ $value->gastoadministrativo }}</td>
                     @endif
                     @if($prestamodesembolso->total_acumulado>0)
-                    <td style="text-align:right;">{{ $value->cuotanormal }} ({{ $value->acumulado }})</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->cuotanormal) }} ({{ $value->acumulado }})</td>
                     @endif
-                    <td style="text-align:right;">{{ $value->total }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->total) }}</td>
                     @if($prestamodesembolso->total_abono>0)
                     <td style="text-align:right;">{{ $value->abono }}</td>
-                    <td style="text-align:right;">{{ $value->totalfinal }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value->totalfinal) }}</td>
                     @endif
                 </tr>
                 @endforeach
                 <tr class="tabla_resultado">
                     <td colspan="2" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$prestamodesembolso->total_amortizacion}}</td>
-                    <td style="text-align:right;">{{$prestamodesembolso->total_interes}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_amortizacion) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_interes) }}</td>
                     @if($prestamodesembolso->total_segurodesgravamen>0)
-                    <td style="text-align:right;">{{$prestamodesembolso->total_segurodesgravamen}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_segurodesgravamen) }}</td>
                     @endif
                     @if($prestamodesembolso->total_gastoadministrativo>0)
-                    <td style="text-align:right;">{{$prestamodesembolso->total_gastoadministrativo}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_gastoadministrativo) }}</td>
                     @endif
                     @if($prestamodesembolso->total_acumulado>0)
-                    <td style="text-align:right;">{{$prestamodesembolso->total_cuotanormal}} ({{$prestamodesembolso->total_acumulado}})</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_cuotanormal) }} ({{ formato_numero_visible($prestamodesembolso->total_acumulado) }})</td>
                     @endif
-                    <td style="text-align:right;">{{$prestamodesembolso->total_cuotafinal}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_cuotafinal) }}</td>
                     @if($prestamodesembolso->total_abono>0)
-                    <td style="text-align:right;">{{$prestamodesembolso->total_abono}}</td>
-                    <td style="text-align:right;">{{$prestamodesembolso->total_cuotafinaltotal}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_abono) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($prestamodesembolso->total_cuotafinaltotal) }}</td>
                     @endif
                 </tr>
         </table>

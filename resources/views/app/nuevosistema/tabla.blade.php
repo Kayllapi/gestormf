@@ -309,6 +309,15 @@ $name_table = generateRandomString();
                       @elseif($value['type']=='money')
                       { 
                           data: "{{$value['data']}}",
+                          render: function (data, type, full, meta) {
+                              if (data === null || data === '') {
+                                  return '';
+                              }
+                              var monto = Number(data);
+                              return Number.isFinite(monto)
+                                  ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(monto)
+                                  : data;
+                          },
                           className: 'table-type-money',
                       },
                       @elseif($value['type']=='select')

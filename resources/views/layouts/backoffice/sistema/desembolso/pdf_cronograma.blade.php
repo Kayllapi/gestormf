@@ -123,7 +123,7 @@
           <hr>
           <table style="width:100%;">
             <tr>
-              <td width="100px"><b>MONTO DE PRESTAMO:</b> {{ $credito->monto_solicitado }}</td>
+              <td width="100px"><b>MONTO DE PRESTAMO:</b> {{ formato_numero_visible($credito->monto_solicitado) }}</td>
               <td width="100px"><b>MONEDA:</b> SOLES</td>
               <td width="100px"><b>FECHA DE DESEMBOLSO:</b> {{ date_format(date_create($credito->fecha_desembolso),'d/m/Y') }}</td>
             </tr>
@@ -158,13 +158,13 @@
             <tr>
               <td>{{$value->numerocuota}}</td>
               <td>{{ sistema_fecha_pdf($value->fechapago) }}</td>
-              <td style="text-align: right;">{{$value->capital}}</td>
-              <td style="text-align: right;">{{$value->amortizacion}}</td>
-              <td style="text-align: right;">{{$value->interes}}</td>
-              <td style="text-align: right;">{{$value->cargo}}</td>
-              <td style="text-align: right;">{{$value->cuotapagar}}</td>
-              <td style="text-align: right;">{{$value->comision}}</td>
-              <td style="text-align: right;">{{$value->cuota_real}}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->capital) }}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->amortizacion) }}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->interes) }}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->cargo) }}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->cuotapagar) }}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->comision) }}</td>
+              <td style="text-align: right;">{{ formato_numero_visible($value->cuota_real) }}</td>
             </tr>
             <?php
             $total_amortizacion = $total_amortizacion+$value->amortizacion;
@@ -177,12 +177,12 @@
             @endforeach
             <tr>
               <td style="border-top: 2px solid #000;" colspan="3" align="center">*****TOTALES*****</td>
-              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_amortizacion, 2, '.', '')}}</td>
-              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_interes, 2, '.', '')}}</td>
-              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_cargo, 2, '.', '')}}</td>
-              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_cuota, 2, '.', '')}}</td>
-              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_comision, 2, '.', '')}}</td>
-              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_total, 2, '.', '')}}</td>
+              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_amortizacion, 2, '.', ',')}}</td>
+              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_interes, 2, '.', ',')}}</td>
+              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_cargo, 2, '.', ',')}}</td>
+              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_cuota, 2, '.', ',')}}</td>
+              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_comision, 2, '.', ',')}}</td>
+              <td style="border-top: 2px solid #000;text-align: right;">{{number_format($total_total, 2, '.', ',')}}</td>
             </tr>
           </table>
       <div class="row" style="margin-top: -5px;">

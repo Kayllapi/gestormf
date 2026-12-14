@@ -237,7 +237,7 @@
         <table>
           <tr>
             <td>Monto Aprobado S/.:</td>
-            <td class="border-td campo_moneda" style="background-color:#F9F3B5; width:60px;">{{ $credito->monto_solicitado }}</td>
+            <td class="border-td campo_moneda" style="background-color:#F9F3B5; width:60px;">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           </tr>
           <tr>
             <td>Tasa efectiva mensual %:</td>
@@ -245,7 +245,7 @@
           </tr>
           <tr>
             <td>Cuota S/.:</td>
-            <td class="border-td campo_moneda">{{ $credito->cuota_pago }}</td>
+            <td class="border-td campo_moneda">{{ formato_numero_visible($credito->cuota_pago) }}</td>
           </tr>
           <tr>  
             <td>Tipo de cambio %:</td>
@@ -275,9 +275,9 @@
               <tr sumar_garantia>
                 <td style="font-size:10px;">{{ $value->garantias_noprendarias_tipo_garantia_noprendaria }}</td>
                 <td style="font-size:10px;">{{ $value->descripcion }}</td>
-                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ $value->valor_mercado }}</td>
-                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ $value->valor_comercial }}</td>
-                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ $value->valor_realizacion }}</td>
+                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ formato_numero_visible($value->valor_mercado) }}</td>
+                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ formato_numero_visible($value->valor_comercial) }}</td>
+                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ formato_numero_visible($value->valor_realizacion) }}</td>
               </tr>
             @empty
             <tr sumar_garantia>
@@ -340,9 +340,9 @@
               <tr >
                 <td style="font-size:10px;">{{ $value->garantias_noprendarias_tipo_garantia_noprendaria }}</td>
                 <td style="font-size:10px;">{{ $value->descripcion }}</td>
-                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ $value->valor_mercado }}</td>
-                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ $value->valor_comercial }}</td>
-                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ $value->valor_realizacion }}</td>
+                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ formato_numero_visible($value->valor_mercado) }}</td>
+                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ formato_numero_visible($value->valor_comercial) }}</td>
+                <td style="font-size:10px;" class="campo_numero campo_moneda">{{ formato_numero_visible($value->valor_realizacion) }}</td>
               </tr>
             @empty
             <tr sumar_garantia>

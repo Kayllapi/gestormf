@@ -243,12 +243,12 @@
                                    onclick="seleccionar_producto(
                                                                  {{$valueproducto->id}},
                                                                  '{{$valueproducto->nombre}}',
-                                                                 '{{$valueproducto->precioalpublico}}',
+                                                                 '{{ formato_numero_visible($valueproducto->precioalpublico) }}',
                                                                  )">
                                     <div class="statistic-item gradient-bg fl-wrap" style="background: -webkit-linear-gradient(top, #2c3b5a, #008cea);padding: 20px 10px;">
                                         <i class="fa fa-utensils"></i>
                                         <div class="statistic-item-numder" style="font-size: 16px;text-align: center;">{{$valueproducto->nombre}}</div>
-                                        <h5 style="text-align: center;">S/. {{$valueproducto->precioalpublico}}</h5>
+                                        <h5 style="text-align: center;">S/. {{ formato_numero_visible($valueproducto->precioalpublico) }}</h5>
                                     </div>
                                   </a>
                                 @endforeach

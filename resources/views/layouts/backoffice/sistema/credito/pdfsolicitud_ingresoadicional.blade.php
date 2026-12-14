@@ -574,10 +574,10 @@
                 <td>{{ $value->producto }}</td>
                 <td>{{ $value->unidadmedida }}</td>
                 <td class="campo_moneda">{{ $value->cantidad }}</td>
-                <td class="campo_moneda">{{ $value->precioventa }}</td>
-                <td class="campo_moneda">{{ $value->preciocompra }}</td>
-                <td class="campo_moneda">{{ $value->subtotalventa }}</td>
-                <td class="campo_moneda">{{ $value->subtotalcompra }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->precioventa) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->preciocompra) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->subtotalventa) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->subtotalcompra) }}</td>
                 <td class="campo_moneda">{{ $value->margen }} %</td>
              </tr>
             @endforeach
@@ -585,8 +585,8 @@
           <tfoot>
             <tr>
               <td colspan=5 align="right" style="font-weight: bold;">TOTAL (S/.)</td>
-              <td class="campo_moneda" style="font-weight: bold;">{{ $credito_cuantitativa_ingreso_adicional ? $credito_cuantitativa_ingreso_adicional->total_venta : '0.00' }}</td>
-              <td class="campo_moneda" style="font-weight: bold;">{{ $credito_cuantitativa_ingreso_adicional ? $credito_cuantitativa_ingreso_adicional->total_compra : '0.00' }}</td>
+              <td class="campo_moneda" style="font-weight: bold;">{{ formato_numero_visible($credito_cuantitativa_ingreso_adicional ? $credito_cuantitativa_ingreso_adicional->total_venta : '0.00') }}</td>
+              <td class="campo_moneda" style="font-weight: bold;">{{ formato_numero_visible($credito_cuantitativa_ingreso_adicional ? $credito_cuantitativa_ingreso_adicional->total_compra : '0.00') }}</td>
               <td></td>
             </tr>
             <tr>
@@ -625,7 +625,7 @@
                 <tr>
                   <td>{{ $value->numero }}</td>
                   <td>{{ $value->dia }}</td>
-                  <td class="campo_moneda">{{ $value->valor }}</td>
+                  <td class="campo_moneda">{{ formato_numero_visible($value->valor) }}</td>
                 </tr>
               @endforeach
             @endif
@@ -704,8 +704,8 @@
               <tr>
                 <td>{{ $items->producto }}</td>
                 <td class="campo_moneda">{{ $items->cantidad }}</td>
-                <td class="campo_moneda">{{ $items->costo }}</td>
-                <td class="campo_moneda">{{ $items->total }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($items->costo) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($items->total) }}</td>
               </tr>
               @endforeach
 
@@ -713,15 +713,15 @@
             <tfoot>
               <tr>
                 <td colspan=3>Costo de Materia Prima</td>
-                <td class="campo_moneda">{{ $value->costo_materia_prima }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->costo_materia_prima) }}</td>
               </tr>
               <tr>
                 <td colspan=3>Costo de mano de obra</td>
-                <td class="campo_moneda">{{ $value->costo_mano_obra }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->costo_mano_obra) }}</td>
               </tr>
               <tr>
                 <td colspan=3>Otros costos</td>
-                <td class="campo_moneda">{{ $value->costo_otros }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->costo_otros) }}</td>
               </tr>
               <tr>
                 <td colspan=3>Costo Total (S/.)</td>
@@ -758,10 +758,10 @@
                 <td>{{ $value->producto }}</td>
                 <td>{{$value->unidadmedida}}</td>
                 <td class="campo_moneda">{{ $value->cantidad }}</td>
-                <td class="campo_moneda">{{ $value->precioventa }}</td>
-                <td class="campo_moneda">{{ $value->preciocompra }}</td>
-                <td class="campo_moneda">{{ $value->subtotalventa }}</td>
-                <td class="campo_moneda">{{ $value->subtotalcompra }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->precioventa) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->preciocompra) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->subtotalventa) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->subtotalcompra) }}</td>
                 <td class="campo_moneda">{{ $value->margen }}%</td>
              </tr>
             @endforeach
@@ -807,7 +807,7 @@
                 @foreach($semanas as $value)
                   <tr>
                     <td>{{ $value->semana }}</td>
-                    <td class="campo_moneda">{{ $value->valor }}</td>
+                    <td class="campo_moneda">{{ formato_numero_visible($value->valor) }}</td>
                   </tr>
                 @endforeach
               @endif
@@ -855,8 +855,8 @@
               <tr>
                 <td>{{ $items->producto }}</td>
                 <td class="campo_moneda">{{ $items->cantidad }}</td>
-                <td class="campo_moneda">{{ $items->costo }}</td>
-                <td class="campo_moneda">{{ $items->total }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($items->costo) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($items->total) }}</td>
               </tr>
               @endforeach
 
@@ -864,15 +864,15 @@
             <tfoot>
               <tr>
                 <td colspan=3>Costo de Materia Prima</td>
-                <td class="campo_moneda" costo_materia_prima>{{ $value->costo_materia_prima }}</td>
+                <td class="campo_moneda" costo_materia_prima>{{ formato_numero_visible($value->costo_materia_prima) }}</td>
               </tr>
               <tr>
                 <td colspan=3>Costo de mano de obra</td>
-                <td class="campo_moneda" costo_mano_obra>{{ $value->costo_mano_obra }}</td>
+                <td class="campo_moneda" costo_mano_obra>{{ formato_numero_visible($value->costo_mano_obra) }}</td>
               </tr>
               <tr>
                 <td colspan=3>Otros costos</td>
-                <td class="campo_moneda" costo_otros>{{ $value->costo_otros }}</td>
+                <td class="campo_moneda" costo_otros>{{ formato_numero_visible($value->costo_otros) }}</td>
               </tr>
               <tr>
                 <th colspan=3>Costo Total (S/.)</th>
@@ -902,8 +902,8 @@
                 <td>{{ $value->nombre }}</td>
                 <td>{{ $value->medida }}</td>
                 <td class="campo_moneda">{{ $value->cantidad }}</td>
-                <td class="campo_moneda">{{ $value->precio }}</td>
-                <td class="campo_moneda" >{{ $value->subtotalventa }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->precio) }}</td>
+                <td class="campo_moneda" >{{ formato_numero_visible($value->subtotalventa) }}</td>
               </tr>
             @endforeach
           </tbody>
@@ -932,8 +932,8 @@
               <td>{{ $value->nombre }}</td>
               <td>{{$value->medida}}</td>
               <td class="campo_moneda">{{ $value->cantidad }}</td>
-              <td class="campo_moneda">{{ $value->precio }}</td>
-              <td class="campo_moneda" >{{ $value->subtotalventa }}</td>
+              <td class="campo_moneda">{{ formato_numero_visible($value->precio) }}</td>
+              <td class="campo_moneda" >{{ formato_numero_visible($value->subtotalventa) }}</td>
             </tr>
             @endforeach
           </tbody>
@@ -961,8 +961,8 @@
                 <td>{{ $value->nombre }}</td>
                 <td >{{ $value->medida }}</td>
                 <td class="campo_moneda">{{ $value->cantidad }}</td>
-                <td class="campo_moneda">{{ $value->precio }}</td>
-                <td class="campo_moneda">{{ $value->subtotalventa }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->precio) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->subtotalventa) }}</td>
               </tr>
             @endforeach
           </tbody>
@@ -991,7 +991,7 @@
               <tr>
                 <td>{{ $value->numeracion }}</td>
                 <td>{{ $value->descripcion }}</td>
-                <td class="campo_moneda">{{ $value->monto }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->monto) }}</td>
               </tr>
             @endforeach
           </tbody>

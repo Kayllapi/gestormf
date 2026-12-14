@@ -26,14 +26,14 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;width:300px;text-align: right;"><b>INGRESO TOTAL</b></td>
                                     <td style="padding: 10px;background-color: orange;font-weight: bold;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralingresototal']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralingresototal']) }}
                                     </td>
                                   </tr>
                                   <tr>
                                     <td style="background-color: #eae7e7;padding: 10px;">(-) COSTO DE VENTAS</td>
                                     <td style="padding: 10px;background-color: #ffea00;font-weight: bold;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralcompra']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralcompra']) }}
                                     </td>
                                   </tr>
                                   <tr>
@@ -47,7 +47,7 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;">(-) GASTOS OPERATIVOS</td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralegresogasto']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralegresogasto']) }}
                                     </td>
                                   </tr>
                                   <tr>
@@ -61,7 +61,7 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;">(-) PAGO DE CUOTAS (BANCOS)</td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralegresopago']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralegresopago']) }}
                                     </td>
                                   </tr>
                                   <tr>
@@ -75,28 +75,28 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;">(+) OTROS INGRESOS</td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralotroingreso']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralotroingreso']) }}
                                     </td>
                                   </tr>
                                   <tr>
                                     <td style="background-color: #eae7e7;padding: 10px;">(-) OTROS GASTOS</td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralotrogasto']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralotrogasto']) }}
                                     </td>
                                   </tr>
                                   <tr>
                                     <td style="background-color: #eae7e7;padding: 10px;">(-) GASTOS FAMILIARES</td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralegresogastofamiliares']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralegresogastofamiliares']) }}
                                     </td>
                                   </tr>
                                   <tr>
                                     <td style="background-color: #eae7e7;padding: 10px;text-align: right;"><b>EXCEDENTE NETO MENSUAL</b></td>
                                     <td style="padding: 10px;background-color: #a26b07;color:#fff;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['total_laboralexcedentenetomensual']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['total_laboralexcedentenetomensual']) }}
                                     </td>
                                   </tr>
                             </tbody>
@@ -114,14 +114,14 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;width:200px;"><b>Monto Solicitado</b></td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['prestamocredito']->monto}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->monto) }}
                                     </td>
                                   </tr>
                                   <tr>
                                     <td style="background-color: #eae7e7;padding: 10px;width:200px;"><b>Interes</b></td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['prestamocredito']->total_interes}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_interes) }}
                                     </td>
                                   </tr>
                                   @if($prestamocredito_resultado['prestamocredito']->total_segurodesgravamen>0)
@@ -129,7 +129,7 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;width:200px;"><b>Seguro Desgravamen</b></td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['prestamocredito']->total_segurodesgravamen}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_segurodesgravamen) }}
                                     </td>
                                   </tr>
                                   @endif
@@ -138,7 +138,7 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;width:200px;"><b>Abono</b></td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['prestamocredito']->total_abono}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_abono) }}
                                     </td>
                                   </tr>
                                   @endif
@@ -146,7 +146,7 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;width:200px;"><b>Monto a Pagar</b></td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['prestamocredito']->total_cuotafinal}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->total_cuotafinal) }}
                                     </td>
                                   </tr>
                                   <tr>
@@ -161,14 +161,14 @@ $prestamocredito_resultado = prestamo_resultado_solicitud($idtienda,$prestamocre
                                     <td style="background-color: #eae7e7;padding: 10px;"><b>Cuota</b></td>
                                     <td style="padding: 10px;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['prestamocredito']->cuota}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['prestamocredito']->cuota) }}
                                     </td>
                                   </tr>
                                   <tr>
                                     <td style="background-color: #eae7e7;padding: 10px;"><b>Cuota Mensualizada</b></td>
                                     <td style="padding: 10px;background-color: #a26b07;color:#fff;">
                                       {{$prestamocredito_resultado['prestamocredito']->monedasimbolo}} 
-                                      {{$prestamocredito_resultado['cuotamensualizada']}}
+                                      {{ formato_numero_visible($prestamocredito_resultado['cuotamensualizada']) }}
                                     </td>
                                   </tr>
                             </tbody>

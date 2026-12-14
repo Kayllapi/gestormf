@@ -202,9 +202,9 @@
               <td class="tabla_titulo" style="text-align:center;">PAGO DE LA 1º CUOTA</td>
             </tr>
             <tr>
-              <td style="text-align:center;">{{$prestamoahorro->monto}}</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamoahorro->monto) }}</td>
               <td style="text-align:center;">{{$prestamoahorro->tasa}}</td>
-              <td style="text-align:center;">{{$prestamoahorro->monedasimbolo}} {{$prestamoahorro->monto}}</td>
+              <td style="text-align:center;">{{$prestamoahorro->monedasimbolo}} {{ formato_numero_visible($prestamoahorro->monto) }}</td>
               <td style="text-align:center;">{{$prestamoahorro->numerocuota}} CUOTAS</td>
               <td style="text-align:center;">{{$prestamoahorro->frecuencia_nombre}}</td>
               <td style="text-align:center;">{{date_format(date_create($prestamoahorro->fechainicio),"d/m/Y")}}</td>
@@ -246,9 +246,9 @@
               <td class="tabla_titulo" style="text-align:center;">FRECUENCIA</td>
             </tr>
             <tr>
-              <td style="text-align:center;">{{$prestamoahorro->monto}}</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamoahorro->monto) }}</td>
               <td style="text-align:center;">{{$prestamoahorro->tasa}}</td>
-              <td style="text-align:center;">{{$prestamoahorro->monto}} CUOTAS</td>
+              <td style="text-align:center;">{{ formato_numero_visible($prestamoahorro->monto) }} CUOTAS</td>
               <td style="text-align:center;">{{$prestamoahorro->numerocuota}}</td>
               <td style="text-align:center;">{{date_format(date_create($prestamoahorro->fechainicio),"d/m/Y")}}</td>
               <td style="text-align:center;">{{$prestamoahorro->frecuencia_nombre}}</td>

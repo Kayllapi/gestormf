@@ -89,9 +89,9 @@
                                     <td>{{$value->descripcion}}</td>
                                     <td>{{$value->garantias_serie_motor_partida}}</td>
                                     <td>{{$value->garantias_modelo_tipo}}</td>
-                                    <td style="text-align: right">{{$value->valor_comercial}}</td>
+                                    <td style="text-align: right">{{ formato_numero_visible($value->valor_comercial) }}</td>
                                     <td style="text-align: right">{{ number_format($value->valor_comercial - ($value->valor_comercial * configuracion($credito->idtienda,'porcentaje_descuento_liquidacion')['valor'] / 100), 2) }}</td>
-                                    <td style="text-align: right">{{$value->valor_realizacion}}</td>
+                                    <td style="text-align: right">{{ formato_numero_visible($value->valor_realizacion) }}</td>
                                     <td style="background-color: #c1f5b5; text-align: right">{{ $value->precioliquidacion > 0 ? $value->precioliquidacion : '' }}</td>
                                     <td>{{$value->garantias_otros}}</td>
                                     <td>{{$value->garantias_accesorio_doc}}</td>

@@ -879,10 +879,10 @@ echo "failed"; }
                         </tr>
                       </thead>
                       <?php $numEgresopago = 0; ?>
-                      <tbody num="{{ $numEgresopago }}">
+                      <tbody num="{{ formato_numero_visible($numEgresopago) }}">
                         @foreach ($laboralegresopago as $value)
                           <?php $numEgresopago++; ?>
-                          <tr id="{{ $numEgresopago }}">
+                          <tr id="{{ formato_numero_visible($numEgresopago) }}">
                             <td class="mx-td-input">
                               <input type="text" id="laboral_idconceptoegresopago{{ $numEgresopago }}" value="{{ $value->conceptoegresopago }}" onkeyup="texto_mayucula(this)">
                             </td>

@@ -143,8 +143,8 @@
                   '{{$tiendaproducto->nombre}}',
                   '{{$s_producto->codigo}}',
                   '{{$s_producto->nombre}}',
-                  '{{$s_producto->preciopormayor}}',
-                  '{{$s_producto->precioalpublico}}',
+                  '{{ formato_numero_visible($s_producto->preciopormayor) }}',
+                  '{{ formato_numero_visible($s_producto->precioalpublico) }}',
                   $('#cantidadcarritocompra').val()
                 )" class="btn transparent-btn float-btn custom-scroll-link" style="width: 100%;margin-right: 10px;font-weight: bold;"><i class="fa fa-check"></i> Agregar a Carrito</a>
                       </div>

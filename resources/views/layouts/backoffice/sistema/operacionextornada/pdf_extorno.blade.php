@@ -156,7 +156,7 @@
                 <td>{{$value->operacion}}</td>
                 <td>{{$value->nombrecliente}}</td>
                 <td>{{$cuenta}}</td>
-                <td style="text-align: right;white-space: nowrap;">S/. {{$value->total_pagar}}</td>
+                <td style="text-align: right;white-space: nowrap;">S/. {{ formato_numero_visible($value->total_pagar) }}</td>
                 <td>{{$value->codigoresponsable}}</td>
                 <td>{{$value->codigoresponsableeliminado ?? ''}}</td>
                 <td>{{$value->tiendanombre}}</td>
@@ -171,7 +171,7 @@
                 <th style="border-top: 2px solid #000;"></th>
                 <th style="border-top: 2px solid #000;"></th>
                 <th style="border-top: 2px solid #000;"></th>
-                <th style="border-top: 2px solid #000;text-align: right;">S/. {{number_format($totalpago, 2, '.', '')}}</th>
+                <th style="border-top: 2px solid #000;text-align: right;">S/. {{number_format($totalpago, 2, '.', ',')}}</th>
                 <th style="border-top: 2px solid #000;"></th>
                 <th style="border-top: 2px solid #000;"></th>
               </tr-->

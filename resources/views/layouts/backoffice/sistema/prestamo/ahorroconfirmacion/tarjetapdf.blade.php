@@ -36,7 +36,7 @@
               <tr>
                   <td class="tabla_informativa_subtitulo">CONFIRMADO</td>
                   <td class="tabla_informativa_punto">:</td>
-                  <td class="tabla_informativa_descripcion">{{$prestamoahorro->monto}}</td>
+                  <td class="tabla_informativa_descripcion">{{ formato_numero_visible($prestamoahorro->monto) }}</td>
                   <td class="tabla_informativa_subtitulo" style="color:#c42626;">MORA</td>
                   <td class="tabla_informativa_punto" style="color:#c42626;">:</td>
                   <?php
@@ -102,8 +102,8 @@
               <tr>
                   <td>{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                   <td>{{ date_format(date_create($value->fechaahorro),"d/m/Y") }}</td>
-                  <td>{{ $value->saldocapital }}</td>
-                  <td>{{ $value->total }}</td>
+                  <td>{{ formato_numero_visible($value->saldocapital) }}</td>
+                  <td>{{ formato_numero_visible($value->total) }}</td>
                   <td></td>
                   <td></td>
                   <td></td>

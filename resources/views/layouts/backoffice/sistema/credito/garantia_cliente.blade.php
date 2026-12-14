@@ -68,7 +68,7 @@
       @endif
       <br>
       <span class="badge bg-success">
-          <b>TOTAL COBERTURA (Prendarios):</b><span style="font-weight: normal;"> S/. <span id="total_cobertura_cliente">{{ $credito->monto_cobertura_garantia }}</span></span>
+          <b>TOTAL COBERTURA (Prendarios):</b><span style="font-weight: normal;"> S/. <span id="total_cobertura_cliente">{{ formato_numero_visible($credito->monto_cobertura_garantia) }}</span></span>
       </span>
       @if($view_detalle!='false')
       <br>
@@ -122,7 +122,7 @@
         monto_cobertura += parseFloat(valor_realizacion);
       }
     });
-    $('#total_cobertura_cliente').text(monto_cobertura.toFixed(2));
+    $('#total_cobertura_cliente').text(monto_cobertura.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   }
   function carga_garantia_table(tipo, usuario){
     $.ajax({

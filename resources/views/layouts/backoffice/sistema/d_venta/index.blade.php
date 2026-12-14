@@ -37,7 +37,7 @@
                       <td>{{ str_pad($value->codigo, 8, "0", STR_PAD_LEFT) }}</td>
                       <td>{{ $value->nombreComprobante }}</td>
                       <td>
-                        {{$value->totalredondeado}}
+                        {{ formato_numero_visible($value->totalredondeado) }}
                       </td>
                       @if($tienda->idcategoria==30)
                       <?php

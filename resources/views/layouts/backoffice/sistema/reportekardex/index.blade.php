@@ -164,7 +164,7 @@
           <td class="{{$class_dato}}">{{ $value->concepto=='SALDO INICIAL'? '' : $value->unidadmedidanombre.' X '.$value->producto_por }}</td>
           <td class="{{$class_dato}}">{{ $value->concepto }}</td>
           <td class="{{$class_dato}}">{{ $value->cantidad }}</td>
-          <td class="{{$class_saldo}}">{{ $value->saldo_cantidad }}</td>
+          <td class="{{ formato_numero_visible($class_saldo) }}">{{ $value->saldo_cantidad }}</td>
         </tr>
         @endforeach
     </tbody>

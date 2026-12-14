@@ -129,9 +129,9 @@
           <tr>
                <td>{{ $value->notacredito_serie}}</td>
                <td>{{ str_pad($value->notacredito_correlativo, 8, "0", STR_PAD_LEFT) }}</td>
-               <td>{{ $value->notacredito_valorventa}}</td>
-               <td>{{ $value->notacredito_totalimpuestos}}</td>
-               <td>{{ $value->notacredito_montoimpuestoventa}}</td>
+               <td>{{ formato_numero_visible($value->notacredito_valorventa) }}</td>
+               <td>{{ formato_numero_visible($value->notacredito_totalimpuestos) }}</td>
+               <td>{{ formato_numero_visible($value->notacredito_montoimpuestoventa) }}</td>
                <td>
                  @if($value->notacredito_tipomoneda=='PEN')
                     SOLES

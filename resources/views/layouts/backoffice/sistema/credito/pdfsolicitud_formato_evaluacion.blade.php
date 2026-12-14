@@ -172,7 +172,7 @@
           </tr>
           <tr>
             <td>Monto solicitado:</td>
-            <td class="border-td">{{ $credito->monto_solicitado }}</td>
+            <td class="border-td">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
           </tr>
           <tr>
             <td>Nro de cuotas:</td>
@@ -237,7 +237,7 @@
             @foreach($adicional_ingreso_mensual as $value)
               <tr>
                 <td>{{ $value->descripcion }}</td>
-                <td class="campo_moneda">{{ $value->monto }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->monto) }}</td>
               </tr>
             @endforeach
           </tbody>
@@ -321,7 +321,7 @@
             @foreach($adicional_egresos_mensual as $value)
               <tr>
                 <td>{{ $value->descripcion }}</td>
-                <td class="campo_moneda">{{ $value->monto }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->monto) }}</td>
               </tr>
             @endforeach
           </tbody>
@@ -363,8 +363,8 @@
               <tr>
                 <td>{{ $value->tipo }}</td>
                 <td>{{ $value->banco }}</td>
-                <td class="campo_moneda">{{ $value->saldo }}</td>
-                <td class="campo_moneda">{{ $value->cuota }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->saldo) }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($value->cuota) }}</td>
                 <td class="campo_moneda">{{ $value->ampliacion }}</td>
               </tr>
             @endforeach
@@ -467,17 +467,17 @@
               </td> 
               <td width="40px" class="campo_moneda">{{ $credito->cuotas }}</td>
               <td width="50px">Cuota Fija</td>
-              <td width="40px" class="campo_moneda">{{ $credito->monto_solicitado }}</td>
+              <td width="40px" class="campo_moneda">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
               <td width="40px" class="campo_moneda">{{ $credito->tasa_tem }} %</td>
-              <td width="40px" class="campo_moneda">{{ $credito->cuota_comision }}</td>
-              <td width="40px" class="campo_moneda">{{ $credito->cuota_cargo }}</td>
-              <td width="40px" class="campo_moneda">{{ $credito->cuota_pago }}</td>
+              <td width="40px" class="campo_moneda">{{ formato_numero_visible($credito->cuota_comision) }}</td>
+              <td width="40px" class="campo_moneda">{{ formato_numero_visible($credito->cuota_cargo) }}</td>
+              <td width="40px" class="campo_moneda">{{ formato_numero_visible($credito->cuota_pago) }}</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
               <td class="color_totales" colspan=9 align="right">PAGO MES (S/.)</td>
-              <td class="color_totales  campo_moneda">{{ $credito->total_propuesta }}</td>
+              <td class="color_totales  campo_moneda">{{ formato_numero_visible($credito->total_propuesta) }}</td>
             </tr>
           </tfoot>
         </table>

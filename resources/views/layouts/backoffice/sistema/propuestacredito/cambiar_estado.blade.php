@@ -24,7 +24,7 @@
           <div class="col-md-3"><b>PRODUCTO:</b> <span style="font-weight: normal;"> {{ $credito->nombreproductocredito }}</span></div>
           <div class="col-md-5"><b>ASESOR(a) / EJECUTIVO(a):</b> <span style="font-weight: normal;"> {{ $asesor->nombre }} {{ $asesor->apellidopaterno }} ({{ $asesor->nombrepermiso }})</span></div>
 
-          <div class="col-md-4"><b>MONTO DE PRÉSTAMO:</b> <span style="font-weight: normal;">S/. {{ $credito->monto_solicitado }}</span></div>
+          <div class="col-md-4"><b>MONTO DE PRÉSTAMO:</b> <span style="font-weight: normal;">S/. {{ formato_numero_visible($credito->monto_solicitado) }}</span></div>
           <div class="col-md-3"><b>FORMA DE PAGO:</b> <span style="font-weight: normal;"> {{ $credito->forma_pago_credito_nombre }}</span></div>
           <div class="col-md-2"><b>N° DE CUOTAS:</b> <span style="font-weight: normal;"> {{ $credito->cuotas }}</span></div>
           <div class="col-md-3"><b>N° DE SOLICITUD:</b> <span style="font-weight: normal;"> S{{ str_pad($credito->id, 8, "0", STR_PAD_LEFT) }}</span></div>

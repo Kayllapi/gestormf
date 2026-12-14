@@ -190,9 +190,9 @@
           }
               $html .= '
                 <tr>
-                  <th style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;" colspan="12">RESUMEN: &nbsp;&nbsp;&nbsp; TOTAL GENERAL (S/): '.number_format($total_desembolsado, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  TOTAL REFINANCIADO (S/.): '.number_format($total_refinanciado, 2, '.', '').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-                  TOTAL NETO (S/.): '.number_format($total_neto, 2, '.', '').'</th>
+                  <th style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center;" colspan="12">RESUMEN: &nbsp;&nbsp;&nbsp; TOTAL GENERAL (S/): '.number_format($total_desembolsado, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  TOTAL REFINANCIADO (S/.): '.number_format($total_refinanciado, 2, '.', ',').' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  TOTAL NETO (S/.): '.number_format($total_neto, 2, '.', ',').'</th>
                 </tr>';
             echo $html;
               ?>

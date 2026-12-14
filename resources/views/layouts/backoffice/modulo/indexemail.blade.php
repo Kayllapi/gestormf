@@ -106,9 +106,9 @@
           <ul>
             <li>{{ $documento }} {{ $serie_comprobante }}</li>
             <li><b>Fecha de emisión:</b> {{ $$fecha_emision }}</li>
-            <li><b>Subtotal:</b> {{ $subtotal }}</li>
+            <li><b>Subtotal:</b> {{ formato_numero_visible($subtotal) }}</li>
             <li><b>Igv:</b> {{ $igv }}</li>
-            <li><b>Total:</b> {{ $total }}</li>
+            <li><b>Total:</b> {{ formato_numero_visible($total) }}</li>
           </ul>
           <span>Generado automáticamente a partir del PEDIDO N°PD211298478. y ORDEN DE PAGO N°108590</span> <br>
           <button class="button" style="vertical-align:middle"><span>Ver Factura Electrónica </span></button>

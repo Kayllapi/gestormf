@@ -42,7 +42,7 @@
         @foreach($prestamobien1 as $value)
         <table class="tabla">
             <tr class="tabla_cabera">
-              <td colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{$value->valorestimado}} / @if($value->idprestamo_documento==1)
+              <td colspan="3">GARANTIA {{$num}}: {{$value->producto}} / {{$prestamocredito->monedasimbolo}} {{ formato_numero_visible($value->valorestimado) }} / @if($value->idprestamo_documento==1)
                 SIN DOCUMENTOS
             @elseif($value->idprestamo_documento==2)
                 COPIA/LEGALIZADO

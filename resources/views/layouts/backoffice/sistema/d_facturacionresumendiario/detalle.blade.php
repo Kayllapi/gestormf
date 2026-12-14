@@ -45,8 +45,8 @@
                             <td>{{ $value->serienumero }}</td>
                             <td>{{ $facturacion->cliente_numerodocumento }} - {{ $facturacion->cliente_razonsocial }}</td>
                             <td>{{ $value->operacionesgravadas }}</td>
-                            <td>{{ $value->montoigv }}</td>
-                            <td>{{ $value->total }}</td>
+                            <td>{{ formato_numero_visible($value->montoigv) }}</td>
+                            <td>{{ formato_numero_visible($value->total) }}</td>
                             <td></td>
                            </tr>
                      @endforeach

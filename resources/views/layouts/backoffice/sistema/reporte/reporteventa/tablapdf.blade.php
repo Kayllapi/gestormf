@@ -46,12 +46,12 @@
                         <td>{{ $value['vendedor'] }}</td>
                         <td>{{ $value['cajero'] }}</td>
                         <td style="text-align:center;">{{ sistema_fecha_pdf($value['fechaconfirmacion']) }}</td>
-                        <td style="text-align:right;">{{ $value['total'] }}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['total']) }}</td>
                     </tr>
                     @endforeach
                     <tr class="tabla_cabera">
                         <td colspan="6" style="text-align:right;">TOTAL</td>
-                        <td style="text-align:right;">{{$total}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($total) }}</td>
                     </tr>
             </table>
           @endif
@@ -92,14 +92,14 @@
                             <tr>
                                 <td style="text-align:center;">{{ $valuedetalleproducto['numero'] }}</td>
                                 <td style="text-align:left;">{{ $valuedetalleproducto['producto'] }}</td>
-                                <td style="text-align:right;">{{ $valuedetalleproducto['precio'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalleproducto['precio']) }}</td>
                                 <td style="text-align:right;">{{ $valuedetalleproducto['cantidad'] }}</td>
-                                <td style="text-align:right;">{{ $valuedetalleproducto['total'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalleproducto['total']) }}</td>
                             </tr>
                             @endforeach
                             <tr>
                                 <td style="text-align:right;font-weight: bold;" colspan="4">TOTAL</td>
-                                <td style="text-align:right;">{{ $valuedetalle['total'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['total']) }}</td>
                             </tr>
                         </table>
                       </td>
@@ -109,7 +109,7 @@
           <table class="tabla">
                   <tr class="tabla_cabera">
                       <td style="text-align:right;font-weight: bold;" colspan="4">TOTAL</td>
-                      <td style="text-align:right;;width:8%;">{{ $total }}</td>
+                      <td style="text-align:right;;width:8%;">{{ formato_numero_visible($total) }}</td>
                   </tr>
           </table>
           <div class="espacio"></div>
@@ -151,14 +151,14 @@
                             <tr>
                                 <td style="text-align:center;">{{ $valuedetalleproducto['numero'] }}</td>
                                 <td style="text-align:left;">{{ $valuedetalleproducto['producto'] }}</td>
-                                <td style="text-align:right;">{{ $valuedetalleproducto['precio'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalleproducto['precio']) }}</td>
                                 <td style="text-align:right;">{{ $valuedetalleproducto['cantidad'] }}</td>
-                                <td style="text-align:right;">{{ $valuedetalleproducto['total'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalleproducto['total']) }}</td>
                             </tr>
                             @endforeach
                             <tr>
                                 <td style="text-align:right;font-weight: bold;" colspan="4">TOTAL</td>
-                                <td style="text-align:right;">{{ $valuedetalle['total'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['total']) }}</td>
                             </tr>
                         </table>
                       </td>
@@ -168,7 +168,7 @@
           <table class="tabla">
                   <tr class="tabla_cabera">
                       <td style="text-align:right;font-weight: bold;" colspan="4">TOTAL</td>
-                      <td style="text-align:right;;width:8%;">{{ $total }}</td>
+                      <td style="text-align:right;;width:8%;">{{ formato_numero_visible($total) }}</td>
                   </tr>
           </table>
           <div class="espacio"></div>
@@ -210,14 +210,14 @@
                             <tr>
                                 <td style="text-align:center;">{{ $valuedetalleproducto['numero'] }}</td>
                                 <td style="text-align:left;">{{ $valuedetalleproducto['producto'] }}</td>
-                                <td style="text-align:right;">{{ $valuedetalleproducto['precio'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalleproducto['precio']) }}</td>
                                 <td style="text-align:right;">{{ $valuedetalleproducto['cantidad'] }}</td>
-                                <td style="text-align:right;">{{ $valuedetalleproducto['total'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalleproducto['total']) }}</td>
                             </tr>
                             @endforeach
                             <tr>
                                 <td style="text-align:right;font-weight: bold;" colspan="4">TOTAL</td>
-                                <td style="text-align:right;">{{ $valuedetalle['total'] }}</td>
+                                <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['total']) }}</td>
                             </tr>
                         </table>
                       </td>
@@ -227,7 +227,7 @@
           <table class="tabla">
                   <tr class="tabla_cabera">
                       <td style="text-align:right;font-weight: bold;" colspan="4">TOTAL</td>
-                      <td style="text-align:right;;width:8%;">{{ $total }}</td>
+                      <td style="text-align:right;;width:8%;">{{ formato_numero_visible($total) }}</td>
                   </tr>
           </table>
           <div class="espacio"></div>

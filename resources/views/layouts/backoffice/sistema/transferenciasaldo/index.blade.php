@@ -30,7 +30,7 @@
                     <td>{{ str_pad($value->codigo, 6, "0", STR_PAD_LEFT) }}</td>
                     <td>{{ $value->cajaorigen_nombre }} {{ $value->idresponsableorigen != 0 ? '('.$value->responsableorigen_nombre.')' : '' }}</td>
                     <td>{{ $value->cajadestino_nombre }} {{ $value->idresponsabledestino != 0 ? '('.$value->responsabledestino_nombre.')' : '' }}</td>
-                    <td>{{ $value->monto }}</td>
+                    <td>{{ formato_numero_visible($value->monto) }}</td>
                     <td>{{ $value->motivo }}</td>
                     <td>{{ date_format(date_create($value->fechasolicitud), 'd/m/Y - h:i A' ) }}</td>
                     <td>{{ $value->fecharecepcion != null ? date_format(date_create($value->fecharecepcion), 'd/m/Y - h:i A') : '---' }}</td>

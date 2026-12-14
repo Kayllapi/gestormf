@@ -22,7 +22,7 @@
                 <td style="width:35%;">{{Carbon\Carbon::now()->format('d/m/Y H:i:s A')}}</td>
                 <td style="width:14%;">TOTAL APERTURAS</td>
                 <td style="width:1%;">:</td>
-                <td style="width:35%;">{{$totalaperturafinal}}</td>
+                <td style="width:35%;">{{ formato_numero_visible($totalaperturafinal) }}</td>
             </tr>
             <tr>
                 <td>FECHA INICIO</td>
@@ -30,7 +30,7 @@
                 <td>{{$fechainicio!=''?date_format(date_create($fechainicio),"d/m/Y"):''}}</td>
                 <td>TOTAL CIERRES</td>
                 <td>:</td>
-                <td>{{$totalcierrefinal}}</td>
+                <td>{{ formato_numero_visible($totalcierrefinal) }}</td>
             </tr>
             <tr>
                 <td>FECHA FIN</td>
@@ -65,14 +65,14 @@
                     <td style="text-align:left;">{{$valuedetalle['recepcion']}}</td>
                     <td>{{ sistema_fecha_pdf($valuedetalle['fechaapertura']) }}</td>
                     <td>{{ sistema_fecha_pdf($valuedetalle['fechacierre']) }}</td>
-                    <td style="text-align:right;">{{$valuedetalle['montoapertura']}}</td>
-                    <td style="text-align:right;">{{$valuedetalle['montocierre']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['montoapertura']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['montocierre']) }}</td>
                 </tr>
                 @endforeach
                 <tr class="tabla_cabera">
                     <td colspan="4" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$value['totalapertura']}}</td>
-                    <td style="text-align:right;">{{$value['totalcierre']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['totalapertura']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['totalcierre']) }}</td>
                 </tr>
             </table>
             <div class="espacio"></div>
@@ -97,14 +97,14 @@
                     <td style="text-align:left;">{{$valuedetalle['recepcion']}}</td>
                     <td>{{ sistema_fecha_pdf($valuedetalle['fechaapertura']) }}</td>
                     <td>{{ sistema_fecha_pdf($valuedetalle['fechacierre']) }}</td>
-                    <td style="text-align:right;">{{$valuedetalle['montoapertura']}}</td>
-                    <td style="text-align:right;">{{$valuedetalle['montocierre']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['montoapertura']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['montocierre']) }}</td>
                 </tr>
                 @endforeach
                 <tr class="tabla_cabera">
                     <td colspan="4" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$value['totalapertura']}}</td>
-                    <td style="text-align:right;">{{$value['totalcierre']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['totalapertura']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['totalcierre']) }}</td>
                 </tr>
             </table>
             <div class="espacio"></div>
@@ -129,14 +129,14 @@
                     <td style="text-align:left;">{{$valuedetalle['responsable']}}</td>
                     <td>{{ sistema_fecha_pdf($valuedetalle['fechaapertura']) }}</td>
                     <td>{{ sistema_fecha_pdf($valuedetalle['fechacierre']) }}</td>
-                    <td style="text-align:right;">{{$valuedetalle['montoapertura']}}</td>
-                    <td style="text-align:right;">{{$valuedetalle['montocierre']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['montoapertura']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['montocierre']) }}</td>
                 </tr>
                 @endforeach
                 <tr class="tabla_cabera">
                     <td colspan="4" style="text-align:right;">TOTAL</td>
-                    <td style="text-align:right;">{{$value['totalapertura']}}</td>
-                    <td style="text-align:right;">{{$value['totalcierre']}}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['totalapertura']) }}</td>
+                    <td style="text-align:right;">{{ formato_numero_visible($value['totalcierre']) }}</td>
                 </tr>
             </table>
             <div class="espacio"></div>

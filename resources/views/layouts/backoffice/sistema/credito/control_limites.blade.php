@@ -272,7 +272,7 @@
                     <tr>
                         <td>{{ $value->cuenta }}</td>
                         <td>{{ [1 => 'CP', 2 => 'CNP'][$value->idforma_credito ?? $formas_cuentas_guardadas->get((int) substr($value->cuenta, 1))] ?? '' }}</td>
-                        <td class="campo_moneda">{{ $value->saldo_vigente }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value->saldo_vigente) }}</td>
                     </tr>
                     <?php $total_saldo_vigente_propio = $total_saldo_vigente_propio+$value->saldo_vigente; ?>
                   @endforeach
@@ -282,7 +282,7 @@
                     <tr>
                         <td>{{ $value['cuenta'] }}</td>
                         <td>{{ [1 => 'CP', 2 => 'CNP'][$value['idforma_credito'] ?? null] ?? '' }}</td>
-                        <td class="campo_moneda">{{ $value['saldo_vigente'] }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value['saldo_vigente']) }}</td>
                     </tr>
                     <?php $total_saldo_vigente_propio = $total_saldo_vigente_propio+$value['saldo_vigente']; ?>
                   @endforeach
@@ -291,7 +291,7 @@
             <tfoot>
               <tr>
                 <th colspan="2">TOTAL</th>
-                <th class="campo_moneda">{{number_format($total_saldo_vigente_propio, 2, '.', '')}}</th>
+                <th class="campo_moneda">{{number_format($total_saldo_vigente_propio, 2, '.', ',')}}</th>
               </tr>
             </tfoot>
           </table>
@@ -325,7 +325,7 @@
                         <td>{{ $value->cuenta }}</td>
                         <td>{{ [1 => 'CP', 2 => 'CNP'][$value->idforma_credito ?? $formas_cuentas_guardadas->get((int) substr($value->cuenta, 1))] ?? '' }}</td>
                         <td>{{ $value->nombre_cliente ?? $nombres_cuentas_avaladas->get((int) substr($value->cuenta, 1), '') }}</td>
-                        <td class="campo_moneda">{{ $value->saldo_vigente }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value->saldo_vigente) }}</td>
                     </tr>
                     <?php $cuentas_aval[] = $value->cuenta; ?>
                     <?php $total_saldo_vigente_aval += $value->saldo_vigente; ?>
@@ -337,7 +337,7 @@
                         <td>{{ $value['cuenta'] }}</td>
                         <td>{{ [1 => 'CP', 2 => 'CNP'][$value['idforma_credito'] ?? null] ?? '' }}</td>
                         <td>{{ $value['nombre_cliente'] ?? '' }}</td>
-                        <td class="campo_moneda">{{ $value['saldo_vigente'] }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value['saldo_vigente']) }}</td>
                     </tr>
                     <?php $cuentas_aval[] = $value['cuenta']; ?>
                     <?php $total_saldo_vigente_aval += $value['saldo_vigente']; ?>
@@ -347,7 +347,7 @@
             <tfoot>
               <tr>
                 <th colspan="3">TOTAL</th>
-                <th class="campo_moneda">{{number_format($total_saldo_vigente_aval, 2, '.', '')}}</th>
+                <th class="campo_moneda">{{number_format($total_saldo_vigente_aval, 2, '.', ',')}}</th>
               </tr>
             </tfoot>
           </table>
@@ -520,9 +520,9 @@
                     <tr>
                         <td>{{ $value->garantias_noprendarias_tipo_garantia_noprendaria }}</td>
                         <td>{{ $value->descripcion }}</td>
-                        <td class="campo_moneda">{{ $value->valor_mercado }}</td>
-                        <td class="campo_moneda">{{ $value->valor_comercial }}</td>
-                        <td class="campo_moneda">{{ $value->valor_realizacion }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value->valor_mercado) }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value->valor_comercial) }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value->valor_realizacion) }}</td>
                     </tr>
                   @endforeach
                   @if(count($credito_garantias_aval)==0)
@@ -569,7 +569,7 @@
                     <tr>
                       <td>{{ $value->cuenta }}</td>
                       <td>{{ [1 => 'CP', 2 => 'CNP'][$value->idforma_credito ?? $formas_cuentas_guardadas->get((int) substr($value->cuenta, 1))] ?? '' }}</td>
-                      <td class="campo_moneda">{{ $value->saldo_vigente }}</td>
+                      <td class="campo_moneda">{{ formato_numero_visible($value->saldo_vigente) }}</td>
                     </tr>
                     <?php $total_saldo_vigente_propio += $value->saldo_vigente; ?>
                     @if(!in_array($value->cuenta, $cuentas_aval))
@@ -582,7 +582,7 @@
                   <tr>
                     <td>{{ $value['cuenta'] }}</td>
                     <td>{{ [1 => 'CP', 2 => 'CNP'][$value['idforma_credito'] ?? null] ?? '' }}</td>
-                    <td class="campo_moneda">{{ $value['saldo_vigente'] }}</td>
+                    <td class="campo_moneda">{{ formato_numero_visible($value['saldo_vigente']) }}</td>
                   </tr>
                   <?php $total_saldo_vigente_propio += $value['saldo_vigente']; ?>
                   @if(!in_array($value['cuenta'], $cuentas_aval))
@@ -594,7 +594,7 @@
             <tfoot>
               <tr>
                 <th colspan="2">TOTAL</th>
-                <th class="campo_moneda">{{number_format($total_saldo_vigente_propio, 2, '.', '')}}</th>
+                <th class="campo_moneda">{{number_format($total_saldo_vigente_propio, 2, '.', ',')}}</th>
               </tr>
             </tfoot>
           </table>
@@ -626,7 +626,7 @@
                         <td>{{ $value->cuenta }}</td>
                         <td>{{ [1 => 'CP', 2 => 'CNP'][$value->idforma_credito ?? $formas_cuentas_guardadas->get((int) substr($value->cuenta, 1))] ?? '' }}</td>
                         <td>{{ $value->nombre_cliente ?? $nombres_cuentas_avaladas->get((int) substr($value->cuenta, 1), '') }}</td>
-                        <td class="campo_moneda">{{ $value->saldo_vigente }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value->saldo_vigente) }}</td>
                     </tr>
                     <?php $total_saldo_vigente_aval = $total_saldo_vigente_aval+$value->saldo_vigente; ?>
                   @endforeach
@@ -637,7 +637,7 @@
                         <td>{{ $value['cuenta'] }}</td>
                         <td>{{ [1 => 'CP', 2 => 'CNP'][$value['idforma_credito'] ?? null] ?? '' }}</td>
                         <td>{{ $value['nombre_cliente'] ?? '' }}</td>
-                        <td class="campo_moneda">{{ $value['saldo_vigente'] }}</td>
+                        <td class="campo_moneda">{{ formato_numero_visible($value['saldo_vigente']) }}</td>
                     </tr>
                     <?php $total_saldo_vigente_aval = $total_saldo_vigente_aval+$value['saldo_vigente']; ?>
                   @endforeach
@@ -646,7 +646,7 @@
             <tfoot>
               <tr>
                 <th colspan="3">TOTAL</th>
-                <th class="campo_moneda">{{number_format($total_saldo_vigente_aval, 2, '.', '')}}</th>
+                <th class="campo_moneda">{{number_format($total_saldo_vigente_aval, 2, '.', ',')}}</th>
               </tr>
             </tfoot>
           </table>

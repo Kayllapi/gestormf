@@ -118,25 +118,25 @@
             <tr>
               <td style="padding: 8px;text-align: right;width: 50px;">{{ $value->numero }}</td>
               <td style="padding: 8px;text-align: right;width: 120px;">{{ $value->fechavencimiento }}</td>
-              <td style="padding: 8px;text-align: right;">{{ $value->saldocapital }}</td>
-              <td style="padding: 8px;text-align: right;">{{ $value->amortizacion }}</td>
-              <td style="padding: 8px;text-align: right;">{{ $value->interes }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->saldocapital) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->amortizacion) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->interes) }}</td>
               @if ($s_prestamo_credito->total_segurodesgravamen>0)
               <td style="padding: 8px;text-align: right;">{{ $value->seguro }}</td>
               @endif
-              <td style="padding: 8px;text-align: right;">{{ $value->cuota }}</td>
-              <td style="padding: 8px;text-align: right;">{{ $value->total }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->cuota) }}</td>
+              <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($value->total) }}</td>
             </tr>
           @endforeach
           <tr style="background-color: #31353c;color: white;">
             <td style="padding: 8px;text-align: right;width: 50px;" colspan="3">TOTAL</td>
-            <td style="padding: 8px;text-align: right;">{{ $s_prestamo_credito->total_amortizacion }}</td>
-            <td style="padding: 8px;text-align: right;">{{ $s_prestamo_credito->total_interes }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($s_prestamo_credito->total_amortizacion) }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($s_prestamo_credito->total_interes) }}</td>
             @if ($s_prestamo_credito->total_segurodesgravamen>0)
-            <td style="padding: 8px;text-align: right;">{{ $s_prestamo_credito->total_segurodesgravamen }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($s_prestamo_credito->total_segurodesgravamen) }}</td>
             @endif
-            <td style="padding: 8px;text-align: right;">{{ $s_prestamo_credito->total_cuota }}</td>
-            <td style="padding: 8px;text-align: right;">{{ $s_prestamo_credito->total_cuotafinal }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($s_prestamo_credito->total_cuota) }}</td>
+            <td style="padding: 8px;text-align: right;">{{ formato_numero_visible($s_prestamo_credito->total_cuotafinal) }}</td>
           </tr>
         </tbody>
       </table>

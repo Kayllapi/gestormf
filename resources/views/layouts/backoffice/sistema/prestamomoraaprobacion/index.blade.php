@@ -56,9 +56,9 @@
             <td>{{ str_pad($value->creditocodigo, 8, "0", STR_PAD_LEFT) }}</td>
             <td>{{ $value->identificacion_cliente }}</td>
             <td>{{ $value->apellidos_cliente }}, {{ $value->nombre_cliente }}</td>
-            <td>{{ number_format($totalsolicitado_pagar, 2, '.', '') }}</td>
-            <td>{{ number_format($totalsolicitado_descontar, 2, '.', '') }}</td>
-            <td>{{ number_format($totalsolicitado_pendiente, 2, '.', '') }}</td>
+            <td>{{ number_format($totalsolicitado_pagar, 2, '.', ',') }}</td>
+            <td>{{ number_format($totalsolicitado_descontar, 2, '.', ',') }}</td>
+            <td>{{ number_format($totalsolicitado_pendiente, 2, '.', ',') }}</td>
             <td>
               @if ($value->idestadocobranza == 1)
                   <span class="badge badge-pill badge-primary"><i class="fa fa-sync-alt"></i> Pendiente</span>

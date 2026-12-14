@@ -742,7 +742,7 @@
                   $total_resumen_cuotas_linea_credito2 = $credito_cuantitativa_deudas ? $credito_cuantitativa_deudas->total_resumen_cuotas_linea_credito2 : '0.00';
                   $evaluacion_actual_ganancia_cuota_vivienda = $consumo_total_couta + $vivienda_total_couta + $total_resumen_cuotas_linea_credito2;
                 ?>
-                <td class="campo_moneda">{{ $evaluacion_actual_ganancia_cuota_vivienda }}</td>
+                <td class="campo_moneda">{{ formato_numero_visible($evaluacion_actual_ganancia_cuota_vivienda) }}</td>
                 <td class="campo_moneda">{{ encontrar_valor('analisis_vertical_cuota_vivienda', $ganancia_perdida) }}</td>
                 <td class="campo_moneda">{{ encontrar_valor('analisis_horizontal_cuota_vivienda', $ganancia_perdida) }}</td>
               </tr>

@@ -45,9 +45,9 @@
           <td>{{ $value->nombreComprobante }}</td>
           <td>
           @if($value->totalredondeado==0)
-               {{ number_format($value->montoredondeado, 2, '.', '') }}
+               {{ number_format($value->montoredondeado, 2, '.', ',') }}
                @else
-                 {{$value->totalredondeado}}
+                 {{ formato_numero_visible($value->totalredondeado) }}
            @endif
           </td>
            <td>{{$value->tipoentreganombre}}</td>

@@ -116,8 +116,8 @@
 			</tr>
 			<tr>
 				<td style="white-space: nowrap;text-align: center;">{{ $value->cantidad }}</td>
-				<td style="white-space: nowrap;text-align: center;">{{ $value->montopreciounitario }}</td>
-				<td style="white-space: nowrap;text-align: right;">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', '') }}</td>
+				<td style="white-space: nowrap;text-align: center;">{{ formato_numero_visible($value->montopreciounitario) }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', ',') }}</td>
 			</tr>
 			@endforeach
 			<tr>
@@ -126,19 +126,19 @@
      <tr>
 				<td colspan="2" style="text-align: right;">SUB TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $facturacionnotadebito->notadebito_valorventa }}
+          {{ formato_numero_visible($facturacionnotadebito->notadebito_valorventa) }}
         </td>
 			</tr>
       <tr>
 				<td colspan="2" style="text-align: right;">IGV:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $facturacionnotadebito->notadebito_totalimpuestos }}
+          {{ formato_numero_visible($facturacionnotadebito->notadebito_totalimpuestos) }}
         </td>
 			</tr>
       <tr>
 				<td colspan="2" style="text-align: right;">TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $facturacionnotadebito->notadebito_montoimpuestoventa }}
+          {{ formato_numero_visible($facturacionnotadebito->notadebito_montoimpuestoventa) }}
         </td>
 			</tr>
 			<tr>

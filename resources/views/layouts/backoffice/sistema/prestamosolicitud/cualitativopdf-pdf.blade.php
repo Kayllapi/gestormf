@@ -96,7 +96,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>2</b></td>
@@ -119,7 +119,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>3</b></td>
@@ -142,7 +142,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>4</b></td>
@@ -198,7 +198,7 @@
                       {{$documentos}}   
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>5</b></td>
@@ -221,7 +221,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>6</b></td>
@@ -244,7 +244,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>7</b></td>
@@ -267,7 +267,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>8</b></td>
@@ -290,7 +290,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>9</b></td>
@@ -313,7 +313,7 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td style="text-align: center;"><b>10</b></td>
@@ -336,11 +336,11 @@
                       ---
                   @endif
               </td>
-              <td style="text-align: center;">{{$numvalor}}</td>
+              <td style="text-align: center;">{{ formato_numero_visible($numvalor) }}</td>
             </tr>
             <tr>
               <td class="tabla_titulo" colspan="3" style="text-align: right;">TOTAL</td>
-              <td class="tabla_titulo" style="text-align: center;">{{ $valor }}</td>
+              <td class="tabla_titulo" style="text-align: center;">{{ formato_numero_visible($valor) }}</td>
             </tr>
             <tr>
               <td class="tabla_titulo" colspan="3" style="text-align: right;">PROMEDIO</td>

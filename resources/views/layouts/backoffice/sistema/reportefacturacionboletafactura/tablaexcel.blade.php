@@ -57,9 +57,9 @@
              </td>
              <td>{{ $value->venta_serie}}</td>
              <td>{{ str_pad($value->venta_correlativo, 8, "0", STR_PAD_LEFT) }}</td>
-             <td>{{ $value->venta_valorventa}}</td>
-             <td>{{ $value->venta_totalimpuestos}}</td>
-             <td>{{ $value->venta_montoimpuestoventa}}</td>
+             <td>{{ formato_numero_visible($value->venta_valorventa) }}</td>
+             <td>{{ formato_numero_visible($value->venta_totalimpuestos) }}</td>
+             <td>{{ formato_numero_visible($value->venta_montoimpuestoventa) }}</td>
              <td>
                @if($value->venta_tipomoneda=='PEN')
                   SOLES

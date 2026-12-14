@@ -187,15 +187,15 @@
                             <td rowspan='2'>{{$key+1}}</td>
                         <td><u>{{$value->nombrecliente}}</u></td>
                             <td>{{$coutas}}</td>
-                            <td style='text-align:right'>{{$value->total_pagoacuenta}}</td>
-                            <td style='text-align:right'>{{$value->total_amortizacion}}</td>
-                            <td style='text-align:right'>{{$value->total_interes}}</td>
-                            <td style='text-align:right'>{{$value->total_comision}}</td>
-                            <td style='text-align:right'>{{$value->total_cargo}}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_pagoacuenta) }}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_amortizacion) }}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_interes) }}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_comision) }}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_cargo) }}</td>
                             <td style='text-align:right'>{{$value->total_penalidad}}</td>
-                            <td style='text-align:right'>{{$value->total_tenencia}}</td>
-                            <td style='text-align:right'>{{$value->total_compensatorio}}</td>
-                            <td style='text-align:right'>{{$value->total_pagar}}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_tenencia) }}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_compensatorio) }}</td>
+                            <td style='text-align:right'>{{ formato_numero_visible($value->total_pagar) }}</td>
                             <td style='text-align:center'>{{ sistema_fecha_pdf($value->fecharegistro) }}</td>
                             <td>{{$operacionen}}</td>
                             <td>{{$value->banco}}</td>
@@ -222,15 +222,15 @@
           </tbody><tfoot class="table-dark" style="position: sticky;bottom: 0;">
                 <tr>
                   <td style="border-top: 2px solid #000;text-align:right" colspan="3">TOTAL</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_pagoacuenta, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_amortizacion, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_interes, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_comision, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_cargo, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_penalidad, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_tenencia, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_compensatorio, 2, '.', '')}}</td>
-                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_pagar, 2, '.', '')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_pagoacuenta, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_amortizacion, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_interes, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_comision, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_cargo, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_penalidad, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_tenencia, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_compensatorio, 2, '.', ',')}}</td>
+                  <td style="border-top: 2px solid #000;text-align:right">{{number_format($total_pagar, 2, '.', ',')}}</td>
                   <td style="border-top: 2px solid #000;" colspan="5"></td>
                 </tr>
               </tfoot>

@@ -81,7 +81,7 @@
                 <td style="padding-left:5px;border-left:3px solid #31353d;">CLIENTE</td>
                 <td>: {{ $prestamodesembolso->cliente_nombre }}</td>
                 <td>DESEMBOLSADO</td>
-                <td>: {{ $prestamodesembolso->monedasimbolo }} {{ $prestamodesembolso->monto }}</td>
+                <td>: {{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->monto) }}</td>
             </tr>
             <tr>
                 <td style="padding-left:5px;border-left:3px solid #31353d;">ASESOR</td>
@@ -124,15 +124,15 @@
                 <tr>
                     <td>{{ $value->numero }}</td>
                     <td>{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ $value->amortizacion }}</td>
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ $value->interes }}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($value->amortizacion) }}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($value->interes) }}</td>
                     @if($prestamodesembolso->total_segurodesgravamen>0)
                     <td>{{ $prestamodesembolso->monedasimbolo }} {{ $value->seguro }}</td>
                     @endif
                     @if($prestamodesembolso->total_gastoadministrativo>0)
                     <td>{{ $prestamodesembolso->monedasimbolo }} {{ $value->gastoadministrativo }}</td>
                     @endif
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ $value->total }}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($value->total) }}</td>
                     @if($prestamodesembolso->total_abono>0)
                     <td>{{ $prestamodesembolso->monedasimbolo }} {{ $value->abono }}</td>
                     @endif
@@ -140,17 +140,17 @@
                 @endforeach
                 <tr class="b-primary">
                     <td colspan="2" style="text-align:right;">TOTAL</td>
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{$prestamodesembolso->total_amortizacion}}</td>
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{$prestamodesembolso->total_interes}}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->total_amortizacion) }}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->total_interes) }}</td>
                     @if($prestamodesembolso->total_segurodesgravamen>0)
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{$prestamodesembolso->total_segurodesgravamen}}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->total_segurodesgravamen) }}</td>
                     @endif
                     @if($prestamodesembolso->total_gastoadministrativo>0)
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{$prestamodesembolso->total_gastoadministrativo}}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->total_gastoadministrativo) }}</td>
                     @endif
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{$prestamodesembolso->total_cuotafinal}}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->total_cuotafinal) }}</td>
                     @if($prestamodesembolso->total_abono>0)
-                    <td>{{ $prestamodesembolso->monedasimbolo }} {{$prestamodesembolso->total_abono}}</td>
+                    <td>{{ $prestamodesembolso->monedasimbolo }} {{ formato_numero_visible($prestamodesembolso->total_abono) }}</td>
                     @endif
                 </tr>
         </table>

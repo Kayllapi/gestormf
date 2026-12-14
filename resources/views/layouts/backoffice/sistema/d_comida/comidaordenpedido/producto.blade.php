@@ -16,7 +16,7 @@ if(configuracion($tienda->id,'sistema_color')['resultado']=='CORRECTO'){
     <div class="col-xs-6 col-sm-6 col-md-6">
         <div class="cont_producto" onclick="cargar_producto('{{$value->id}}','{{$value->nombre}}','{{$value->precioalpublico}}')" style="<?php echo $background ?>">
             <div class="producto_nombre">{{$value->nombre}}</div>
-            <div class="producto_precio">{{$value->precioalpublico}}</div>
+            <div class="producto_precio">{{ formato_numero_visible($value->precioalpublico) }}</div>
         </div>
     </div>
 @endforeach

@@ -20,9 +20,9 @@
         <table class="table table-bordered">
           <tr>
             <td style="width: 40px;"><b>Prestamo S/.:</b></td>
-            <td style="width: 90px;">{{ $credito->monto_solicitado }}</td>
+            <td style="width: 90px;">{{ formato_numero_visible($credito->monto_solicitado) }}</td>
             <td style="width: 60px;"><b>Prest., Int., Cargo y Serv. S/.:</b></td>
-            <td style="width: 50px;">{{ $credito->total_pagar }}</td>
+            <td style="width: 50px;">{{ formato_numero_visible($credito->total_pagar) }}</td>
             <td style="width: 40px;"><b>Venc. Contrato:</b></td>
             <td style="width: 60px;">{{ date_format(date_create($credito->fecha_ultimopago),'d-m-Y') }}</td>
           </tr>

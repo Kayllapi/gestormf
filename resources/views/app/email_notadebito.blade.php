@@ -80,8 +80,8 @@
                       </tr>
                       <tr>
                         <td style="white-space: nowrap;text-align: center;font-family: Courier;color: #000;">{{ $value->cantidad }}</td>
-                        <td style="white-space: nowrap;text-align: center;font-family: Courier;color: #000;">{{ $value->montopreciounitario }}</td>
-                        <td style="white-space: nowrap;text-align: right;font-family: Courier;color: #000;">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', '') }}</td>
+                        <td style="white-space: nowrap;text-align: center;font-family: Courier;color: #000;">{{ formato_numero_visible($value->montopreciounitario) }}</td>
+                        <td style="white-space: nowrap;text-align: right;font-family: Courier;color: #000;">{{number_format($value->cantidad*$value->montopreciounitario, 2, '.', ',') }}</td>
                       </tr>
                       @endforeach
                       <tr>
@@ -90,19 +90,19 @@
                      <tr>
                         <td colspan="2" style="text-align: right;font-family: Courier;color: #000;">SUB TOTAL:</td>
                         <td style="white-space: nowrap;text-align: right;font-family: Courier;color: #000;">
-                          {{ $facturacionnotadebito->notadebito_valorventa }}
+                          {{ formato_numero_visible($facturacionnotadebito->notadebito_valorventa) }}
                         </td>
                       </tr>
                       <tr>
                         <td colspan="2" style="text-align: right;font-family: Courier;color: #000;">IGV:</td>
                         <td style="white-space: nowrap;text-align: right;font-family: Courier;color: #000;">
-                          {{ $facturacionnotadebito->notadebito_totalimpuestos }}
+                          {{ formato_numero_visible($facturacionnotadebito->notadebito_totalimpuestos) }}
                         </td>
                       </tr>
                       <tr>
                         <td colspan="2" style="text-align: right;font-family: Courier;color: #000;">TOTAL:</td>
                         <td style="white-space: nowrap;text-align: right;font-family: Courier;color: #000;">
-                          {{ $facturacionnotadebito->notadebito_montoimpuestoventa }}
+                          {{ formato_numero_visible($facturacionnotadebito->notadebito_montoimpuestoventa) }}
                         </td>
                       </tr>
                       <tr>

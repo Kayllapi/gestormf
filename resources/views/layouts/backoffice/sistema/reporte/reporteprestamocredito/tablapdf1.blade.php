@@ -111,10 +111,10 @@
                 <tr>
                     <td style="text-align:left;">{{$value->cliente_identificacion}} - {{$value->cliente}}</td>
                     <td style="text-align:left;">{{date_format(date_create($value->ultimafecha),"d/m/Y")}}</td>
-                    <td>{{$value->monedasimbolo}} {{$value->monto}}</td>
-                    <td>{{$value->monedasimbolo}} {{$value->cronograma_total_cancelada_cuotapago}}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($value->monto) }}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($value->cronograma_total_cancelada_cuotapago) }}</td>
                     <td>{{$value->monedasimbolo}} {{$value->cronograma_total_vencida_cuotapago}}</td>
-                    <td>{{$value->monedasimbolo}} {{$value->cronograma_total_restante_cuotapago}}</td>
+                    <td>{{$value->monedasimbolo}} {{ formato_numero_visible($value->cronograma_total_restante_cuotapago) }}</td>
                     <?php
                     $total_desembolso = $total_desembolso+$value->monto;
                     $total_cancelada = $total_cancelada+$value->cronograma_total_cancelada_cuotapago;
@@ -125,10 +125,10 @@
                 @endforeach
                 <tr class="tablacabecera">
                     <td colspan="2">TOTAL</td>
-                    <td>{{number_format($total_desembolso, 2, '.', '')}}</td>
-                    <td>{{number_format($total_cancelada, 2, '.', '')}}</td>
-                    <td>{{number_format($total_vencida, 2, '.', '')}}</td>
-                    <td>{{number_format($total_restante, 2, '.', '')}}</td>
+                    <td>{{number_format($total_desembolso, 2, '.', ',')}}</td>
+                    <td>{{number_format($total_cancelada, 2, '.', ',')}}</td>
+                    <td>{{number_format($total_vencida, 2, '.', ',')}}</td>
+                    <td>{{number_format($total_restante, 2, '.', ',')}}</td>
                 </tr>
             </tbody>
         </table>

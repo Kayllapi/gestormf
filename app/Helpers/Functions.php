@@ -1305,6 +1305,18 @@ function cvapertura($idagencia){
         ->first();
     return $apertura_caja;
 }
+function formato_numero_visible($valor){
+    if (!is_numeric($valor)) {
+        return $valor;
+    }
+
+    $valorTexto = trim((string) $valor);
+    $partes = explode('.', $valorTexto, 2);
+    $decimales = isset($partes[1]) ? strlen($partes[1]) : 0;
+
+    return number_format((float) $valor, $decimales, '.', ',');
+}
+
 function cvarqueocaja($idagencia){
     $datenow = now()->format('Y-m-d');
     $arqueocaja = DB::table('cvarqueocaja')->where('idagencia',$idagencia)->where('corte', $datenow)->first();

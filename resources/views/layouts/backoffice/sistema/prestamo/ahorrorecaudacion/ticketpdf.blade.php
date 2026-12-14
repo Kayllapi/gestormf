@@ -81,13 +81,13 @@
               <tr>
                 <td class="tabla_informativa_subtitulo">CUOTA</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $value->cuota }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($value->cuota) }}</td>
               </tr>
               @if($value->interesdescontado>0)
               <tr>
                 <td class="tabla_informativa_subtitulo">INTERES DESC. (-)</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $value->interesdescontado }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($value->interesdescontado) }}</td>
               </tr>
               @endif
               @if($value->moradescuento>0)
@@ -120,7 +120,7 @@
               <tr>
                 <td class="tabla_informativa_subtitulo">TOTAL</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $value->cuotaapagar }}</td>
+                <td class="tabla_informativa_descripcion">{{ formato_numero_visible($value->cuotaapagar) }}</td>
               </tr>
               <tr>
                 <td colspan="3" style="text-align: center; height:10px;"><div style="border-top: 1px dashed #31353d;width:100%;"></div></td>
@@ -142,13 +142,13 @@
               <tr>
                 <td class="tabla_informativa_subtitulo">TOTAL PAGO</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ number_format($recaudacion->cronograma_total, 2, '.', '') }}</td>
+                <td class="tabla_informativa_descripcion">{{ number_format($recaudacion->cronograma_total, 2, '.', ',') }}</td>
               </tr>
               @if($recaudacion->cronograma_total!=$recaudacion->cronograma_totalredondeado)
               <tr>
                 <td class="tabla_informativa_subtitulo">TOTAL REDONDEADO</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ number_format($recaudacion->cronograma_totalredondeado, 2, '.', '') }}</td>
+                <td class="tabla_informativa_descripcion">{{ number_format($recaudacion->cronograma_totalredondeado, 2, '.', ',') }}</td>
               </tr>
               @endif
               @endif

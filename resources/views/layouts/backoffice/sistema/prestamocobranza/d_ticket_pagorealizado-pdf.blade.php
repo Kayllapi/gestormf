@@ -98,9 +98,9 @@
           ?>
           <tr>
             <td style="white-space: nowrap;text-align: center;">{{ $credito->numero }}</td>
-            <td style="white-space: nowrap;text-align: center;">{{ $credito->cuota }}</td>
+            <td style="white-space: nowrap;text-align: center;">{{ formato_numero_visible($credito->cuota) }}</td>
             <td style="white-space: nowrap;text-align: center;">{{ $credito->moraapagar }}</td>
-            <td style="white-space: nowrap;text-align: center;">{{ $credito->total }}</td>
+            <td style="white-space: nowrap;text-align: center;">{{ formato_numero_visible($credito->total) }}</td>
           </tr>
         @endforeach
         <tr>
@@ -109,19 +109,19 @@
         <tr>
           <td colspan="3" style="text-align: right;">TOTAL CUOTA:</td>
           <td style="white-space: nowrap; text-align: center;">
-            {{ $cobranza->total_cuota }}
+            {{ formato_numero_visible($cobranza->total_cuota) }}
           </td>
         </tr>
         <tr>
           <td colspan="3" style="text-align: right;">TOTAL MORA:</td>
           <td style="white-space: nowrap; text-align: center;">
-            {{ $cobranza->total_mora }}
+            {{ formato_numero_visible($cobranza->total_mora) }}
           </td>
         </tr>
         <tr>
           <td colspan="3" style="text-align: right;">TOTAL:</td>
           <td style="white-space: nowrap; text-align: center;">
-            {{ $cobranza->total_cuotaapagar }}
+            {{ formato_numero_visible($cobranza->total_cuotaapagar) }}
           </td>
         </tr>
       </tbody>

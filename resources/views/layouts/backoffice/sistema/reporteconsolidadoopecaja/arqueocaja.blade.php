@@ -356,17 +356,17 @@
                                         moneda_9+
                                         moneda_10+
                                         moneda_11;
-      $('#moneda_1_total').html(moneda_1.toFixed(2));
-      $('#moneda_2_total').html(moneda_2.toFixed(2));
-      $('#moneda_3_total').html(moneda_3.toFixed(2));
-      $('#moneda_4_total').html(moneda_4.toFixed(2));
-      $('#moneda_5_total').html(moneda_5.toFixed(2));
-      $('#moneda_6_total').html(moneda_6.toFixed(2));
-      $('#moneda_7_total').html(moneda_7.toFixed(2));
-      $('#moneda_8_total').html(moneda_8.toFixed(2));
-      $('#moneda_9_total').html(moneda_9.toFixed(2));
-      $('#moneda_10_total').html(moneda_10.toFixed(2));
-      $('#moneda_11_total').html(moneda_11.toFixed(2));
+      $('#moneda_1_total').html(moneda_1.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_2_total').html(moneda_2.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_3_total').html(moneda_3.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_4_total').html(moneda_4.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_5_total').html(moneda_5.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_6_total').html(moneda_6.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_7_total').html(moneda_7.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_8_total').html(moneda_8.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_9_total').html(moneda_9.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_10_total').html(moneda_10.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      $('#moneda_11_total').html(moneda_11.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
       $('#total_efectivo_caja_arqueo').val('S/. '+total_efectivo_caja_arqueo.toFixed(2));
       $('#total_arqueocaja').val(total_efectivo_caja_arqueo.toFixed(2));
     }

@@ -13,8 +13,8 @@
             <tr>
                 <td>
                   <b>Código:</b> {{$valuedetalle['ahorrocodigo']}}<br>
-                  <b>Desembolso:</b> {{$valuedetalle['ahorrodesembolso']}}<br>
-                  <b>Fecha:</b> {{$valuedetalle['ahorrofechadesembolso']}}<br>
+                  <b>Desembolso:</b> {{ formato_numero_visible($valuedetalle['ahorrodesembolso']) }}<br>
+                  <b>Fecha:</b> {{ formato_numero_visible($valuedetalle['ahorrofechadesembolso']) }}<br>
                 </td>
                 <td>
                   <a class="btn btn-warning" href="javascript:;" onclick="expedientedetalle_index({{$valuedetalle['idahorro']}})"><i class="fa fa-angle-right"></i> Mostrar</a>

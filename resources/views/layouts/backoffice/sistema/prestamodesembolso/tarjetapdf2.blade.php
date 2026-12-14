@@ -35,7 +35,7 @@
               <tr>
                   <td class="tabla_informativa_subtitulo">DESEMBOLSO</td>
                   <td class="tabla_informativa_punto">:</td>
-                  <td class="tabla_informativa_descripcion">{{$prestamodesembolso->monto}}</td>
+                  <td class="tabla_informativa_descripcion">{{ formato_numero_visible($prestamodesembolso->monto) }}</td>
                   <td class="tabla_informativa_subtitulo" style="color:#c42626;">MORA</td>
                   <td class="tabla_informativa_punto" style="color:#c42626;">:</td>
                   <?php
@@ -106,8 +106,8 @@
               <tr>
                   <td style="text-align: center;">{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                   <td style="text-align: center;">{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
-                  <td style="text-align: right;">{{ $value->saldomontototal }}</td>
-                  <td style="text-align: right;">{{ $value->total }}</td>
+                  <td style="text-align: right;">{{ formato_numero_visible($value->saldomontototal) }}</td>
+                  <td style="text-align: right;">{{ formato_numero_visible($value->total) }}</td>
                   @if($prestamodesembolso->total_abono>0)
                   <td style="text-align: right;">{{ $value->abono }}</td>
                   @endif
@@ -149,7 +149,7 @@
                               $monto = $valuedetalle->cronograma_pagado;
                           }
                     ?>
-                    {{$monto}}<br>
+                    {{ formato_numero_visible($monto) }}<br>
                     <?php $montototal = $montototal+$monto; ?>
                     @endforeach
                   </td>

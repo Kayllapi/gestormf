@@ -64,9 +64,9 @@
              </td>
              <td>{{ $value->cliente_numerodocumento}}</td>
              <td>{{ $value->cliente_razonsocial}}</td>
-             <td>{{ $value->notacredito_valorventa}}</td>
-             <td>{{ $value->notacredito_totalimpuestos}}</td>
-             <td>{{ $value->notacredito_montoimpuestoventa}}</td>
+             <td>{{ formato_numero_visible($value->notacredito_valorventa) }}</td>
+             <td>{{ formato_numero_visible($value->notacredito_totalimpuestos) }}</td>
+             <td>{{ formato_numero_visible($value->notacredito_montoimpuestoventa) }}</td>
               <?php
                 $serie_correlativo = explode('-',$value->notacredito_numerodocumentoafectado);
                 $tipo_documento_referencial = '';

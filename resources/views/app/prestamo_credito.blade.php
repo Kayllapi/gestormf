@@ -160,7 +160,7 @@
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">Monto</td>
-                                          <td class="tabla_texto">{{$prestamocredito->monto}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocredito->monto) }}</td>
                                       </tr>
                                       <tr>
                                           <td class="tabla_titulo">Número de Cuotas</td>
@@ -204,22 +204,22 @@
                                       @if($prestamocredito->total_abono>0)
                                       <tr>
                                           <td class="tabla_titulo">Abono</td>
-                                          <td class="tabla_texto">{{$prestamocredito->total_abono}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocredito->total_abono) }}</td>
                                       </tr>
                                       @endif
                                       <tr>
                                           <td class="tabla_titulo">Interes Total</td>
-                                          <td class="tabla_texto">{{$prestamocredito->total_interes}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocredito->total_interes) }}</td>
                                       </tr>
                                       @if($prestamocredito->total_segurodesgravamen>0)
                                       <tr>
                                           <td class="tabla_titulo">Seguro Desgravamen</td>
-                                          <td class="tabla_texto">{{$prestamocredito->total_segurodesgravamen}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocredito->total_segurodesgravamen) }}</td>
                                       </tr>
                                       @endif
                                       <tr>
                                           <td class="tabla_titulo">Total a Pagar</td>
-                                          <td class="tabla_texto">{{$prestamocredito->total_cuotafinaltotal}}</td>
+                                          <td class="tabla_texto">{{ formato_numero_visible($prestamocredito->total_cuotafinaltotal) }}</td>
                                       </tr>
                                   </tbody>
                               </table>
@@ -260,8 +260,8 @@
                           <tr>
                               <td class="tabla_texto" style="text-align:center;">{{ str_pad($value->numero, 2, "0", STR_PAD_LEFT) }}</td>
                               <td class="tabla_texto" style="text-align:center;">{{ date_format(date_create($value->fechavencimiento),"d/m/Y") }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->amortizacion }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->interes }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->amortizacion) }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->interes) }}</td>
                               @if($prestamocredito->total_segurodesgravamen>0)
                               <td class="tabla_texto" style="text-align:right;">{{ $value->seguro }}</td>
                               @endif
@@ -269,32 +269,32 @@
                               <td class="tabla_texto" style="text-align:right;">{{ $value->gastoadministrativo }}</td>
                               @endif
                               @if($prestamocredito->total_acumulado>0)
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->cuotanormal }} ({{ $value->acumulado }})</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->cuotanormal) }} ({{ $value->acumulado }})</td>
                               @endif
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->total }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->total) }}</td>
                               @if($prestamocredito->total_abono>0)
                               <td class="tabla_texto" style="text-align:right;">{{ $value->abono }}</td>
-                              <td class="tabla_texto" style="text-align:right;">{{ $value->totalfinal }}</td>
+                              <td class="tabla_texto" style="text-align:right;">{{ formato_numero_visible($value->totalfinal) }}</td>
                               @endif
                           </tr>
                           @endforeach
                           <tr>
                               <td class="tabla_titulo" colspan="2" style="text-align:right;padding-bottom: 10px;padding-top: 10px;">TOTAL</td>
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_amortizacion}}</td>
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_interes}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_amortizacion) }}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_interes) }}</td>
                               @if($prestamocredito->total_segurodesgravamen>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_segurodesgravamen}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_segurodesgravamen) }}</td>
                               @endif
                               @if($prestamocredito->total_gastoadministrativo>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_gastoadministrativo}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_gastoadministrativo) }}</td>
                               @endif
                               @if($prestamocredito->total_acumulado>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_cuotanormal}} ({{$prestamocredito->total_acumulado}})</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_cuotanormal) }} ({{ formato_numero_visible($prestamocredito->total_acumulado) }})</td>
                               @endif
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_cuotafinal}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_cuotafinal) }}</td>
                               @if($prestamocredito->total_abono>0)
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_abono}}</td>
-                              <td class="tabla_titulo" style="text-align:right;">{{$prestamocredito->total_cuotafinaltotal}}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_abono) }}</td>
+                              <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($prestamocredito->total_cuotafinaltotal) }}</td>
                               @endif
                           </tr>
                           <tbody>
@@ -874,7 +874,7 @@
                                     <table class="table">
                                         <tr>
                                             <td class="tabla_titulo">PAGO MENSUAL</td>
-                                            <td class="tabla_texto">{{$laboralingreso!=''?$laboralingreso->monto:'0.00'}}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($laboralingreso!=''?$laboralingreso->monto:'0.00') }}</td>
                                         </tr>
                                     </table>
                                   </div>
@@ -910,11 +910,11 @@
                                               <tr>
                                                 <td class="tabla_texto">{{ $value->producto }}</td>
                                                 <td class="tabla_texto">{{ $value->cantidad }}</td>
-                                                <td class="tabla_texto">{{ $value->preciounitario }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal_semanal }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal_quincenal }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal_mensual }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciounitario) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal_semanal) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal_quincenal) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal_mensual) }}</td>
                                               </tr>
                                             <?php 
                                             $preciounitario = $preciounitario+$value->preciounitario;
@@ -929,11 +929,11 @@
                                             <tr>
                                               <th class="tabla_titulo"></th>
                                               <th class="tabla_titulo"></th>
-                                              <th class="tabla_titulo">{{ $preciounitario }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal_semanal }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal_quincenal }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal_mensual }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciounitario) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal_semanal) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal_quincenal) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal_mensual) }}</th>
                                             </tr>
                                           </tfoot>
                                       </table>
@@ -970,11 +970,11 @@
                                               <tr>
                                                 <td class="tabla_texto">{{ $value->producto }}</td>
                                                 <td class="tabla_texto">{{ $value->cantidad }}</td>
-                                                <td class="tabla_texto">{{ $value->preciounitario }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal_semanal }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal_quincenal }}</td>
-                                                <td class="tabla_texto">{{ $value->preciototal_mensual }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciounitario) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal_semanal) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal_quincenal) }}</td>
+                                                <td class="tabla_texto">{{ formato_numero_visible($value->preciototal_mensual) }}</td>
                                               </tr>
                                             <?php 
                                             $preciounitario = $preciounitario+$value->preciounitario;
@@ -989,11 +989,11 @@
                                             <tr>
                                               <th class="tabla_titulo"></th>
                                               <th class="tabla_titulo"></th>
-                                              <th class="tabla_titulo">{{ $preciounitario }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal_semanal }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal_quincenal }}</th>
-                                              <th class="tabla_titulo">{{ $preciototal_mensual }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciounitario) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal_semanal) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal_quincenal) }}</th>
+                                              <th class="tabla_titulo">{{ formato_numero_visible($preciototal_mensual) }}</th>
                                             </tr>
                                           </tfoot>
                                       </table>
@@ -1063,13 +1063,13 @@
                                           @foreach ($laboralegresogasto as $value)
                                           <tr>
                                             <td class="tabla_texto">{{ $value->concepto }}</td>
-                                            <td class="tabla_texto">{{ $value->monto }}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($value->monto) }}</td>
                                           </tr>
                                           <?php $total = $total+$value->monto; ?>
                                           @endforeach
                                           <tr>
                                             <td class="tabla_titulo" style="text-aligth:right;">TOTAL</td>
-                                            <td class="tabla_titulo">{{ $total }}</td>
+                                            <td class="tabla_titulo">{{ formato_numero_visible($total) }}</td>
                                           </tr>
                                         </tbody>
                                     </table>
@@ -1096,13 +1096,13 @@
                                           @foreach ($laboralegresogastofamiliares as $value)
                                           <tr>
                                             <td class="tabla_texto">{{ $value->concepto }}</td>
-                                            <td class="tabla_texto">{{ $value->monto }}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($value->monto) }}</td>
                                           </tr>
                                           <?php $total = $total+$value->monto; ?>
                                           @endforeach
                                           <tr>
                                             <td class="tabla_titulo" style="text-aligth:right;">TOTAL</td>
-                                            <td class="tabla_titulo">{{ $total }}</td>
+                                            <td class="tabla_titulo">{{ formato_numero_visible($total) }}</td>
                                           </tr>
                                         </tbody>
                                     </table>
@@ -1126,14 +1126,14 @@
                                           <?php $total = 0; ?>
                                           @foreach ($laboralegresopago as $value)
                                           <tr>
-                                            <td class="tabla_texto">{{ $value->conceptoegresopago }}</td>
-                                            <td class="tabla_texto">{{ $value->monto }}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($value->conceptoegresopago) }}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($value->monto) }}</td>
                                           </tr>
                                           <?php $total = $total+$value->monto; ?>
                                           @endforeach
                                           <tr>
                                             <td class="tabla_titulo" style="text-aligth:right;">TOTAL</td>
-                                            <td class="tabla_titulo">{{ $total }}</td>
+                                            <td class="tabla_titulo">{{ formato_numero_visible($total) }}</td>
                                           </tr>
                                         </tbody>
                                     </table>
@@ -1158,13 +1158,13 @@
                                           @foreach ($laboralotroingreso as $value)
                                           <tr>
                                             <td class="tabla_texto">{{ $value->conceptootroingreso }}</td>
-                                            <td class="tabla_texto">{{ $value->monto }}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($value->monto) }}</td>
                                           </tr>
                                           <?php $total = $total+$value->monto; ?>
                                           @endforeach
                                           <tr>
                                             <td class="tabla_titulo" style="text-aligth:right;">TOTAL</td>
-                                            <td class="tabla_titulo">{{ $total }}</td>
+                                            <td class="tabla_titulo">{{ formato_numero_visible($total) }}</td>
                                           </tr>
                                         </tbody>
                                     </table>
@@ -1189,13 +1189,13 @@
                                           @foreach ($laboralotrogasto as $value)
                                           <tr>
                                             <td class="tabla_texto">{{ $value->conceptootrogasto }}</td>
-                                            <td class="tabla_texto">{{ $value->monto }}</td>
+                                            <td class="tabla_texto">{{ formato_numero_visible($value->monto) }}</td>
                                           </tr>
                                           <?php $total = $total+$value->monto; ?>
                                           @endforeach
                                           <tr>
                                             <td class="tabla_titulo" style="text-aligth:right;">TOTAL</td>
-                                            <td class="tabla_titulo">{{ $total }}</td>
+                                            <td class="tabla_titulo">{{ formato_numero_visible($total) }}</td>
                                           </tr>
                                         </tbody>
                                     </table>
@@ -1224,7 +1224,7 @@
                       <tr>
                         <td class="tabla_texto">{{$value->producto}}</td>
                         <td class="tabla_texto">{{$value->descripcion}}</td>
-                        <td class="tabla_texto">{{$value->valorestimado}}</td>
+                        <td class="tabla_texto">{{ formato_numero_visible($value->valorestimado) }}</td>
                         <td class="tabla_texto">
                           @if($value->idprestamo_documento==1)
                               SIN DOCUMENTOS
@@ -1412,4 +1412,4 @@
     function resultado_index(){
         pagina({route:'{{ url('backoffice/tienda/sistema') }}/{{$tienda->id}}/prestamosolicitud/{{ $prestamocredito->id }}/edit?view=resultado',result:'#cont-resultado'});
     }
-</script>    
+</script>

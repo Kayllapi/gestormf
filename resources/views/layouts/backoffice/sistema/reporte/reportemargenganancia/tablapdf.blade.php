@@ -37,8 +37,8 @@
                   @foreach($productos as $value)
                   <tr>
                       <td class="tabla_subtitulo" style="text-align:left;">{{ $value['nombre'] }}</td>
-                      <td class="tabla_subtitulo" style="text-align:right;">{{ $value['preciocompra'] }}</td>
-                      <td class="tabla_subtitulo" style="text-align:right;">{{ $value['precioventa'] }}</td>
+                      <td class="tabla_subtitulo" style="text-align:right;">{{ formato_numero_visible($value['preciocompra']) }}</td>
+                      <td class="tabla_subtitulo" style="text-align:right;">{{ formato_numero_visible($value['precioventa']) }}</td>
                       <td class="tabla_subtitulo" style="text-align:right;">{{ $value['ganancia'] }}</td>
                       <td class="tabla_subtitulo" style="text-align:right;">{{ $value['gananciapor'] }} %</td>
                   </tr>

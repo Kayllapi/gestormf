@@ -196,7 +196,7 @@
               </tr>
             @foreach($tarifario_producto as $value)
               <tr>
-                <td>{{ $value->monto }}</td>
+                <td>{{ formato_numero_visible($value->monto) }}</td>
                 <td>{{ $value->cuotas }}</td>
                 <td>{{ $value->tem }}</td>
               </tr>
@@ -210,7 +210,7 @@
           <div class="row">
             <input type="hidden" id="monto_cobertura_garantia" value="{{ $credito->monto_cobertura_garantia }}">
             @if($credito->idforma_credito==1)
-            <label class="col-sm-12 col-form-label" ><b>COBERTURA GARANTIA:</b> <span style="font-weight: normal;">{{ $credito->monto_cobertura_garantia }} SOLES</span></label>
+            <label class="col-sm-12 col-form-label" ><b>COBERTURA GARANTIA:</b> <span style="font-weight: normal;">{{ formato_numero_visible($credito->monto_cobertura_garantia) }} SOLES</span></label>
             @endif
           </div>
         </div>
@@ -219,7 +219,7 @@
             <div class="col-sm-3">
               <label class="col-form-label" style="text-align: right;"><b>Interés Total (S/):</b></label>
               <span class="col-form-label" id="interes_total" style="font-weight: normal;">
-                {{ $credito->interes_total }}
+                {{ formato_numero_visible($credito->interes_total) }}
               </span>
             </div>
             <div class="col-sm-3">
@@ -237,7 +237,7 @@
             <div class="col-sm-3">
               <label class="col-form-label" style="text-align: right;"><b>Total a Pagar (S/):</b></label>
               <span class="col-form-label" id="total_pagar" style="font-weight: normal;">
-                {{ $credito->total_pagar }}
+                {{ formato_numero_visible($credito->total_pagar) }}
               </span>
             </div>
           </div>

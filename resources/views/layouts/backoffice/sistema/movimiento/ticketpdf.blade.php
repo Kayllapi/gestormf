@@ -38,7 +38,7 @@
               <tr>
                 <td class="tabla_informativa_subtitulo">MONTO</td>
                 <td class="tabla_informativa_punto">:</td>
-                <td class="tabla_informativa_descripcion">{{ $s_movimiento->monedasimbolo }} {{ $s_movimiento->monto }}</td>
+                <td class="tabla_informativa_descripcion">{{ $s_movimiento->monedasimbolo }} {{ formato_numero_visible($s_movimiento->monto) }}</td>
               </tr>
               <tr>
                 <td class="tabla_informativa_subtitulo">TIPO</td>

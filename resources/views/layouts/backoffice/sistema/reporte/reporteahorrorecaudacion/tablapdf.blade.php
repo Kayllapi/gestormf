@@ -48,12 +48,12 @@
                         <td>{{ sistema_fecha_pdf($value['fecharegistro']) }}</td>
                         <td style="text-align:center;">{{$value['ahorrocodigo']}}</td>
                         <td style="text-align:center;">{{$value['codigo']}}</td>
-                        <td style="text-align:right;">{{$value['monto_total']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($value['monto_total']) }}</td>
                     </tr>
                     @endforeach
                     <tr class="tabla_cabera">
                         <td colspan="6" style="text-align:right;">TOTAL SALDO</td>
-                        <td style="text-align:right;">{{$totalfinal_total}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($totalfinal_total) }}</td>
                     </tr>
             </table>
           @endif
@@ -82,20 +82,20 @@
                         <td style="text-align:left;">{{ sistema_fecha_pdf($valuedetalle['fecharegistro']) }}</td>
                         <td style="text-align:center;">{{$valuedetalle['codigo']}}</td>
                         <td style="text-align:center;">{{$valuedetalle['ahorrocodigo']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['monto_total']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['monto_total']) }}</td>
                     </tr>
                     @endforeach
                     <tr>
                         <td class="tabla_titulo" colspan="5" style="text-align:right;">TOTAL RECAUDACIÓN</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_recaudacion']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_recaudacion']) }}</td>
                     </tr>
                     <tr>
                         <td class="tabla_titulo" colspan="5" style="text-align:right;">TOTAL RETIRO</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_retiro']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_retiro']) }}</td>
                     </tr>
                     <tr>
                         <td class="tabla_titulo" colspan="5" style="text-align:right;">TOTAL SALDO</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_total']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_total']) }}</td>
                     </tr>
             </table>
             <div class="espacio"></div>
@@ -103,7 +103,7 @@
                 <table class="tabla">
                 <tr class="tabla_cabera">
                     <td style="text-align:right;" colspan="5">TOTAL</td>
-                    <td style="text-align:right;width:10%;">{{$totalfinal_total}}</td>
+                    <td style="text-align:right;width:10%;">{{ formato_numero_visible($totalfinal_total) }}</td>
                 </tr>
                 </table>
         @elseif($listarpor==3)
@@ -129,20 +129,20 @@
                         <td style="text-align:left;">{{ sistema_fecha_pdf($valuedetalle['fecharegistro']) }}</td>
                         <td style="text-align:center;">{{$valuedetalle['ahorrocodigo']}}</td>
                         <td style="text-align:center;">{{$valuedetalle['codigo']}}</td>
-                        <td style="text-align:right;">{{$valuedetalle['monto_total']}}</td>
+                        <td style="text-align:right;">{{ formato_numero_visible($valuedetalle['monto_total']) }}</td>
                     </tr>
                     @endforeach
                     <tr>
                         <td class="tabla_titulo" colspan="5" style="text-align:right;">TOTAL RECAUDACIÓN</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_recaudacion']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_recaudacion']) }}</td>
                     </tr>
                     <tr>
                         <td class="tabla_titulo" colspan="5" style="text-align:right;">TOTAL RETIRO</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_retiro']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_retiro']) }}</td>
                     </tr>
                     <tr>
                         <td class="tabla_titulo" colspan="5" style="text-align:right;">TOTAL SALDO</td>
-                        <td class="tabla_titulo" style="text-align:right;">{{$value['total_total']}}</td>
+                        <td class="tabla_titulo" style="text-align:right;">{{ formato_numero_visible($value['total_total']) }}</td>
                     </tr>
                 </table>
                 <div class="espacio"></div>
@@ -150,7 +150,7 @@
                 <table class="tabla">
                 <tr class="tabla_cabera">
                     <td style="text-align:right;" colspan="5">TOTAL</td>
-                    <td style="text-align:right;width:10%;">{{$totalfinal_total}}</td>
+                    <td style="text-align:right;width:10%;">{{ formato_numero_visible($totalfinal_total) }}</td>
                 </tr>
                 </table>
         @endif

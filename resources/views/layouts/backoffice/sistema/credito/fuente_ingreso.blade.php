@@ -122,7 +122,7 @@
                     <td width="33%" style="padding:10px;">
                         <div class="container-informacion">
                             @if($users_prestamo->cargo_laboral_cliente!='')
-                            <p><b>Cargo:</b> {{ $users_prestamo->cargo_laboral_cliente }}</p>
+                            <p><b>Cargo:</b> {{ formato_numero_visible($users_prestamo->cargo_laboral_cliente) }}</p>
                             @endif
                             @if($users_prestamo->area_laboral_cliente!='')
                             <p><b>Área:</b> {{ $users_prestamo->area_laboral_cliente }}</p>

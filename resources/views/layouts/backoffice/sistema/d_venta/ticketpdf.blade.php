@@ -102,8 +102,8 @@
 			</tr>
 			<tr>
 				<td style="white-space: nowrap;text-align: center;">{{ $value->cantidad }}</td>
-				<td style="white-space: nowrap;text-align: center;">{{ $value->preciounitario }}</td>
-				<td style="white-space: nowrap;text-align: right;">{{ $value->total }}</td>
+				<td style="white-space: nowrap;text-align: center;">{{ formato_numero_visible($value->preciounitario) }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($value->total) }}</td>
 			</tr>
 			@endforeach
 			<tr>
@@ -113,7 +113,7 @@
 			<tr>
 				<td colspan="2" style="text-align: right;">Total Venta:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $venta->totalventa }}
+          {{ formato_numero_visible($venta->totalventa) }}
         </td>
 			</tr>
 			<tr>
@@ -138,7 +138,7 @@
             ({{$descvalue->cantidadrepetido}}) {{strtoupper($descvalue->productonombre)}}<br>
             @endforeach 
           </td>
-          <td style="white-space: nowrap;text-align: right;">-{{$value->montodescuento}}</td>   
+          <td style="white-space: nowrap;text-align: right;">-{{ formato_numero_visible($value->montodescuento) }}</td>
         </tr>
       @endforeach 
 			<tr>
@@ -147,7 +147,7 @@
 			<tr>
 				<td colspan="2" style="text-align: right;">TOTAL DESCUENTO:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          -{{ $venta->totaldescuento }}
+          -{{ formato_numero_visible($venta->totaldescuento) }}
         </td>
 			</tr>
 			<tr>
@@ -158,37 +158,37 @@
 			<tr>
 				<td colspan="2" style="text-align: right;">SUB TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $venta->subtotal }}
+          {{ formato_numero_visible($venta->subtotal) }}
         </td>
 			</tr>
 			<tr>
 				<td colspan="2" style="text-align: right;">TOTAL DESCUENTO:</td>
-				<td style="white-space: nowrap;text-align: right;">{{ $venta->descuento_total }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ formato_numero_visible($venta->descuento_total) }}</td>
 			</tr>
       @endif
       @if($venta->s_idtipoentrega==2)
 			<tr>
 				<td colspan="2" style="text-align: right;">SUB TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $venta->subtotal }}
+          {{ formato_numero_visible($venta->subtotal) }}
         </td>
 			</tr>
 			<tr>
 				<td colspan="2" style="text-align: right;">COSTO DE ENVIO:</td>
-				<td style="white-space: nowrap;text-align: right;">{{ number_format($venta->envio, 2, '.', '') }}</td>
+				<td style="white-space: nowrap;text-align: right;">{{ number_format($venta->envio, 2, '.', ',') }}</td>
 			</tr>
       @endif
 			<tr>
 				<td colspan="2" style="text-align: right;">TOTAL:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $venta->total }}
+          {{ formato_numero_visible($venta->total) }}
         </td>
 			</tr>
       @if($venta->total!=$venta->totalredondeado)
 			<tr>
 				<td colspan="2" style="text-align: right;">TOTAL REDONDEADO:</td>
 				<td style="white-space: nowrap;text-align: right;">
-          {{ $venta->totalredondeado }}
+          {{ formato_numero_visible($venta->totalredondeado) }}
         </td>
 			</tr>
       @endif

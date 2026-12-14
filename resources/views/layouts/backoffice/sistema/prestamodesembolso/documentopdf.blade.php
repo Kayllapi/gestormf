@@ -64,27 +64,27 @@
   $documento = str_replace('[credito_numerocuota]', $prestamodesembolso->numerocuota, $documento);
   $documento = str_replace('[credito_cuota]', $prestamodesembolso->monedasimbolo.' '.$prestamodesembolso->cuota, $documento);
   $documento = str_replace('[credito_totalapagar]', $prestamodesembolso->monedasimbolo.' '.$prestamodesembolso->total_cuota, $documento);
-  $documento = str_replace('[credito_totalinteres]', $prestamodesembolso->monedasimbolo.' '.number_format($prestamodesembolso->total_interes, 2, '.', ''), $documento);
+  $documento = str_replace('[credito_totalinteres]', $prestamodesembolso->monedasimbolo.' '.number_format($prestamodesembolso->total_interes, 2, '.', ','), $documento);
   $documento = str_replace('[credito_frecuencia]', $prestamodesembolso->frecuencia_nombre, $documento);
   $documento = str_replace('[credito_garantias]', $credito_garantias, $documento);
-  $documento = str_replace('[credito_garantias_total]', $prestamodesembolso->monedasimbolo.' '.number_format($credito_garantias_total, 2, '.', ''), $documento);
+  $documento = str_replace('[credito_garantias_total]', $prestamodesembolso->monedasimbolo.' '.number_format($credito_garantias_total, 2, '.', ','), $documento);
   $documento = str_replace('[credito_monedasimbolo]', $prestamodesembolso->monedasimbolo, $documento);
       
       
   $cronograma = prestamo_cobranza_cronograma($tienda->id,$prestamodesembolso->id,0,0,1,$prestamodesembolso->numerocuota);
   $documento = str_replace('[credito_moraapagar_cancelada]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_cancelada_moraapagar'], $documento);
   $documento = str_replace('[credito_moraapagar_vencida]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_vencida_moraapagar'], $documento);
-  $documento = str_replace('[credito_totalacuenta]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_pendiente_acuenta'], 2, '.', ''), $documento);
-  $documento = str_replace('[credito_pagominimo]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_vencida_moraapagar']+$prestamodesembolso->total_interes-$cronograma['total_pendiente_acuenta'], 2, '.', ''), $documento);
+  $documento = str_replace('[credito_totalacuenta]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_pendiente_acuenta'], 2, '.', ','), $documento);
+  $documento = str_replace('[credito_pagominimo]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_vencida_moraapagar']+$prestamodesembolso->total_interes-$cronograma['total_pendiente_acuenta'], 2, '.', ','), $documento);
   /*$documento = str_replace('[credito_moraapagar_restante]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_restante_moraapagar'], $documento);
   $documento = str_replace('[credito_moraapagar_pendiente]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_pendiente_moraapagar'], $documento);*/
       
   $documento = str_replace('[credito_cuotas_vencidas]', count($cronograma['cuotas_vencidas']), $documento);
   $documento = str_replace('[credito_dias_moras_vencidas]', $cronograma['primeratraso'], $documento);
-  $documento = str_replace('[credito_deudacapital_cancelada]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_cancelada_cuota'], 2, '.', ''), $documento);
-  $documento = str_replace('[credito_deudacapital_vencida]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_vencida_cuota'], 2, '.', ''), $documento);
-  $documento = str_replace('[credito_deudacapital_restante]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_restante_cuota'], 2, '.', ''), $documento);
-  $documento = str_replace('[credito_deudacapital_pendiente]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_pendiente_cuota'], 2, '.', ''), $documento);
+  $documento = str_replace('[credito_deudacapital_cancelada]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_cancelada_cuota'], 2, '.', ','), $documento);
+  $documento = str_replace('[credito_deudacapital_vencida]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_vencida_cuota'], 2, '.', ','), $documento);
+  $documento = str_replace('[credito_deudacapital_restante]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_restante_cuota'], 2, '.', ','), $documento);
+  $documento = str_replace('[credito_deudacapital_pendiente]', $prestamodesembolso->monedasimbolo.' '.number_format($cronograma['total_pendiente_cuota'], 2, '.', ','), $documento);
   $documento = str_replace('[credito_deuda_cancelada]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_cancelada_cuotapago'], $documento);
   $documento = str_replace('[credito_deuda_vencida]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_vencida_cuotapago'], $documento);
   $documento = str_replace('[credito_deuda_restante]', $prestamodesembolso->monedasimbolo.' '.$cronograma['total_restante_cuotapago'], $documento);

@@ -662,7 +662,7 @@ class CvmovimientointernodineroController extends Controller
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro1(this)'>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format($value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$cuenta}</td>
                               <td style='white-space: nowrap;'>{$numerooperacion}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
@@ -679,7 +679,7 @@ class CvmovimientointernodineroController extends Controller
             $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">Total Retiros (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', ',').'</td>
                   <td colspan="5" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;"></td>
                 </tr>'; 
           
@@ -725,7 +725,7 @@ class CvmovimientointernodineroController extends Controller
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_deposito1(this)' ".$bgcolor.">
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format($value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$cuenta}</td>
                               <td style='white-space: nowrap;'>{$numerooperacion}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
@@ -742,7 +742,7 @@ class CvmovimientointernodineroController extends Controller
             $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">Total Depósitos (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', ',').'</td>
                   <td colspan="5" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;"></td>
                 </tr>'; 
           
@@ -783,7 +783,7 @@ class CvmovimientointernodineroController extends Controller
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro3(this)'>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format($value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
                               <td style='white-space: nowrap;'>{$fecharegistro}</td>
                               <td style='white-space: nowrap;'>{$fecharegularizacion}</td>
@@ -799,7 +799,7 @@ class CvmovimientointernodineroController extends Controller
             $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">Total Retiros (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', ',').'</td>
                   <td colspan="4" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;"></td>
                 </tr>'; 
           
@@ -844,7 +844,7 @@ class CvmovimientointernodineroController extends Controller
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_deposito3(this)' ".$bgcolor.">
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format($value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
                               <td style='white-space: nowrap;'>{$fecharegistro}</td>
                               <td style='white-space: nowrap;'>{$fecharegularizacion}</td>
@@ -860,7 +860,7 @@ class CvmovimientointernodineroController extends Controller
             $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">Total Depósitos (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;">'.number_format($total, 2, '.', ',').'</td>
                   <td colspan="4" style="background-color: #c2c0c2 !important; font-weight: bold; text-align:right;"></td>
                 </tr>'; 
           

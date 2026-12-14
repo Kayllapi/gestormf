@@ -40,7 +40,7 @@
                     <label class="col-form-label" style="text-align: right;">Precio de Venta</label>
                     <input type="text"
                         inputmode="decimal"
-                        class="form-control"
+                        class="form-control monto-venta"
                         style="font-size: 15px; font-weight: bold; width: 50%;"
                         id="venta_precio_venta"
                         value="{{ number_format((float) $cvcompra->valorcomercial, 2, '.', ',') }}" disabled>
@@ -53,7 +53,7 @@
                     <label class="col-form-label" style="text-align: right;">Precio de Venta con Descuento</label>
                     <input type="text"
                         inputmode="decimal"
-                        class="form-control"
+                        class="form-control monto-venta"
                         style="font-size: 15px; font-weight: bold; width: 50%;"
                         id="venta_precio_venta_descuento"
                         value="{{ number_format($precio_venta_descuento, 2, '.', ',') }}" disabled>
@@ -134,8 +134,9 @@
     }
 
     function normalizarMontoVenta() {
-        var input = document.getElementById('venta_montoventa');
-        if (input) input.value = input.value.replace(/,/g, '');
+        $('.monto-venta').each(function() {
+            this.value = this.value.replace(/,/g, '');
+        });
     }
 
     $('#venta_montoventa').on('input', function() {

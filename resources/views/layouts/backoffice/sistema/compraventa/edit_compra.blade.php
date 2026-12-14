@@ -88,7 +88,7 @@
                 <div class="row">
                     <label class="col-sm-6 col-form-label" style="text-align: left;">Valor Compra (S/.) *</label>
                     <div class="col-sm-6">
-                        <input type="text" inputmode="decimal" class="form-control" id="valorcompra" value="{{ number_format((float) $cvcompra->valorcompra, 2, '.', ',') }}" disabled>
+                        <input type="text" inputmode="decimal" class="form-control monto-compra" id="valorcompra" value="{{ number_format((float) $cvcompra->valorcompra, 2, '.', ',') }}" disabled>
                     </div>
                 </div>
             </div>

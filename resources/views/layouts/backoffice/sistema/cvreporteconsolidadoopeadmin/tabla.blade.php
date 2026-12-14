@@ -103,7 +103,7 @@
             },
             success: function (res){
               if (res != '') {
-                modal({ route:"{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje="+res, size: 'modal-sm' });
+                modal({ route:"{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta')}}&mensaje="+encodeURIComponent(res), size: 'modal-sm' });
               }
             }
         })

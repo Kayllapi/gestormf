@@ -7,6 +7,49 @@ use Illuminate\Support\Facades\DB;
 
 class LiquidezPorDia
 {
+    public static function corteCajaAbierta($agencia, string $corte): ?string
+    {
+        $tabla = 'cvmovimientointernodinero';
+        $padre = 'idcvmovimientointernodinero';
+        $movimiento = DB::table($tabla.' as movimiento')
+            ->where('movimiento.idtienda', $agencia)
+            ->where('movimiento.idestadoeliminado', 1)
+            ->where('movimiento.idtipomovimientointerno', 5)
+            ->whereIn('movimiento.idfuenteretiro', [6, 8])
+            ->where('movimiento.fecharegistro', '<=', $corte.' 23:59:59')
+            ->whereExists(function ($query) use ($tabla, $padre) {
+                $query->selectRaw('1')->from($tabla.' as deposito')
+                    ->whereColumn('deposito.'.$padre, 'movimiento.id')
+                    ->where('deposito.idtipomovimientointerno', 6)
+                    ->whereRaw('((movimiento.idfuenteretiro = 6 AND deposito.idfuenteretiro = 1) OR (movimiento.idfuenteretiro = 8 AND deposito.idfuenteretiro = 3))')
+                    ->where('deposito.idestadoeliminado', 1)
+                    ->where('deposito.idresponsable', '<>', 0);
+            })
+            ->orderByDesc('movimiento.fecharegistro')
+            ->orderByDesc('movimiento.id')
+            ->first(['movimiento.idfuenteretiro', 'movimiento.fecharegistro']);
+
+        return $movimiento && (int) $movimiento->idfuenteretiro === 6
+            ? Carbon::parse($movimiento->fecharegistro)->toDateString()
+            : null;
+    }
+
+    public static function saldoCajaReporte($tienda, $agencia, string $corte): ?string
+    {
+        $corteCaja = self::corteCajaAbierta($agencia, $corte);
+        if (!$corteCaja) {
+            return null;
+        }
+
+        $consolidado = self::aplicar(
+            cvconsolidadooperaciones($tienda, $agencia, $corteCaja),
+            $agencia,
+            $corteCaja
+        );
+
+        return self::saldoCajaConIngresosEgresos($consolidado, $agencia, $corteCaja);
+    }
+
     public static function saldoAperturaCierre($agencia, string $corte, bool $compraVenta = true): ?float
     {
         $tabla = $compraVenta ? 'cvmovimientointernodinero' : 'movimientointernodinero';

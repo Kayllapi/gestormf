@@ -45,7 +45,8 @@ class CvreporteconsolidadoopeadminController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
             $co_actual = \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
-            $co_actual['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($co_actual, $request->idagencia, $request->corte);
+            $co_actual['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $request->corte)
+                ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($co_actual, $request->idagencia, $request->corte);
             $arqueoActual = DB::table('cvarqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->first();
             if ($arqueoActual) {
                 $co_actual['resultado'] = number_format((float) $arqueoActual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueoActual), 2, '.', '');
@@ -83,7 +84,8 @@ class CvreporteconsolidadoopeadminController extends Controller
                 $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
                 $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
-                $co_anterior->efectivo_caja_corte = \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
+                $co_anterior->efectivo_caja_corte = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $corteAnterior)
+                    ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
                 $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
             }
 

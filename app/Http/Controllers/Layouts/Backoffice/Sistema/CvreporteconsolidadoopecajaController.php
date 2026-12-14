@@ -70,7 +70,7 @@ class CvreporteconsolidadoopecajaController extends Controller
                 ]);
             }
             $co = cvconsolidadooperaciones($tienda,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
-            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
+            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja,$tienda);
             if((float) $request->total_arqueocaja < (float) $co['efectivo_caja_corte']){
                 return response()->json([
                     'resultado' => 'ERROR',
@@ -85,7 +85,7 @@ class CvreporteconsolidadoopecajaController extends Controller
         }
         elseif($request->input('view') == 'submit_registro_arqueocaja'){
             $co = cvconsolidadooperaciones($tienda,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
-            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
+            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja,$tienda);
 
             $apertura_caja =  DB::table('cvmovimientointernodinero')
                 ->where('cvmovimientointernodinero.idestadoeliminado',1)
@@ -316,7 +316,8 @@ class CvreporteconsolidadoopecajaController extends Controller
             $co_actual = $this->aplicarSaldoAperturaCierre(
                 \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte),
                 $request->idagencia,
-                $request->corte
+                $request->corte,
+                $tienda
             );
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
@@ -389,7 +390,7 @@ class CvreporteconsolidadoopecajaController extends Controller
             $agencias = DB::table('tienda')->get();
             $agencia = DB::table('tienda')->whereId($request->idagencia)->first();
             $consolidadooperaciones = cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte);
-            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre($consolidadooperaciones,$request->idagencia,$request->corte);
+            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre($consolidadooperaciones,$request->idagencia,$request->corte,$tienda);
             $validacionArqueoCaja = validacionArqueoCaja($request->idagencia,$request->corte);
             $arqueocaja = DB::table('cvarqueocaja')->where('idagencia',$request->idagencia)->where('corte',$request->corte)->first();
             $resposanble = DB::table('users')->where('id',$arqueocaja?$arqueocaja->idresponsable:0)->first();
@@ -616,9 +617,10 @@ class CvreporteconsolidadoopecajaController extends Controller
 
     }
 
-    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
+    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte, $tienda): array
     {
-        $consolidado['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($consolidado, $idagencia, $corte);
+        $consolidado['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $idagencia, $corte)
+            ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($consolidado, $idagencia, $corte);
         return $consolidado;
     }
 }

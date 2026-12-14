@@ -46,7 +46,8 @@ class CvreporteconsolidadoopeinstiController extends Controller
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
             $co_actual = LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
-            $co_actual['efectivo_caja_corte'] = LiquidezPorDia::saldoCajaConIngresosEgresos($co_actual, $request->idagencia, $request->corte);
+            $co_actual['efectivo_caja_corte'] = LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $request->corte)
+                ?? LiquidezPorDia::saldoCajaConIngresosEgresos($co_actual, $request->idagencia, $request->corte);
             $co_actual['total_efectivo_ejercicio'] = number_format(
                 (float) $co_actual['saldos_cuentabanco']
                 + (float) $co_actual['saldos_reserva']
@@ -91,7 +92,8 @@ class CvreporteconsolidadoopeinstiController extends Controller
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
                 $co_anterior = (object) LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
-                $co_anterior->efectivo_caja_corte = LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
+                $co_anterior->efectivo_caja_corte = LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $corteAnterior)
+                    ?? LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
                 $co_anterior->total_efectivo_ejercicio = number_format(
                     (float) $co_anterior->saldos_cuentabanco
                     + (float) $co_anterior->saldos_reserva

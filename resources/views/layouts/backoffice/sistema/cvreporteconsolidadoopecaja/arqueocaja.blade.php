@@ -45,18 +45,18 @@
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Efec. Físico en Caja al Arq. S/.:</label>
                 <div class="col-sm-3">
                     <input type="text" class="form-control" 
-                          value="{{$arqueocaja->total}}" disabled>
+                          value="{{ number_format((float) $arqueocaja->total, 2, '.', ',') }}" disabled>
                 </div>
                 <div class="w-100"></div>
                 <label class="col-sm-3 col-form-label">Diferencia de Arqueo S/.:</label>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control" value="{{ number_format((float) $arqueocaja->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueocaja), 2, '.', '') }}" disabled>
+                    <input type="text" class="form-control" value="{{ number_format((float) $arqueocaja->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueocaja), 2, '.', ',') }}" disabled>
                 </div>
               @else
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Saldo Contable en Caja (S/.):</label>
                 <div class="col-sm-4">
                     <input type="text" class="form-control" 
-                          value="{{ $consolidadooperaciones['efectivo_caja_corte'] }}" id="saldocaja_arqueocaja" disabled>
+                          value="{{ number_format((float) $consolidadooperaciones['efectivo_caja_corte'], 2, '.', ',') }}" id="saldocaja_arqueocaja" disabled>
                 </div>
               @endif
               <div class="col-sm-3">
@@ -375,7 +375,7 @@
       $('#moneda_9_total').html(moneda_9.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
       $('#moneda_10_total').html(moneda_10.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
       $('#moneda_11_total').html(moneda_11.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      $('#total_efectivo_caja_arqueo').val('S/. '+total_efectivo_caja_arqueo.toFixed(2));
+      $('#total_efectivo_caja_arqueo').val('S/. '+total_efectivo_caja_arqueo.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
       $('#total_arqueocaja').val(total_efectivo_caja_arqueo.toFixed(2));
     }
 </script> 

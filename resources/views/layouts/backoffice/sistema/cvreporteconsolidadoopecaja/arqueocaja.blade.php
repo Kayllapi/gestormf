@@ -113,7 +113,7 @@
                 @else
                   @if($consolidadooperaciones['validacion_operaciones_cuenta_banco']=='VERIFICADO' ||
                     $consolidadooperaciones['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES')
-                    @if($consolidadooperaciones['saldos_operaciones_efectivo_validacion_recepcionado']==0)
+                    @if($consolidadooperaciones['saldos_operaciones_efectivo_validacion_cantidad']==0)
                       @if($consolidadooperaciones['habilitacion_gestion_liquidez1']>0)
                         <div class="alert alert-danger">
                           <b>Falta confirmar, HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )!!</b>

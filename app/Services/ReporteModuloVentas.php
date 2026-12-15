@@ -93,8 +93,9 @@ class ReporteModuloVentas
             'resultado' => '0.00',
             'saldos_operaciones_efectivo_validacion_existe' => false,
             'saldos_operaciones_efectivo_validacion_cantidad' => 0,
+            'saldos_operaciones_efectivo_validacion_recepcionado' => 0,
         ];
-    }
+    }   
 
     /** Construye todos los datos que consume el PDF para una agencia y corte. */
     public function generarDatosReporte($tienda, $agencia, string $corte): array
@@ -434,6 +435,7 @@ class ReporteModuloVentas
         $datos['saldos_operaciones_efectivo_validacion_existe'] = (clone $query)->exists();
         $datos['saldos_operaciones_efectivo_validacion_cantidad'] = (clone $query)
             ->where('validar_estado', 0)->count();
+        $datos['saldos_operaciones_efectivo_validacion_recepcionado'] = (clone $query)->count();
 
         return $datos;
     }

@@ -15,7 +15,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;">Monto S/.:</label>
                 <div class="col-sm-8">
-                  <input type="number" class="form-control" id="monto_retiro1" value="{{$movimientointernodinero->monto}}" step="any" disabled>
+                  <input type="text" class="form-control" id="monto_retiro1" value="{{ number_format((float) $movimientointernodinero->monto, 2, '.', ',') }}" disabled>
                 </div>
               </div>
               @if($movimientointernodinero->idbanco!=0)

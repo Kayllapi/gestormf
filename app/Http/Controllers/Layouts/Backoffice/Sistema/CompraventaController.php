@@ -1041,10 +1041,13 @@ class CompraventaController extends Controller
                 $request->idagencia,
                 $request->corte
             );
-            $saldoCaja = (float) \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos(
-                $co_actual,
-                $request->idagencia,
-                $request->corte
+            $saldoCaja = (float) (
+                \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $request->corte)
+                ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos(
+                    $co_actual,
+                    $request->idagencia,
+                    $request->corte
+                )
             );
             if ($saldoCaja > $tienda->credito_limitemaximo_caja) {
                 $calculo = $saldoCaja - $tienda->credito_limitemaximo_caja;

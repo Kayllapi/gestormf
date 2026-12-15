@@ -29,7 +29,7 @@
               <div class="row">
                 <label class="col-sm-3 col-form-label" style="text-align: right;">Monto S/.:</label>
                 <div class="col-sm-2">
-                  <input type="number" class="form-control" id="monto" step="any">
+                  <input type="text" inputmode="decimal" autocomplete="off" class="form-control formato-monto" id="monto">
                 </div>
                 <label class="col-sm-2 col-form-label" style="text-align: right;">Descripción:</label>
                 <div class="col-sm-5">
@@ -111,6 +111,7 @@
 
     function valid_registro(){
         var idtipooperacion = $('#idtipooperacion').val();
+        normalizarMontosFormulario('#form_asignacioncapital .formato-monto');
         callback({
             route: '{{ url('backoffice/'.$tienda->id.'/cvasignacioncapital') }}',
             method: 'POST',
@@ -125,6 +126,7 @@
     }
   
     function submit_registro(){
+        normalizarMontosFormulario('#form_asignacioncapital .formato-monto');
         callback({
             route: '{{ url('backoffice/'.$tienda->id.'/cvasignacioncapital') }}',
             method: 'POST',
@@ -139,3 +141,4 @@
         }) 
     }
 </script>
+@include('app.nuevosistema.formato_monto')

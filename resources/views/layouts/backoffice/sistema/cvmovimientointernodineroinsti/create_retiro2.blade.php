@@ -20,7 +20,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;">Monto S/.:</label>
                 <div class="col-sm-8">
-                  <input type="number" class="form-control" id="monto_retiro2" step="any">
+                  <input type="text" inputmode="decimal" autocomplete="off" class="form-control formato-monto" id="monto_retiro2">
                 </div>
               </div>
               <div style="display:none;" id="cont_banco_retiro2">
@@ -79,6 +79,7 @@
 
     function valid_registro_retiro2(){
       var idfuenteretiro_retiro2 = $('#idfuenteretiro_retiro2').val();
+      normalizarMontosFormulario('#form_movimientointernodinero_retiro2 .formato-monto');
       callback({
           route: '{{ url('backoffice/'.$tienda->id.'/cvmovimientointernodineroinsti') }}',
           method: 'POST',
@@ -95,6 +96,7 @@
     }
   
     function submit_registro_retiro2(){
+      normalizarMontosFormulario('#form_movimientointernodinero_retiro2 .formato-monto');
       callback({
           route: '{{ url('backoffice/'.$tienda->id.'/cvmovimientointernodineroinsti') }}',
           method: 'POST',
@@ -112,3 +114,4 @@
       })
     }
 </script>
+@include('app.nuevosistema.formato_monto')

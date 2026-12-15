@@ -1,5 +1,5 @@
 <form action="javascript:;" 
-    onsubmit="callback({
+    onsubmit="normalizarMontosFormulario($(this).find('.formato-monto')); callback({
         route: '{{ url('backoffice/'.$tienda->id.'/cvingresoextraordinario') }}',
         method: 'POST',
         data:{
@@ -16,7 +16,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;">Monto S/.:</label>
                 <div class="col-sm-2">
-                  <input type="number" class="form-control" id="monto" step="any">
+                  <input type="text" inputmode="decimal" autocomplete="off" class="form-control formato-monto" id="monto">
                 </div>
               </div>
               <div class="row">
@@ -100,3 +100,4 @@
       }
   });
 </script>
+@include('app.nuevosistema.formato_monto')

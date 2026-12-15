@@ -26,7 +26,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;">Monto S/.:</label>
                 <div class="col-sm-2">
-                  <input type="number" class="form-control" id="monto" value="{{$asignacioncapital->monto}}" step="any" disabled>
+                  <input type="text" class="form-control" id="monto" value="{{ number_format((float) $asignacioncapital->monto, 2, '.', ',') }}" disabled>
                 </div>
               </div>
               <div class="row">

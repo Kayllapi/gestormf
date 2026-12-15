@@ -150,7 +150,7 @@
                 $html .= "<tr>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$cuenta}</td>
                               <td style='white-space: nowrap;'>{$numerooperacion}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
@@ -202,7 +202,7 @@
                 $html .= "<tr>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$cuenta}</td>
                               <td style='white-space: nowrap;'>{$numerooperacion}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
@@ -255,7 +255,7 @@
                 $html .= "<tr>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
                               <td style='white-space: nowrap;'>".e(sistema_fecha_pdf($fecharegistro))."</td>
                               <td style='white-space: nowrap;'>".e(sistema_fecha_pdf($fecharegularizacion))."</td>
@@ -305,7 +305,7 @@
                 $html .= "<tr>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
                               <td style='white-space: nowrap;'>".e(sistema_fecha_pdf($fecharegistro))."</td>
                               <td style='white-space: nowrap;'>".e(sistema_fecha_pdf($fecharegularizacion))."</td>

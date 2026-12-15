@@ -164,7 +164,7 @@
                               <td>".e(sistema_fecha_pdf($fecharegistro))."</td>
                               <td><span style='{$subrayado_sincolor}'>{$value->credito_tipooperacionnombre}</span></td>
                               <td>{$value->credito_tipodestinonombre}</td>
-                              <td style='text-align: right;{$style}'><span style='{$subrayado}'>{$signo}{$value->monto}</span></td>
+                              <td style='text-align: right;{$style}'><span style='{$subrayado}'>{$signo}".number_format((float) $value->monto, 2, '.', ',')."</span></td>
                               <td>{$cuenta}</td>
                               <td>{$numerooperacion}</td>
                               <td>{$value->descripcion}</td>

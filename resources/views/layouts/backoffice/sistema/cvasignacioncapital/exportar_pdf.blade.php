@@ -153,7 +153,7 @@
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
                               <td>{$value->credito_tipooperacionnombre}</td>
                               <td>{$value->credito_tipodestinonombre}</td>
-                              <td style='text-align: right;'>{$value->monto}</td>
+                              <td style='text-align: right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td>{$cuenta}</td>
                               <td>{$numerooperacion}</td>
                               <td>{$value->descripcion}</td>

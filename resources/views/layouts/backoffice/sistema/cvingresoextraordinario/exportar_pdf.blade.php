@@ -156,7 +156,7 @@
                 $html .= "<tr>
                               <td>".($key+1)."</td>
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
-                              <td style='text-align: right;'>{$value->monto}</td>
+                              <td style='text-align: right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td>".e(sistema_fecha_pdf($fechapago))."</td>
                               <td>{$value->descripcion}</td>
                               <td>{$value->s_sustento_comprobantenombre}</td>

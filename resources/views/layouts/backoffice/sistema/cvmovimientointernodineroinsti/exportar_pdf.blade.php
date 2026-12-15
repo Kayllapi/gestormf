@@ -151,7 +151,7 @@
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro1(this)'>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$cuenta}</td>
                               <td style='white-space: nowrap;'>{$numerooperacion}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>
@@ -204,7 +204,7 @@
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_deposito1(this)'>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
-                              <td style='white-space: nowrap;text-align:right;'>{$value->monto}</td>
+                              <td style='white-space: nowrap;text-align:right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td style='white-space: nowrap;'>{$cuenta}</td>
                               <td style='white-space: nowrap;'>{$numerooperacion}</td>
                               <td style='white-space: nowrap;'>{$value->descripcion}</td>

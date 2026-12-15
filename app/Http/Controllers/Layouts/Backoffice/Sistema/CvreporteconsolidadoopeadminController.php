@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Layouts\Backoffice\Sistema;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use DB;
-use Auth;
 use Carbon\Carbon;
 use PDF;
 
@@ -13,7 +12,6 @@ class CvreporteconsolidadoopeadminController extends Controller
 {
     public function index(Request $request,$idtienda)
     {
-        //$request->user()->authorizeRoles($request->path(),$idtienda);
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
       
         if($request->input('view') == 'tabla'){
@@ -23,36 +21,14 @@ class CvreporteconsolidadoopeadminController extends Controller
                 'agencias' => $agencias,
             ]);
         }
-            
-    }
-  
-    public function create(Request $request,$idtienda)
-    {
-        
-    }
-  
-    public function store(Request $request, $idtienda)
-    {
-        
-    }
-
-    public function show(Request $request, $idtienda, $id)
-    {
     }
 
     public function edit(Request $request, $idtienda, $id)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
-            $co_actual = \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
-            $co_actual['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $request->corte)
-                ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($co_actual, $request->idagencia, $request->corte);
-            $arqueoActual = DB::table('cvarqueocaja')->where('idagencia', $request->idagencia)->where('corte', $request->corte)->first();
-            if ($arqueoActual) {
-                $co_actual['resultado'] = number_format((float) $arqueoActual->total - \App\Services\LiquidezPorDia::saldoContableArqueo($arqueoActual), 2, '.', '');
-            } else {
-                $co_actual['resultado'] = '0.00';
-            }
+            $reporteModuloVentas = new \App\Services\ReporteModuloVentas();
+            $co_actual = $reporteModuloVentas->generarDatosReporte($tienda, $request->idagencia, $request->corte);
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
@@ -81,12 +57,7 @@ class CvreporteconsolidadoopeadminController extends Controller
 
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
-                $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
-                $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
-                $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
-                $co_anterior->efectivo_caja_corte = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $corteAnterior)
-                    ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
-                $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
+                $co_anterior = (object) $reporteModuloVentas->generarDatosReporte($tienda, $request->idagencia, $corteAnterior);
             }
 
             $data_actual = DB::table('cvmovimientointernodinero as apertura')
@@ -118,23 +89,13 @@ class CvreporteconsolidadoopeadminController extends Controller
             return $pdf->stream('REPORTE_CONSOLIDADO_OPE_ADMIN.pdf');
         }
         else if($request->input('view') == 'validar_limites') {
-            $co_actual = cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte);
+            $co_actual = (new \App\Services\ReporteModuloVentas())
+                ->generarDatosReporte($tienda, $request->idagencia, $request->corte);
             if ($co_actual['saldos_reserva'] > $tienda->credito_limitemaximo_reserva) {
                 $calculo = $co_actual['saldos_reserva'] - $tienda->credito_limitemaximo_reserva;
                 $mensaje = 'El saldo de Reserva CF excede el límite máximo permitido. Depositar a Banco: '.number_format($calculo, 2, '.', ',');
                 return $mensaje;
             }
         }
-    }
-
-    public function update(Request $request, $idtienda, $id)
-    {
-        
-    }
-
-
-    public function destroy(Request $request, $idtienda, $id)
-    {
-
     }
 }

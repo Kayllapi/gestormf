@@ -84,6 +84,7 @@ class ReporteModuloVentas
 
             'total_efectivo_ejercicio' => '0.00',
             'incremental_capital_asignado' => '0.00',
+            'indicador_reserva_legal' => '0.00',
             'validacion_operaciones_cuenta_banco' => 'SIN OPERACIONES',
             'validacion_operaciones_cuenta_banco_cant' => 0,
             'validacion_cantidad' => 0,
@@ -482,6 +483,12 @@ class ReporteModuloVentas
 
         return array_replace($datos, [
             'total_efectivo_ejercicio' => number_format($totalEfectivo, 2, '.', ''),
+            'indicador_reserva_legal' => number_format(
+                (float) $datos['saldos_cuentabanco'] + (float) $datos['saldos_caja'],
+                2,
+                '.',
+                ''
+            ),
             'incremental_capital_asignado' => number_format(
                 $totalEfectivo - (float) $datos['saldos_capitalasignada'],
                 2,

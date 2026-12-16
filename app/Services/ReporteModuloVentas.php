@@ -225,12 +225,16 @@ class ReporteModuloVentas
         };
         $retiroReservaCaja = $movimientoRegistrado(1, 6);
         $depositoReservaCaja = $depositoConfirmado(1, 6, 2, 1);
+        $retiroAperturaCaja = $movimientoRegistrado(5, 6);
+        $depositoCierreCajaReserva = $depositoConfirmado(5, 8, 6, 3);
         $retiroCajaReserva = $movimientoRegistrado(1, 8);
         $depositoCajaReserva = $depositoConfirmado(1, 8, 2, 3);
         $retiroBancoReserva = $movimientoRegistrado(3, 10);
         $depositoBancoReserva = $depositoConfirmado(3, 10, 4, 5);
         $retiroCajaBanco = $movimientoRegistrado(1, 9);
-        $saldoReserva = $capitalDepositosReserva - $capitalRetirosReserva - $retiroReservaCaja + $depositoCajaReserva + $depositoBancoReserva;
+        $saldoReserva = $capitalDepositosReserva - $capitalRetirosReserva
+            - $retiroReservaCaja - $retiroAperturaCaja
+            + $depositoCajaReserva + $depositoCierreCajaReserva + $depositoBancoReserva;
 
         $depositosCaja = $acumulado('cvasignacioncapital', 'monto', [
             'idestadoeliminado' => 1, 'responsable_no_cero' => true, 'idtipodestino' => 1, 'idtipooperacion' => 4,
@@ -473,10 +477,18 @@ class ReporteModuloVentas
             $saldoBase = (float) $this->calcularSaldos($this->datosIniciales(), $agencia, $fechaCalculoCaja)['saldos_caja'];
         }
         $movimientosCaja = $this->calcularIngresosEgresosPorCaja($this->datosIniciales(), $agencia, $fechaCalculoCaja);
-        $movimientosInternosCaja = $fechaUltimoMovimiento
-            ? (float) $datos['dep_caja_reservacf'] + (float) $datos['dep_caja_banco']
-                - (float) $datos['ret_caja_reservacf_sum'] - (float) $datos['ret_caja_banco_sum']
-            : 0.0;
+        $movimientosInternosCaja = 0.0;
+        if ($fechaUltimoMovimiento) {
+            $movimientosInternosFechaCalculo = $this->calcularMovimientosInternos(
+                $this->datosIniciales(),
+                $agencia,
+                $fechaCalculoCaja
+            );
+            $movimientosInternosCaja = (float) $movimientosInternosFechaCalculo['dep_caja_reservacf']
+                + (float) $movimientosInternosFechaCalculo['dep_caja_banco']
+                - (float) $movimientosInternosFechaCalculo['ret_caja_reservacf_sum']
+                - (float) $movimientosInternosFechaCalculo['ret_caja_banco_sum'];
+        }
         $efectivoContable = (float) $saldoBase
             + $movimientosInternosCaja
             + (float) $movimientosCaja['ingresoyegresocaja_ingreso_cvventa']

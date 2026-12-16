@@ -382,16 +382,12 @@ class CvmovimientointernodineroController extends Controller
             }
 
             if($request->idfuenteretiro_retiro3 == 8){
-                $tienda = DB::table('tienda')->whereId(user_permiso()->idtienda)->first();
-                $co = cvconsolidadooperaciones($tienda,user_permiso()->idtienda,$fechaCorte);
-                $saldoCajaAbierta = \App\Services\LiquidezPorDia::saldoCajaReporte(
+                $datosReporte = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
                     $tienda,
-                    user_permiso()->idtienda,
+                    $idtienda,
                     $fechaCorte
                 );
-                $saldoContable = $saldoCajaAbierta !== null
-                    ? (float) $saldoCajaAbierta
-                    : \App\Services\LiquidezPorDia::saldoCierreCaja($co, user_permiso()->idtienda, $fechaCorte);
+                $saldoContable = (float) $datosReporte['efectivo_caja_corte'];
 
                 if (!\App\Services\LiquidezPorDia::montoCierreCoincide($request->monto_retiro3, $saldoContable)) {
                     return response()->json([
@@ -486,10 +482,12 @@ class CvmovimientointernodineroController extends Controller
                         'mensaje'   => 'Falta arquear caja '.Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y').'!!'
                     ]);
                 }
-                $saldoCajaAbierta = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $idtienda, $fechaCorte);
-                $saldoContable = $saldoCajaAbierta !== null
-                    ? (float) $saldoCajaAbierta
-                    : \App\Services\LiquidezPorDia::saldoCierreCaja($consolidadooperaciones, $idtienda, $fechaCorte);
+                $datosReporte = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                    $tienda,
+                    $idtienda,
+                    $fechaCorte
+                );
+                $saldoContable = (float) $datosReporte['efectivo_caja_corte'];
                 if (!\App\Services\LiquidezPorDia::montoCierreCoincide($request->monto_retiro3, $saldoContable)) {
                     return response()->json([
                         'resultado' => 'ERROR',
@@ -1504,14 +1502,12 @@ class CvmovimientointernodineroController extends Controller
                 if ($arqueo) {
                     $tienda = DB::table('tienda')->whereId($arqueo->idagencia)->first();
                     $co = cvconsolidadooperaciones($tienda,$arqueo->idagencia,$arqueo->corte);
-                    $saldoCajaAbierta = \App\Services\LiquidezPorDia::saldoCajaReporte(
+                    $datosReporte = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
                         $tienda,
                         $arqueo->idagencia,
                         $arqueo->corte
                     );
-                    $efectivo_caja_corte_congelado = $saldoCajaAbierta !== null
-                        ? (float) $saldoCajaAbierta
-                        : \App\Services\LiquidezPorDia::saldoCierreCaja($co, $arqueo->idagencia, $arqueo->corte);
+                    $efectivo_caja_corte_congelado = (float) $datosReporte['efectivo_caja_corte'];
                     $resultado_congelado = round((float) $arqueo->total - $efectivo_caja_corte_congelado, 2);
                 }
     

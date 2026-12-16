@@ -145,6 +145,7 @@ class ReporteModuloVentas
         $bancos = DB::table('banco')->where('estado', 'ACTIVO')->where('idtienda', $agencia)->get();
         $saldosBancos = [];
         $totalBancos = 0.0;
+        $depositosBancoCaja = 0.0;
         foreach ($bancos as $banco) {
             $asignado = $acumulado('cvasignacioncapital', 'monto', [
                 'idestadoeliminado' => 1, 'responsable_no_cero' => true,
@@ -154,17 +155,29 @@ class ReporteModuloVentas
                 'idestadoeliminado' => 1, 'responsable_no_cero' => true,
                 'idtipooperacion' => 2, 'idbanco' => $banco->id,
             ]);
-            $sumaMovimientoBanco = function (int $fuente) use ($agencia, $hasta, $banco) {
+            $retiroMovimientoBanco = function (int $tipo, int $fuente) use ($agencia, $hasta, $banco) {
+                return (float) DB::table('cvmovimientointernodinero as movimiento')
+                    ->where('movimiento.idtienda', $agencia)->where('movimiento.idestadoeliminado', 1)
+                    ->where('movimiento.idtipomovimientointerno', $tipo)
+                    ->where('movimiento.idfuenteretiro', $fuente)->where('movimiento.idbanco', $banco->id)
+                    ->where('movimiento.fecharegistro', '<=', $hasta)->sum('movimiento.monto');
+            };
+            $depositoMovimientoBanco = function (int $tipoRetiro, int $fuenteRetiro, int $tipoDeposito, int $fuenteDeposito) use ($agencia, $hasta, $banco) {
                 return (float) DB::table('cvmovimientointernodinero as movimiento')
                     ->join('cvmovimientointernodinero as deposito', 'movimiento.id', '=', 'deposito.idcvmovimientointernodinero')
                     ->where('movimiento.idtienda', $agencia)->where('movimiento.idestadoeliminado', 1)
-                    ->where('movimiento.idfuenteretiro', $fuente)->where('movimiento.idbanco', $banco->id)
-                    ->where('deposito.idresponsable', '<>', 0)->where('movimiento.fecharegistro', '<=', $hasta)
-                    ->sum('movimiento.monto');
+                    ->where('movimiento.idtipomovimientointerno', $tipoRetiro)->where('movimiento.idfuenteretiro', $fuenteRetiro)
+                    ->where('deposito.idtipomovimientointerno', $tipoDeposito)->where('deposito.idfuenteretiro', $fuenteDeposito)
+                    ->where('movimiento.idbanco', $banco->id)->where('deposito.idresponsable', '<>', 0)
+                    ->where('deposito.idestadoeliminado', 1)->where('movimiento.fecharegistro', '<=', $hasta)
+                    ->where('deposito.fecharegistro', '<=', $hasta)
+                    ->sum('deposito.monto');
             };
-            $retiroBancoCaja = $sumaMovimientoBanco(7);
-            $retiroCajaBanco = $sumaMovimientoBanco(9);
-            $retiroBancoReserva = $sumaMovimientoBanco(10);
+            $retiroBancoCaja = $retiroMovimientoBanco(1, 7);
+            $depositoBancoCaja = $depositoMovimientoBanco(1, 7, 2, 2);
+            $depositosBancoCaja += $depositoBancoCaja;
+            $depositoCajaBanco = $depositoMovimientoBanco(1, 9, 2, 4);
+            $retiroBancoReserva = $retiroMovimientoBanco(3, 10);
             $gastos = $acumulado('cvgastoadministrativooperativo', 'monto', [
                 'idestadoeliminado' => 1, 'idformapago' => 2, 'idbanco' => $banco->id,
             ]);
@@ -177,7 +190,7 @@ class ReporteModuloVentas
             $ventas = $acumulado('cvventa', 'venta_montoventa', [
                 'idestadoeliminado' => 1, 'venta_idformapago' => 2, 'venta_idbanco' => $banco->id,
             ]);
-            $saldo = $asignado - $retirado - $retiroBancoCaja + $retiroCajaBanco - $retiroBancoReserva
+            $saldo = $asignado - $retirado - $retiroBancoCaja + $depositoCajaBanco - $retiroBancoReserva
                 - $gastos + $extraordinarios - $compras + $ventas;
             $totalBancos += $saldo;
             $saldosBancos[] = [
@@ -194,23 +207,30 @@ class ReporteModuloVentas
         $capitalRetirosReserva = $acumulado('cvasignacioncapital', 'monto', [
             'idestadoeliminado' => 1, 'responsable_no_cero' => true, 'idtipodestino' => 2, 'idtipooperacion' => 2,
         ]);
-        $movimientoConfirmado = function (int $tipo, int $fuente, bool $requiereCierre = false) use ($agencia, $hasta) {
+        $movimientoRegistrado = function (int $tipo, int $fuente) use ($agencia, $hasta) {
+            return (float) DB::table('cvmovimientointernodinero')
+                ->where('idtienda', $agencia)->where('idestadoeliminado', 1)
+                ->where('idtipomovimientointerno', $tipo)->where('idfuenteretiro', $fuente)
+                ->where('fecharegistro', '<=', $hasta)->sum('monto');
+        };
+        $depositoConfirmado = function (int $tipoRetiro, int $fuenteRetiro, int $tipoDeposito, int $fuenteDeposito) use ($agencia, $hasta) {
             $query = DB::table('cvmovimientointernodinero as movimiento')
                 ->join('cvmovimientointernodinero as deposito', 'movimiento.id', '=', 'deposito.idcvmovimientointernodinero')
                 ->where('movimiento.idtienda', $agencia)->where('movimiento.idestadoeliminado', 1)
-                ->where('movimiento.idtipomovimientointerno', $tipo)->where('movimiento.idfuenteretiro', $fuente)
-                ->where('deposito.idresponsable', '<>', 0)->where('movimiento.fecharegistro', '<=', $hasta);
-            if ($requiereCierre) {
-                $query->where('movimiento.idcvarqueocaja_cierre', '<>', 0);
-            }
-            return (float) $query->sum('movimiento.monto');
+                ->where('movimiento.idtipomovimientointerno', $tipoRetiro)->where('movimiento.idfuenteretiro', $fuenteRetiro)
+                ->where('deposito.idtipomovimientointerno', $tipoDeposito)->where('deposito.idfuenteretiro', $fuenteDeposito)
+                ->where('deposito.idestadoeliminado', 1)->where('deposito.idresponsable', '<>', 0)
+                ->where('movimiento.fecharegistro', '<=', $hasta)->where('deposito.fecharegistro', '<=', $hasta);
+            return (float) $query->sum('deposito.monto');
         };
-        $retiroReservaCaja = $movimientoConfirmado(1, 6);
-        $retiroCajaReserva = $movimientoConfirmado(1, 8);
-        $retiroBancoReserva = $movimientoConfirmado(3, 10, true);
-        $retiroBancoCaja = $movimientoConfirmado(1, 7);
-        $retiroCajaBanco = $movimientoConfirmado(1, 9);
-        $saldoReserva = $capitalDepositosReserva - $capitalRetirosReserva - $retiroReservaCaja + $retiroCajaReserva + $retiroBancoReserva;
+        $retiroReservaCaja = $movimientoRegistrado(1, 6);
+        $depositoReservaCaja = $depositoConfirmado(1, 6, 2, 1);
+        $retiroCajaReserva = $movimientoRegistrado(1, 8);
+        $depositoCajaReserva = $depositoConfirmado(1, 8, 2, 3);
+        $retiroBancoReserva = $movimientoRegistrado(3, 10);
+        $depositoBancoReserva = $depositoConfirmado(3, 10, 4, 5);
+        $retiroCajaBanco = $movimientoRegistrado(1, 9);
+        $saldoReserva = $capitalDepositosReserva - $capitalRetirosReserva - $retiroReservaCaja + $depositoCajaReserva + $depositoBancoReserva;
 
         $depositosCaja = $acumulado('cvasignacioncapital', 'monto', [
             'idestadoeliminado' => 1, 'responsable_no_cero' => true, 'idtipodestino' => 1, 'idtipooperacion' => 4,
@@ -225,7 +245,7 @@ class ReporteModuloVentas
         $gastosCaja = $acumulado('cvgastoadministrativooperativo', 'monto', ['idestadoeliminado' => 1, 'idformapago' => 1]);
         $comprasCaja = $acumulado('cvcompra', 'valorcompra', ['idestadoeliminado' => 1, 'compra_idformapago' => 1]);
         $ventasCaja = $acumulado('cvventa', 'venta_montoventa', ['idestadoeliminado' => 1, 'venta_idformapago' => 1]);
-        $saldoCaja = $depositosCaja - $retirosCaja + $retiroReservaCaja + $retiroBancoCaja
+        $saldoCaja = $depositosCaja - $retirosCaja + $depositoReservaCaja + $depositosBancoCaja
             - $retiroCajaReserva - $retiroCajaBanco + $incrementosCaja + $extraordinariosCaja
             - $gastosCaja - $comprasCaja + $ventasCaja;
 
@@ -453,7 +473,12 @@ class ReporteModuloVentas
             $saldoBase = (float) $this->calcularSaldos($this->datosIniciales(), $agencia, $fechaCalculoCaja)['saldos_caja'];
         }
         $movimientosCaja = $this->calcularIngresosEgresosPorCaja($this->datosIniciales(), $agencia, $fechaCalculoCaja);
+        $movimientosInternosCaja = $fechaUltimoMovimiento
+            ? (float) $datos['dep_caja_reservacf'] + (float) $datos['dep_caja_banco']
+                - (float) $datos['ret_caja_reservacf_sum'] - (float) $datos['ret_caja_banco_sum']
+            : 0.0;
         $efectivoContable = (float) $saldoBase
+            + $movimientosInternosCaja
             + (float) $movimientosCaja['ingresoyegresocaja_ingreso_cvventa']
             + (float) $movimientosCaja['ingresoyegresocaja_ingreso_incrementocapital']
             + (float) $movimientosCaja['ingresoyegresocaja_ingreso_ingresosextraordinarios']

@@ -261,7 +261,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_ingreso_cvventas ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
@@ -301,7 +301,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_ingreso_incrementocapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
@@ -341,7 +341,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_ingreso_ingresosextraordinarios_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
@@ -381,7 +381,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:right;"><b>{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_egreso_cvcompras ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</b></td>
             </tr>
@@ -421,7 +421,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_egreso_reduccioncapital_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
@@ -461,7 +461,7 @@
                 @endif
               </td>
               <td></td>
-              <td style="text-align:right;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:right;">{{ formato_numero_visible(collect($co_anterior->ingresoyegresobanco_egreso_gastosadministrativosyoperativos_bancos ?? [])->first(fn ($anterior) => $anterior['banco_nombre'] === $value['banco_nombre'] && $anterior['banco_cuenta'] === $value['banco_cuenta'])['banco'] ?? '0.00' ) }}</td>
             </tr>
@@ -505,10 +505,10 @@
               <td></td>
               <td></td>
               <td colspan="2" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;padding-right:30px;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;padding-right:30px;">{{ formato_numero_visible($value['banco']) }}</td>
               <td style="width:50px;"></td>
               <td style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;">{{ $value['banco_dep'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco_dep']) }}</td>
               <td></td>
               <td></td>
               <td></td>
@@ -544,10 +544,10 @@
               <td></td>
               <td></td>
               <td colspan="2" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;padding-right:30px;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;padding-right:30px;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;">{{ $value['banco_dep'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco_dep']) }}</td>
               <td></td>
               <td></td>
               <td></td>
@@ -582,10 +582,10 @@
               <td></td>
               <td></td>
               <td colspan="2" style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;padding-right:30px;">{{ $value['banco'] }}</td>
+              <td style="text-align:right;padding-right:30px;">{{ formato_numero_visible($value['banco']) }}</td>
               <td></td>
               <td style="text-align:left;">{{ $value['banco_nombre'] }}: {{ $value['banco_cuenta'] }}</td>
-              <td style="text-align:right;">{{ $value['banco_dep'] }}</td>
+              <td style="text-align:right;">{{ formato_numero_visible($value['banco_dep']) }}</td>
               <td></td>
               <td></td>
               <td></td>

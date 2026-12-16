@@ -158,10 +158,10 @@
                                         <td>".e(sistema_fecha_pdf($fecharegistro))."</td>
                                         <td>{$descripcion}</td>
                                         <td>{$value->serie_motor_partida}</td>
-                                        <td style='text-align: right;'>{$value->valorcompra}</td>
-                                        <td style='text-align: right;'>{$value->valorcomercial}</td>
-                                        <td style='text-align: right;'>{$value->venta_precio_venta_descuento}</td>
-                                        <td style='text-align: right;'>{$value->venta_montoventa}</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->valorcompra, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->valorcomercial, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->venta_precio_venta_descuento, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->venta_montoventa, 2, '.', ',')."</td>
                                         <td>{$value->estado}</td>
                                         <td>{$value->placa}</td>
                                         <td>{$origen}</td>

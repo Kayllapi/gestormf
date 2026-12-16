@@ -164,8 +164,8 @@
                                         <td>{$descripcion}</td>
                                         <td>{$value->serie_motor_partida}</td>
                                         <td>{$value->modelo_tipo}</td>
-                                        <td style='text-align: right;'>{$value->valorcompra}</td>
-                                        <td style='text-align: right;'>{$value->valorcomercial}</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->valorcompra, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->valorcomercial, 2, '.', ',')."</td>
                                         <td>{$value->estado}</td>
                                         <td>{$value->color}</td>
                                         <td>{$value->placa}</td>

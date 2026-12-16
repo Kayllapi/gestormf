@@ -92,7 +92,7 @@ class RecepcionarasignacioncapitalController extends Controller
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
                               <td><span style='{$subrayado_sincolor}'>{$value->credito_tipooperacionnombre}</span></td>
                               <td>{$value->credito_tipodestinonombre}</td>
-                              <td style='text-align: right;{$style}'><span style='{$subrayado}'>{$signo}{$value->monto}</span></td>
+                              <td style='text-align: right;{$style}'><span style='{$subrayado}'>{$signo}".number_format((float) $value->monto, 2, '.', ',')."</span></td>
                               <td>{$cuenta}</td>
                               <td>{$numerooperacion}</td>
                               <td>{$value->descripcion}</td>
@@ -114,7 +114,7 @@ class RecepcionarasignacioncapitalController extends Controller
               $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="5" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Total (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_suma-$total_resta, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_suma-$total_resta, 2, '.', ',').'</td>
                   <td colspan="5" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
                 </tr>'; 
             return array(

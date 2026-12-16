@@ -204,8 +204,7 @@ class CvasignacioncapitalController extends Controller
             }
             
             return response()->json([
-                'resultado' => 'CORRECTO',
-                'mensaje'   => 'Se ha validado correctamente.'
+                'resultado' => 'VALIDADO',
             ]);
         }
         elseif($request->input('view') == 'registrar_insert') {

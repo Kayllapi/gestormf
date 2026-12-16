@@ -116,7 +116,7 @@
   </footer>
   <main>
     <div class="container">
-      <h4 align="center" style="margin: -5px;">REPORTE CONSOLIDADO DE OPERACIONES INSTITUCIONAL - COMPRA Y VENTA DE BIENES</h4>
+      <h4 align="center" style="margin: -8px;">REPORTE CONSOLIDADO DE OPERACIONES INSTITUCIONAL - COMPRA Y VENTA DE BIENES</h4>
             <div ><b>AGENCIA: </b>{{ formato_numero_visible($co_actual['agencia']->nombreagencia ) }}  </div>
           <table style="width:100%;">
             <tr>
@@ -662,9 +662,6 @@
               <td style="border-bottom: 2px solid #000;"></td>
             </tr>
             <tr>
-              <td colspan="11"></td>
-            </tr>
-            <tr>
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">Total de Efectivo en Ejercicio (S/.)</td>
@@ -676,9 +673,6 @@
               <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->total_efectivo_ejercicio:'0.00') }}</b></td>
             </tr>
             <tr>
-              <td colspan="11"></td>
-            </tr>
-            <tr>
               <td></td>
               <td></td>
               <td colspan="4" style="text-align:left;">Incremental  del Capital Asignado (S/.)</td>
@@ -688,9 +682,6 @@
               <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_actual['incremental_capital_asignado']) }}</b></td>
               <td></td>
               <td style="text-align:right;border-bottom: 1px solid #000;border-top: 1px solid #000;"><b>{{ formato_numero_visible($co_anterior?$co_anterior->incremental_capital_asignado:'0.00') }}</b></td>
-            </tr>
-            <tr>
-              <td colspan="11"></td>
             </tr>
             <tr>
               <td style="border-bottom: 2px solid #000;"></td>

@@ -292,6 +292,8 @@ class ReporteModuloVentas
             foreach ($filtros as $columna => $valor) {
                 if ($columna === 'idtipodestino_in') {
                     $query->whereIn($tabla.'.idtipodestino', $valor);
+                } elseif ($columna === 'tipo_operacion_in') {
+                    $query->whereIn($tabla.'.idtipooperacion', $valor);
                 } elseif ($columna === 'idresponsable_recfinal_not_zero') {
                     $query->where($tabla.'.idresponsable_recfinal', '<>', 0);
                 } else {
@@ -308,7 +310,7 @@ class ReporteModuloVentas
             ]),
             'ingresoyegresocaja_ingreso_incrementocapital' => $sumar('cvasignacioncapital', 'monto', [
                 'idestadoeliminado' => 1, 'idtipodestino' => 1,
-                'idresponsable_recfinal_not_zero' => true, 'idtipooperacion' => 1,
+                'idresponsable_recfinal_not_zero' => true, 'tipo_operacion_in' => [1, 4],
             ]),
             'ingresoyegresocaja_ingreso_ingresosextraordinarios' => $sumar('cvingresoextraordinario', 'monto', [
                 'idestadoeliminado' => 1, 'idformapago' => 1,

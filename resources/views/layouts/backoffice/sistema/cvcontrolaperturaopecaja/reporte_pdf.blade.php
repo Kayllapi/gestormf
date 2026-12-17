@@ -129,7 +129,7 @@ color: #000 !important;text-align: center;
                   <td><b>REGISTRADO CIERRE DE CAJA - INSTITUCIONAL</b></td>
                 </tr>
                 <tr>
-                  <td>Fecha y Hora: '.date_format(date_create($cierre_insitucional->fecharegistro),"d/m/Y H:i:s A").'</td>
+                  <td>Fecha y Hora: '.date_format(date_create($cierre_insitucional->fecharegistro),"d/m/Y h:i:s A").'</td>
                 </tr>
             </table>';
             echo $html1;

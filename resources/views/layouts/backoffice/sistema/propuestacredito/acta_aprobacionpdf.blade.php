@@ -147,7 +147,7 @@
           @endif
           <tr>
             <td>FECHA DE APROBACIÓN:</td>
-            <td class="border-td">{{ date_format(date_create($credito->fecha_aprobacion),'d/m/Y H:i:s A') }}</td>
+            <td class="border-td">{{ date_format(date_create($credito->fecha_aprobacion),'d/m/Y h:i:s A') }}</td>
           </tr>
         </table>
       </div>

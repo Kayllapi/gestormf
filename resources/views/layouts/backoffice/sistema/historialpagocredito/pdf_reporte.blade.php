@@ -231,7 +231,7 @@
               elseif($value->idforma_credito==3){
                   $cp = 'CC';
               }
-              $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+              $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
               // "Total (S/.)" = lo realmente cobrado/recibido (igual que pagoprestamo y el voucher),
               // no total_totalcuota (suma aritmetica de conceptos, antes de redondeo de caja).
               $montos_cxc = montos_cxc_cobranzacuota($value);

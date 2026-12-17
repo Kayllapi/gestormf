@@ -143,7 +143,7 @@
             $total = 0;
             $html = '';
             foreach($movimientointernodinero_retiro1 as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr>
@@ -195,7 +195,7 @@
             $total = 0;
             $html = '';
             foreach($movimientointernodinero_deposito1 as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr>
@@ -248,7 +248,7 @@
             $total = 0;
             $html = '';
             foreach($movimientointernodinero_retiro3 as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $html .= "<tr>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
@@ -295,7 +295,7 @@
             $total = 0;
             $html = '';
             foreach($movimientointernodinero_deposito3 as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $html .= "<tr>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>

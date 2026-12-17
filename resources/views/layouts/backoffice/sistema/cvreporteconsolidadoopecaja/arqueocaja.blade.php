@@ -33,7 +33,7 @@
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Fecha y Hora de Registro:</label>
                 <div class="col-sm-4">
                     <input type="text" class="form-control" 
-                          value="{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y H:i:s A') }}" disabled>
+                          value="{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y h:i:s A') }}" disabled>
                 </div>
                 <div class="col-sm-3"></div>
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Responsable:</label>

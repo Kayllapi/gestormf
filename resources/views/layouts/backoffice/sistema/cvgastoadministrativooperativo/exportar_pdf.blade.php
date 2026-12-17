@@ -147,7 +147,7 @@
             $total_banco = 0;
             $html = '';
             foreach($gastoadministrativooperativo as $key => $value){
-                $fechapago = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fechapago = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5).' ('.$value->numerooperacion.')':'';
                 $html .= "<tr>
                               <td>".($key+1)."</td>

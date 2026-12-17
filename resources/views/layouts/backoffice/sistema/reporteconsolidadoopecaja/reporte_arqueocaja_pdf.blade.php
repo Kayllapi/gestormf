@@ -233,7 +233,7 @@
                   <table style="width:420px;">
                     <tbody>
                       <tr>
-                        <td colspan="2"><b>FECHA Y HORA DE REGISTRO: </b>{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y H:i:s A') }}</td>
+                        <td colspan="2"><b>FECHA Y HORA DE REGISTRO: </b>{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y h:i:s A') }}</td>
                       </tr>
                       <tr>
                         <td>I. Validación de Operaciones por Cuenta Banco  

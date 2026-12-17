@@ -40,7 +40,7 @@ class DesasignarAsesorClientesInactivosCommand extends Command
 
         $fecha_limite = Carbon::now()->subDays($dias);
 
-        $this->info("Desasignando clientes sin credito desde el {$fecha_limite->format('d/m/Y H:i:s')}".($dry_run?' (DRY RUN)':''));
+        $this->info("Desasignando clientes sin credito desde el {$fecha_limite->format('d/m/Y h:i:s')}".($dry_run?' (DRY RUN)':''));
 
         $total = 0;
 

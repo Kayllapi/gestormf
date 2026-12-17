@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\DB;
 function sistema_fecha_pdf($valor): string
 {
     if ($valor instanceof \DateTimeInterface) {
-        return $valor->format('d/m/Y H:i:s');
+        return $valor->format('d/m/Y h:i:s');
     }
 
     $texto = trim((string) $valor);

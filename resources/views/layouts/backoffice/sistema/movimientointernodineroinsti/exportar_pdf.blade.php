@@ -144,7 +144,7 @@
             $total = 0;
             $html = '';
             foreach($movimientointernodinero_retiro2 as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro1(this)'>
@@ -197,7 +197,7 @@
             $total = 0;
             $html = '';
             foreach($movimientointernodinero_deposito3 as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_deposito1(this)'>

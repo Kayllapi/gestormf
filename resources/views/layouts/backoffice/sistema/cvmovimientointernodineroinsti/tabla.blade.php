@@ -75,7 +75,7 @@
       <div class="row">
           <div class="col-sm-12">
             <div class="card">
-              <div class="card-body p-2" id="form-result-giro_retiro2" style="height: 128px; overflow-y: auto;">
+              <div class="card-body p-2" id="form-result-giro_retiro2" style="height: 128px; overflow-y: visible;">
               </div>
             </div>
           </div>

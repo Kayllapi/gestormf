@@ -1,3 +1,4 @@
+<div id="carga_asignacioncapital"> 
 <form action="javascript:;" 
     id="form_asignacioncapital"> 
     <input type="hidden" id="idresponsable_registro">
@@ -116,11 +117,13 @@
             route: '{{ url('backoffice/'.$tienda->id.'/cvasignacioncapital') }}',
             method: 'POST',
             form: '#form_asignacioncapital',
+            carga: '#carga_asignacioncapital',
             data:{
                 view: 'registrar'
             }
         },
         function(resultado){
+            removecarga({input:'#carga_asignacioncapital'});
             modal({ route:"{{url('backoffice/'.$tienda->id.'/cvasignacioncapital/0/edit?view=valid_registro')}}&idtipooperacion="+idtipooperacion,  size: 'modal-sm'  });
         })        
     }
@@ -131,6 +134,7 @@
             route: '{{ url('backoffice/'.$tienda->id.'/cvasignacioncapital') }}',
             method: 'POST',
             form: '#form_asignacioncapital',
+            carga: '#carga_asignacioncapital',
             data:{
                 view: 'registrar_insert'
             }

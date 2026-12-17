@@ -92,7 +92,7 @@ class GarantiaentregadaController extends Controller
               <tbody>';
           
           foreach($credito_garantias as $key => $value){
-              $fecha_cancelado = date_format(date_create($value->fechaentrega),'d-m-Y H:i:s A');
+              $fecha_cancelado = date_format(date_create($value->fechaentrega),'d-m-Y h:i:s A');
               $html .= "<tr id='show_data_select' idcredito_garantia='{$value->id}'>
                             <td>".($key+1)."</td>
                             <td>{$fecha_cancelado}</td>

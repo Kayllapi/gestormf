@@ -83,7 +83,7 @@ class RecepcionarasignacioncapitalController extends Controller
                     $signo = '-';
                 }
               
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr data-valor-columna='{$value->id}' idresponsable_recfinal='{$value->idresponsable_recfinal}' onclick='show_data(this)'>

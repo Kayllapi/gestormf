@@ -21,7 +21,7 @@
                             <h4><a href="#">{{ $value->usersnombre }}</a></h4>
                             <div class="clearfix"></div>
                             <p>{{ $value->contenido }}</p>
-                            <span class="reviews-comments-item-date"><i class="fa fa-calendar-check-o"></i>{{ date_format(date_create($value->fechaaprobacion), 'd-m-Y H:i:s A') }}</span>
+                            <span class="reviews-comments-item-date"><i class="fa fa-calendar-check-o"></i>{{ date_format(date_create($value->fechaaprobacion), 'd-m-Y h:i:s A') }}</span>
                         </div>
                     </div>
                     @endforeach                                         

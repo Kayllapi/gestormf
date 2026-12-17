@@ -100,7 +100,7 @@ class ReportemovimientoController extends Controller
                             'concepto' => $valuedetalle->tipomovimientonombre,
                             'descripcion' => $valuedetalle->concepto,
                             'monto' => $valuedetalle->monto,
-                            'fechaconfirmado' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/y h:iA'),
+                            'fechaconfirmado' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/Y h:iA'),
                             'idestado' => $valuedetalle->idestado,
                         ];
                       
@@ -179,7 +179,7 @@ class ReportemovimientoController extends Controller
                             'codigo' => str_pad($valuedetalle->codigo, 8, "0", STR_PAD_LEFT),
                             'descripcion' => $valuedetalle->concepto,
                             'monto' => $signo.$valuedetalle->monto,
-                            'fechaconfirmado' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/y h:iA'),
+                            'fechaconfirmado' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/Y h:iA'),
                             'idestado' => $valuedetalle->idestado,
                         ];
                     }

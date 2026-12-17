@@ -629,7 +629,7 @@ class MovimientointernodineroController extends Controller
             $total = 0;
             $html = '';
             foreach($movimientointernodinero as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro1(this)'>
@@ -688,7 +688,7 @@ class MovimientointernodineroController extends Controller
             $total = 0;
             $html = '';
             foreach($movimientointernodinero as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $bgcolor = '';
@@ -751,8 +751,8 @@ class MovimientointernodineroController extends Controller
             $total = 0;
             $html = '';
             foreach($movimientointernodinero as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
-                $fechaRegul = $value->fecharegularizacion ? date_format(date_create($value->fecharegularizacion), "d-m-Y H:i:s A") : '---';
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
+                $fechaRegul = $value->fecharegularizacion ? date_format(date_create($value->fecharegularizacion), "d-m-Y h:i:s A") : '---';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro3(this)'>
                               <td style='white-space: nowrap;'>{$value->codigoprefijo}{$value->codigo}</td>
                               <td style='white-space: nowrap;'>{$value->credito_fuenteretironombre}</td>
@@ -808,8 +808,8 @@ class MovimientointernodineroController extends Controller
             $total = 0;
             $html = '';
             foreach($movimientointernodinero as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
-                $fechaRegul = $value->fecharegularizacion ? date_format(date_create($value->fecharegularizacion), "d-m-Y H:i:s A") : '---';
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
+                $fechaRegul = $value->fecharegularizacion ? date_format(date_create($value->fecharegularizacion), "d-m-Y h:i:s A") : '---';
                 $bgcolor = '';
                 if($value->idresponsable==0){
                     $bgcolor = 'style="background-color: #ffc9ca;"';

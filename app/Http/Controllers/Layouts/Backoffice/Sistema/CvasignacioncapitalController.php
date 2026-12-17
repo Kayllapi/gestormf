@@ -78,7 +78,7 @@ class CvasignacioncapitalController extends Controller
             $total_banco = 0;
             $html = '';
             foreach($asignacioncapital as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?'('.$value->numerooperacion.')':'';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data(this)'>
@@ -312,7 +312,7 @@ class CvasignacioncapitalController extends Controller
                     $signo = '-';
                 }
               
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                    

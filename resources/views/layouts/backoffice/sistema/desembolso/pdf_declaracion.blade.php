@@ -112,7 +112,7 @@
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;"></div> {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;"></div> {{ date('d/m/Y h:iA') }}
   </header>
   <main>
     <div class="container">

@@ -107,8 +107,8 @@ class  ReporteaperturacierreController extends Controller
                             'recepcion' => $valuedetalle->usersrecepcionapellidos.', '.$valuedetalle->usersrecepcionnombre,
                             'montoapertura' => $valuedetalle->montoasignar,
                             'montocierre' => $valuedetalle->montocierre,
-                            'fechaapertura' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/y h:iA'),
-                            'fechacierre' => date_format(date_create($valuedetalle->fechacierreconfirmacion), 'd/m/y h:iA'),
+                            'fechaapertura' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/Y h:iA'),
+                            'fechacierre' => date_format(date_create($valuedetalle->fechacierreconfirmacion), 'd/m/Y h:iA'),
                             'idestado' => $valuedetalle->idestado,
                         ];
                         $totalapertura = $totalapertura+$valuedetalle->montoasignar;
@@ -180,8 +180,8 @@ class  ReporteaperturacierreController extends Controller
                             'recepcion' => $valuedetalle->usersrecepcionapellidos.', '.$valuedetalle->usersrecepcionnombre,
                             'montoapertura' => $valuedetalle->montoasignar,
                             'montocierre' => $valuedetalle->montocierre,
-                            'fechaapertura' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/y h:iA'),
-                            'fechacierre' => date_format(date_create($valuedetalle->fechacierreconfirmacion), 'd/m/y h:iA'),
+                            'fechaapertura' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/Y h:iA'),
+                            'fechacierre' => date_format(date_create($valuedetalle->fechacierreconfirmacion), 'd/m/Y h:iA'),
                             'idestado' => $valuedetalle->idestado,
                         ];
                         $totalapertura = $totalapertura+$valuedetalle->montoasignar;
@@ -253,8 +253,8 @@ class  ReporteaperturacierreController extends Controller
                             'responsable' => $valuedetalle->usersresponsableapellidos.', '.$valuedetalle->usersresponsablenombre,
                             'montoapertura' => $valuedetalle->montoasignar,
                             'montocierre' => $valuedetalle->montocierre,
-                            'fechaapertura' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/y h:iA'),
-                            'fechacierre' => date_format(date_create($valuedetalle->fechacierreconfirmacion), 'd/m/y h:iA'),
+                            'fechaapertura' => date_format(date_create($valuedetalle->fechaconfirmacion), 'd/m/Y h:iA'),
+                            'fechacierre' => date_format(date_create($valuedetalle->fechacierreconfirmacion), 'd/m/Y h:iA'),
                             'idestado' => $valuedetalle->idestado,
                         ];
                         $totalapertura = $totalapertura+$valuedetalle->montoasignar;

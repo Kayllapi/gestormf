@@ -569,7 +569,7 @@ class EstadocuentaController extends Controller
           $i = 1;
           
           foreach($credito_descuentocuotas as $value){
-               $fecharegistro = date_format(date_create($value->fecharegistro),'d-m-Y H:i:s A');
+               $fecharegistro = date_format(date_create($value->fecharegistro),'d-m-Y h:i:s A');
               $html .= "<tr data-valor-columna='{$value->id}' onclick='show_select_descuentodecuotas(this)'>
                             <td style='text-align:center'>{$fecharegistro}</td>
                             <td style='text-align:center'>{$value->numerocuota}</td>

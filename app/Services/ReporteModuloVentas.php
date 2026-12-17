@@ -373,10 +373,8 @@ class ReporteModuloVentas
                 }
                 if ($operaciones > 0) {
                     $cantidad++;
-                    $operacionesBanco++;
-                    if ($validado) {
-                        $operacionesBancoValidadas++;
-                    }
+                    $operacionesBanco += $operaciones;
+                    $operacionesBancoValidadas += (int) $registro->validados;
                 }
                 if ($monto > 0 && !$validado) {
                     $validacion = '';
@@ -453,15 +451,32 @@ class ReporteModuloVentas
     /** Calcula las alertas de depósitos de capital en cuentas bancarias. */
     private function calcularValidacionEfectivo(array $datos, $agencia, string $corte): array
     {
-        $query = DB::table('cvasignacioncapital')->where('idtienda', $agencia)
+        $ultimoCierre = DB::table('cvarqueocaja')
+            ->where('idagencia', $agencia)
+            ->where('idestado', 1)
+            ->where('corte', '<', $corte)
+            ->orderByDesc('corte')
+            ->orderByDesc('id')
+            ->value('corte');
+
+        $asignacionesBanco = DB::table('cvasignacioncapital')->where('idtienda', $agencia)
+            ->when($ultimoCierre, fn ($query) => $query->where('fecharegistro', '>', $ultimoCierre.' 23:59:59'))
             ->where('fecharegistro', '<=', $corte.' 23:59:59')
             ->where('idestadoeliminado', 1)->where('idtipooperacion', 4)
-            ->where('idtipodestino', 3)->where('idresponsable_recfinal', '<>', 0);
+            ->where('idtipodestino', 3);
+        $query = (clone $asignacionesBanco)->where('idresponsable_recfinal', '<>', 0);
 
-        $datos['saldos_operaciones_efectivo_validacion_existe'] = (clone $query)->exists();
-        $datos['saldos_operaciones_efectivo_validacion_cantidad'] = (clone $query)
+        $datos['saldos_operaciones_efectivo_validacion_existe'] = (clone $asignacionesBanco)->exists();
+        $datos['saldos_operaciones_efectivo_validacion_cantidad'] = (clone $asignacionesBanco)
             ->where('validar_estado', 0)->count();
         $datos['saldos_operaciones_efectivo_validacion_recepcionado'] = (clone $query)->count();
+
+        $totalDepAsignacionBanco = (int) (clone $asignacionesBanco)->count();
+        $depAsignacionBancoValidados = (int) (clone $asignacionesBanco)->where('validar_estado', 1)->count();
+        $datos['validacion_cantidad'] = (int) $datos['validacion_cantidad'] + $totalDepAsignacionBanco;
+        $datos['validacion_operaciones_cuenta_banco_cant'] = (int) $datos['validacion_operaciones_cuenta_banco_cant'] + $depAsignacionBancoValidados;
+        $datos['validacion_cuenta_banco_cantidad'] = (int) ($datos['validacion_cuenta_banco_cantidad'] ?? 0) + $totalDepAsignacionBanco;
+        $datos['validacion_cuenta_banco_validadas'] = (int) ($datos['validacion_cuenta_banco_validadas'] ?? 0) + $depAsignacionBancoValidados;
 
         return $datos;
     }

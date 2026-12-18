@@ -186,7 +186,7 @@ class CvgastoadministrativooperativoController extends Controller
             $total_banco = 0;
             $html = '';
             foreach($gastoadministrativooperativo as $key => $value){
-                $fechapago = date_format(date_create($value->fechapago),"d-m-Y H:i:s A");
+                $fechapago = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5).' ('.$value->numerooperacion.')':'';
                 
                 $btn_validar = '';
@@ -201,7 +201,7 @@ class CvgastoadministrativooperativoController extends Controller
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data(this)'>
                               <td>".($key+1)."</td>
                               <td>{$value->codigoprefijo}{$value->codigo}</td>
-                              <td style='text-align: right;'>{$value->monto}</td>
+                              <td style='text-align: right;'>".number_format((float) $value->monto, 2, '.', ',')."</td>
                               <td>{$fechapago}</td>
                               <td>{$value->descripcion}</td>
                               <td>{$value->s_sustento_comprobantenombre}</td>
@@ -225,11 +225,11 @@ class CvgastoadministrativooperativoController extends Controller
               $html .= '
                 <tr style="position: sticky;bottom: 0;">
                   <td colspan="2" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Total (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total, 2, '.', ',').'</td>
                   <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Caja (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_caja, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_caja, 2, '.', ',').'</td>
                   <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">Banco (S/.)</td>
-                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_banco, 2, '.', '').'</td>
+                  <td style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;">'.number_format($total_banco, 2, '.', ',').'</td>
                   <td colspan="4" style="background-color: #c2c0c2 !important;text-align:right; font-weight: bold;"></td>
                 </tr>';
             return array(

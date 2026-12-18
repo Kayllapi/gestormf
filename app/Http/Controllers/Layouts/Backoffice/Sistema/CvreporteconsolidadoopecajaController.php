@@ -13,7 +13,6 @@ class CvreporteconsolidadoopecajaController extends Controller
 {
     public function index(Request $request,$idtienda)
     {
-        //$request->user()->authorizeRoles($request->path(),$idtienda);
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
       
         if($request->input('view') == 'tabla'){
@@ -23,10 +22,6 @@ class CvreporteconsolidadoopecajaController extends Controller
                 'agencias' => $agencias,
             ]);
         }
-    }
-  
-    public function create(Request $request,$idtienda)
-    {
     }
   
     public function store(Request $request, $idtienda)
@@ -69,8 +64,11 @@ class CvreporteconsolidadoopecajaController extends Controller
                     'mensaje'   => 'El TOTAL DE EFECTIVO FÍSICO EN CAJA AL ARQUEO debe ser mayor a S/. 0.00.'
                 ]);
             }
-            $co = cvconsolidadooperaciones($tienda,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
-            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja,$tienda);
+            $co = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                $tienda,
+                $request->idagencia_arqueocaja,
+                $request->corte_arqueocaja
+            );
             if((float) $request->total_arqueocaja < (float) $co['efectivo_caja_corte']){
                 return response()->json([
                     'resultado' => 'ERROR',
@@ -84,8 +82,11 @@ class CvreporteconsolidadoopecajaController extends Controller
             ]);
         }
         elseif($request->input('view') == 'submit_registro_arqueocaja'){
-            $co = cvconsolidadooperaciones($tienda,$request->idagencia_arqueocaja,$request->corte_arqueocaja);
-            $co = $this->aplicarSaldoAperturaCierre($co,$request->idagencia_arqueocaja,$request->corte_arqueocaja,$tienda);
+            $co = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                $tienda,
+                $request->idagencia_arqueocaja,
+                $request->corte_arqueocaja
+            );
 
             $apertura_caja =  DB::table('cvmovimientointernodinero')
                 ->where('cvmovimientointernodinero.idestadoeliminado',1)
@@ -313,12 +314,8 @@ class CvreporteconsolidadoopecajaController extends Controller
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
-            $co_actual = $this->aplicarSaldoAperturaCierre(
-                \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte),
-                $request->idagencia,
-                $request->corte,
-                $tienda
-            );
+            $reporteModuloVentas = new \App\Services\ReporteModuloVentas();
+            $co_actual = $reporteModuloVentas->generarDatosReporte($tienda, $request->idagencia, $request->corte);
 
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
@@ -346,11 +343,7 @@ class CvreporteconsolidadoopecajaController extends Controller
             }
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
-                $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
-                $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
-                $co_anterior = (object) \App\Services\LiquidezPorDia::aplicar(cvconsolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
-                $co_anterior->efectivo_caja_corte = \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos((array) $co_anterior, $request->idagencia, $corteAnterior);
-                $co_anterior->resultado = number_format($diferenciaAnterior, 2, '.', '');
+                $co_anterior = (object) $reporteModuloVentas->generarDatosReporte($tienda, $request->idagencia, $corteAnterior);
             }
 
           $data_actual = DB::table('cvarqueocaja')
@@ -389,8 +382,11 @@ class CvreporteconsolidadoopecajaController extends Controller
         else if($request->input('view') == 'arqueocaja') {
             $agencias = DB::table('tienda')->get();
             $agencia = DB::table('tienda')->whereId($request->idagencia)->first();
-            $consolidadooperaciones = cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte);
-            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre($consolidadooperaciones,$request->idagencia,$request->corte,$tienda);
+            $consolidadooperaciones = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                $tienda,
+                $request->idagencia,
+                $request->corte
+            );
             $validacionArqueoCaja = validacionArqueoCaja($request->idagencia,$request->corte);
             $arqueocaja = DB::table('cvarqueocaja')->where('idagencia',$request->idagencia)->where('corte',$request->corte)->first();
             $resposanble = DB::table('users')->where('id',$arqueocaja?$arqueocaja->idresponsable:0)->first();
@@ -420,7 +416,11 @@ class CvreporteconsolidadoopecajaController extends Controller
         }
         else if($request->input('view') == 'reporte_arqueocaja_pdf'){
             $agencia = DB::table('tienda')->whereId($request->idagencia_reporte_arqueocaja)->first();
-            $co = cvconsolidadooperaciones($tienda, $request->idagencia_reporte_arqueocaja, $request->fecha_reporte_arqueocaja);
+            $co = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                $tienda,
+                $request->idagencia_reporte_arqueocaja,
+                $request->fecha_reporte_arqueocaja
+            );
             $arqueocaja = DB::table('cvarqueocaja')
                 ->join('users','users.id','cvarqueocaja.idresponsable_registro')
                 ->join('permiso','permiso.id','cvarqueocaja.idresponsable_registro_idpermiso')
@@ -530,7 +530,11 @@ class CvreporteconsolidadoopecajaController extends Controller
             ]);
         }
         else if($request->input('view') == 'validar_limites') {
-            $co_actual = cvconsolidadooperaciones($tienda,$request->idagencia,$request->corte);
+            $co_actual = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                $tienda,
+                $request->idagencia,
+                $request->corte
+            );
             if ($co_actual['saldos_caja'] > $tienda->credito_limitemaximo_caja) {
                 $calculo = $co_actual['saldos_caja'] - $tienda->credito_limitemaximo_caja;
                 $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF o Bancos: '.$calculo;
@@ -609,18 +613,5 @@ class CvreporteconsolidadoopecajaController extends Controller
               'idagencia'   => $arqueocaja->idagencia,
             ]);
         }
-    }
-
-
-    public function destroy(Request $request, $idtienda, $id)
-    {
-
-    }
-
-    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte, $tienda): array
-    {
-        $consolidado['efectivo_caja_corte'] = \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $idagencia, $corte)
-            ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos($consolidado, $idagencia, $corte);
-        return $consolidado;
     }
 }

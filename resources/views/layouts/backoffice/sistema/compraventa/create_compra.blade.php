@@ -89,7 +89,7 @@
                 <div class="row">
                     <label class="col-sm-6 col-form-label" style="text-align: left;">Valor Compra (S/.) *</label>
                     <div class="col-sm-6">
-                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-compra" id="valorcompra" onchange="var valor = parseFloat(this.value.replace(/,/g, '')) || 0; this.value = (Math.round(valor * 10) / 10).toFixed(2)">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-compra" id="valorcompra" onchange="var valor = parseFloat(this.value.replace(/,/g, '')) || 0; this.value = (Math.round(valor * 10) / 10).toFixed(2); formatearMontoCompra(this)">
                     </div>
                 </div>
             </div>
@@ -225,6 +225,8 @@
         var valorCompra = parseFloat($(this).val().replace(/,/g, '')) || 0;
         var margenPrevisto = parseFloat({{ configuracion($tienda->id,'margen_previsto')['valor'] }}) || 0;
         var valorComercial = valorCompra * ((margenPrevisto / 100) + 1);
-        $('#valorcomercial').val(valorComercial.toFixed(2));
+        var campoValorComercial = $('#valorcomercial')[0];
+        campoValorComercial.value = valorComercial.toFixed(2);
+        formatearMontoCompra(campoValorComercial);
     });
 </script>

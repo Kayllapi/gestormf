@@ -1,6 +1,6 @@
 <div class="modal-header">
     <h5 class="modal-title">
-        Compra y Venta de Bienes
+        Compra y Venta de Bienes Institucional
     </h5>
     <button type="button" class="btn-close" onclick="ir_inicio()"></button>
 </div>

@@ -1,6 +1,6 @@
 <div class="row">
     @if(configuracion($tienda->id,'comida_cantidadmesa')['resultado']=='CORRECTO')
-        <?php $fechaactual  = new DateTime(Carbon\Carbon::now()->format("Y-m-d H:i:s")); ?>
+        <?php $fechaactual  = new DateTime(Carbon\Carbon::now()->format("Y-m-d h:i:s")); ?>
         @for($i=1; $i <= configuracion($tienda->id,'comida_cantidadmesa')['valor']; $i++)
             <?php
                     $ordenpedido = DB::table('s_comida_ordenpedido')

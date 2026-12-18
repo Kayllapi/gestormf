@@ -189,7 +189,7 @@ class LiquidezPorDia
         $bancos = DB::table('banco')->where('estado', 'ACTIVO')->where('idtienda', $agencia)->get();
         $consolidado['ret_banco_caja_bancos'] = $consolidado['ret_caja_banco_bancos'] = $consolidado['ret_banco_reservacf_bancos'] = [];
         foreach ($bancos as $banco) {
-            foreach ([['ret_banco_caja_bancos', 1, 7, 2, 2, false], ['ret_caja_banco_bancos', 1, 9, 2, 4, false], ['ret_banco_reservacf_bancos', 3, 10, 4, 5, true]] as [$clave, $tipoRetiro, $fuenteRetiro, $tipoDeposito, $fuenteDeposito, $confirmado]) {
+            foreach ([['ret_banco_caja_bancos', 1, 7, 2, 2, false], ['ret_caja_banco_bancos', 1, 9, 2, 4, false], ['ret_banco_reservacf_bancos', 3, 10, 4, 5, false]] as [$clave, $tipoRetiro, $fuenteRetiro, $tipoDeposito, $fuenteDeposito, $confirmado]) {
                 $ret = $sumar($tipoRetiro, $fuenteRetiro, $banco->id, $confirmado);
                 $dep = $deposito($tipoDeposito, $fuenteDeposito, $banco->id);
                 $consolidado[$clave][] = [

@@ -109,7 +109,7 @@
 </head>
 <body>
     <header>
-        <div style="float:left;font-size:15px;">{{ $tienda->ticket_nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
+        <div style="float:left;font-size:15px;">{{ $tienda->ticket_nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y h:iA') }}
     </header>
     <footer style="text-align:right;">
         <p class="page">Página </p>
@@ -158,10 +158,10 @@
                                         <td>".e(sistema_fecha_pdf($fecharegistro))."</td>
                                         <td>{$descripcion}</td>
                                         <td>{$value->serie_motor_partida}</td>
-                                        <td style='text-align: right;'>{$value->valorcompra}</td>
-                                        <td style='text-align: right;'>{$value->valorcomercial}</td>
-                                        <td style='text-align: right;'>{$value->venta_precio_venta_descuento}</td>
-                                        <td style='text-align: right;'>{$value->venta_montoventa}</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->valorcompra, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->valorcomercial, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->venta_precio_venta_descuento, 2, '.', ',')."</td>
+                                        <td style='text-align: right;'>".number_format((float) $value->venta_montoventa, 2, '.', ',')."</td>
                                         <td>{$value->estado}</td>
                                         <td>{$value->placa}</td>
                                         <td>{$origen}</td>

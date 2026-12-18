@@ -33,7 +33,7 @@
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Fecha y Hora de Registro:</label>
                 <div class="col-sm-4">
                     <input type="text" class="form-control" 
-                          value="{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y H:i:s A') }}" disabled>
+                          value="{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y h:i:s A') }}" disabled>
                 </div>
                 <div class="col-sm-3"></div>
                 <label for="fecha_inicio" class="col-sm-3 col-form-label">Responsable:</label>
@@ -113,7 +113,7 @@
                 @else
                   @if($consolidadooperaciones['validacion_operaciones_cuenta_banco']=='VERIFICADO' ||
                     $consolidadooperaciones['validacion_operaciones_cuenta_banco']=='SIN OPERACIONES')
-                    @if($consolidadooperaciones['saldos_operaciones_efectivo_validacion_recepcionado']==0)
+                    @if($consolidadooperaciones['saldos_operaciones_efectivo_validacion_cantidad']==0)
                       @if($consolidadooperaciones['habilitacion_gestion_liquidez1']>0)
                         <div class="alert alert-danger">
                           <b>Falta confirmar, HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )!!</b>

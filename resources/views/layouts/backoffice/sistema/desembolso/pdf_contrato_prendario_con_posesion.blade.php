@@ -120,7 +120,7 @@ CON GARANTÍA MOBILIARIA CON POSESIÓN</title>
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;">{{ $tienda->nombre }}</div> C{{ str_pad($credito->cuenta, 8, "0", STR_PAD_LEFT) }} | {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;">{{ $tienda->nombre }}</div> C{{ str_pad($credito->cuenta, 8, "0", STR_PAD_LEFT) }} | {{ date('d/m/Y h:iA') }}
   </header>
   <footer>
     <p class="page">Página </p>

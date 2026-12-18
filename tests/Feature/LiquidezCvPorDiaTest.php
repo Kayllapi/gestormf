@@ -91,7 +91,7 @@ class LiquidezCvPorDiaTest extends TestCase
         $this->assertSame('200.00', $acumulado['ret_reservacf_caja_total']);
     }
 
-    public function test_filtra_el_dia_y_aplica_confirmacion_al_total_y_detalle_de_la_seccion_dos(): void
+    public function test_filtra_el_dia_y_muestra_retiros_v_de_la_seccion_dos_aunque_el_deposito_este_pendiente(): void
     {
         config(['database.default' => 'liquidez_cv_test', 'database.connections.liquidez_cv_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']]);
         Schema::create('banco', function (Blueprint $table) {
@@ -118,9 +118,9 @@ class LiquidezCvPorDiaTest extends TestCase
         $resultado = LiquidezPorDia::aplicar(['otro_saldo' => '123.00'], 1, '2026-11-29');
         $this->assertSame('50.00', $resultado['ret_reservacf_caja_sum']);
         $this->assertSame('30.00', $resultado['habilitacion_gestion_liquidez1']);
-        $this->assertSame('40.00', $resultado['ret_banco_reservacf']);
-        $this->assertSame('40.00', $resultado['ret_banco_reservacf_bancos'][0]['banco']);
-        $this->assertSame('0.00', $resultado['habilitacion_gestion_liquidez2']);
+        $this->assertSame('110.00', $resultado['ret_banco_reservacf']);
+        $this->assertSame('110.00', $resultado['ret_banco_reservacf_bancos'][0]['banco']);
+        $this->assertSame('70.00', $resultado['habilitacion_gestion_liquidez2']);
         $this->assertSame('123.00', $resultado['otro_saldo']);
         DB::table('cvmovimientointernodinero')->insert(['id' => 8, 'fecharegistro' => '2026-11-28 10:00:00', 'idtipomovimientointerno' => 5, 'idfuenteretiro' => 6, 'monto' => 999]);
         DB::table('cvmovimientointernodinero')->insert(['id' => 9, 'fecharegistro' => '2026-11-29 10:00:00', 'idtipomovimientointerno' => 5, 'idfuenteretiro' => 6, 'monto' => 120]);

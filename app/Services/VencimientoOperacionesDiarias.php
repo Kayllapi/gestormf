@@ -11,7 +11,7 @@ class VencimientoOperacionesDiarias
     {
         $ahora = Carbon::now();
         $inicioHoy = $ahora->copy()->startOfDay();
-        $limitePropuestas = $ahora->format('H:i:s') === '23:59:59'
+        $limitePropuestas = $ahora->format('h:i:s') === '23:59:59'
             ? $ahora->copy()->endOfDay()
             : $inicioHoy->copy()->subSecond();
 

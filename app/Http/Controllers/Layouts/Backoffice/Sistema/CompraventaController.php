@@ -1036,19 +1036,12 @@ class CompraventaController extends Controller
             ));
         }
         else if($request->input('view') == 'validar_limites') {
-            $co_actual = \App\Services\LiquidezPorDia::aplicar(
-                cvconsolidadooperaciones($tienda, $request->idagencia, $request->corte),
+            $co_actual = (new \App\Services\ReporteModuloVentas())->generarDatosReporte(
+                $tienda,
                 $request->idagencia,
                 $request->corte
             );
-            $saldoCaja = (float) (
-                \App\Services\LiquidezPorDia::saldoCajaReporte($tienda, $request->idagencia, $request->corte)
-                ?? \App\Services\LiquidezPorDia::saldoCajaConIngresosEgresos(
-                    $co_actual,
-                    $request->idagencia,
-                    $request->corte
-                )
-            );
+            $saldoCaja = (float) $co_actual['efectivo_caja_corte'];
             if ($saldoCaja > $tienda->credito_limitemaximo_caja) {
                 $calculo = $saldoCaja - $tienda->credito_limitemaximo_caja;
                 $mensaje = 'El saldo de Caja excede el límite máximo permitido. Depositar a Reserva CF o Bancos: '.number_format($calculo, 2, '.', ',');

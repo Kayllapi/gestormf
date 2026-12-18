@@ -116,7 +116,7 @@
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;">{{ $tienda->ticket_nombre }} | {{ $agencia->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;">{{ $tienda->ticket_nombre }} | {{ $agencia->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y h:iA') }}
   </header>
   <footer>
     <p class="page">Página </p>
@@ -233,7 +233,7 @@
                   <table style="width:420px;">
                     <tbody>
                       <tr>
-                        <td colspan="2"><b>FECHA Y HORA DE REGISTRO: </b>{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y H:i:s A') }}</td>
+                        <td colspan="2"><b>FECHA Y HORA DE REGISTRO: </b>{{ date_format(date_create($arqueocaja->fecharegistro),'d/m/Y h:i:s A') }}</td>
                       </tr>
                       <tr>
                         <td>I. Validación de Operaciones por Cuenta Banco

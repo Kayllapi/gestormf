@@ -109,7 +109,7 @@
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;">{{ $tienda->ticket_nombre }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;">{{ $tienda->ticket_nombre }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y h:iA') }}
   </header>
   <footer>
     <p class="page">Página </p>
@@ -144,7 +144,7 @@
             $total_banco = 0;
             $html = '';
             foreach($asignacioncapital as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?'('.$value->numerooperacion.')':'';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data(this)'>

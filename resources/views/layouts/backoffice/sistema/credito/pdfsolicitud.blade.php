@@ -130,7 +130,7 @@
     
     <div class="header">
         <div class="header_agencia_informacion">
-            <div class="header_agencia_nombrecomercial"><div style="float:left;font-size:15px;">{{ $tienda->nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->usuario }} | {{ date('d/m/Y H:iA') }}</div>
+            <div class="header_agencia_nombrecomercial"><div style="float:left;font-size:15px;">{{ $tienda->nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->usuario }} | {{ date('d/m/Y h:iA') }}</div>
         </div>
     </div>
     <div class="footer">

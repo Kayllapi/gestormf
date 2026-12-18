@@ -310,7 +310,7 @@ class MovimientointernodineroinstiController extends Controller
             $total = 0;
             $html = '';
             foreach($movimientointernodinero as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $html .= "<tr data-valor-columna='{$value->id}' onclick='show_data_retiro2(this)'>
@@ -369,7 +369,7 @@ class MovimientointernodineroinstiController extends Controller
             $total = 0;
             $html = '';
             foreach($movimientointernodinero as $key => $value){
-                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y H:i:s A");
+                $fecharegistro = date_format(date_create($value->fecharegistro),"d-m-Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5):'';
                 $numerooperacion = $value->banco!=''?$value->numerooperacion:'';
                 $bgcolor = '';

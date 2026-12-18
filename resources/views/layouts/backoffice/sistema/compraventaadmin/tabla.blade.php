@@ -1,6 +1,6 @@
 <div class="modal-header">
     <h5 class="modal-title">
-        Compra y Venta de Bienes
+        Compra y Venta de Bienes Administración
     </h5>
     <button type="button" class="btn-close" onclick="ir_inicio()"></button>
 </div>
@@ -806,7 +806,7 @@
     }
     validar_limites();
     function validar_limites(){
-        let corte = new Date().toISOString().split('T')[0];
+        let corte = "{{ now()->toDateString() }}";
         let idagencia = $('#id_agencia_compra').val();
         let url = "{{ url('backoffice/'.$tienda->id) }}/compraventa/0/edit?view=validar_limites";
         $.ajax({

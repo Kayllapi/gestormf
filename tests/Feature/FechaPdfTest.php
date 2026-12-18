@@ -39,7 +39,7 @@ class FechaPdfTest extends TestCase
     {
         $fecha = new \DateTimeImmutable('2026-11-14 18:25:32');
         $this->assertSame('14/11/2026 18:25:32', sistema_fecha_pdf($fecha));
-        $this->assertSame('2026-11-14 18:25:32', $fecha->format('Y-m-d H:i:s'));
+        $this->assertSame('2026-11-14 18:25:32', $fecha->format('Y-m-d h:i:s'));
     }
 
     public function test_todas_las_plantillas_pdf_compilan_a_php_valido(): void

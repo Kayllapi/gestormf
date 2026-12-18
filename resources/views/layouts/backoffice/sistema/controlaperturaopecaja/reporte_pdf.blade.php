@@ -108,7 +108,7 @@
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;">{{ $tienda->nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;">{{ $tienda->nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y h:iA') }}
   </header>
   <footer>
     <p class="page">Página </p>
@@ -129,7 +129,7 @@
                   <td><b>REGISTRADO CIERRE DE CAJA - INSTITUCIONAL</b></td>
                 </tr>
                 <tr>
-                  <td>Fecha y Hora: '.date_format(date_create($cierre_insitucional->fecharegistro),"d/m/Y H:i:s A").'</td>
+                  <td>Fecha y Hora: '.date_format(date_create($cierre_insitucional->fecharegistro),"d/m/Y h:i:s A").'</td>
                 </tr>
             </table>';
             echo $html1;

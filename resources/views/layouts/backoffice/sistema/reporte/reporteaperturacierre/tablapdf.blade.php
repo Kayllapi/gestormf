@@ -19,7 +19,7 @@
             <tr>
                 <td style="width:14%;">FECHA</td>
                 <td style="width:1%;">:</td>
-                <td style="width:35%;">{{Carbon\Carbon::now()->format('d/m/Y H:i:s A')}}</td>
+                <td style="width:35%;">{{Carbon\Carbon::now()->format('d/m/Y h:i:s A')}}</td>
                 <td style="width:14%;">TOTAL APERTURAS</td>
                 <td style="width:1%;">:</td>
                 <td style="width:35%;">{{ formato_numero_visible($totalaperturafinal) }}</td>

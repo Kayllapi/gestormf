@@ -109,7 +109,7 @@
 </head>
 <body>
   <header>
-    <div style="float:left;font-size:15px;">{{ $tienda->nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y H:iA') }}
+    <div style="float:left;font-size:15px;">{{ $tienda->nombre }} | {{ $tienda->nombreagencia }}</div> {{ Auth::user()->codigo }} | {{ date('d/m/Y h:iA') }}
   </header>
   <footer>
     <p class="page">Página </p>
@@ -147,7 +147,7 @@
             $total_banco = 0;
             $html = '';
             foreach($gastoadministrativooperativo as $key => $value){
-                $fechapago = date_format(date_create($value->fechapago),"d/m/Y H:i:s A");
+                $fechapago = date_format(date_create($value->fechapago),"d/m/Y h:i:s A");
                 $cuenta = $value->banco!=''?$value->banco.' - ***'.substr($value->cuenta, -5).' ('.$value->numerooperacion.')':'';
                 $html .= "<tr>
                               <td>".($key+1)."</td>

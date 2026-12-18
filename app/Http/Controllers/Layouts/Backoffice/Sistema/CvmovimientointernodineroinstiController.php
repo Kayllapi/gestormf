@@ -760,7 +760,6 @@ class CvmovimientointernodineroinstiController extends Controller
                'idresponsble_eliminado' => $idresponsable,
             ]);
 
-
             /* $movimientointernodinero = DB::table('cvmovimientointernodinero')
                 ->whereId($id)
                 ->first(); */

@@ -24,28 +24,30 @@ class ReporteconsolidadoopeinstiController extends Controller
                 'agencias' => $agencias,
             ]);
         }
-            
     }
-  
+
     public function create(Request $request,$idtienda)
     {
-        
     }
-  
+
     public function store(Request $request, $idtienda)
     {
-        
     }
 
     public function show(Request $request, $idtienda, $id)
     {
     }
-
+  
     public function edit(Request $request, $idtienda, $id)
     {
         $tienda = DB::table('tienda')->whereId($idtienda)->first();
         if($request->input('view') == 'pdf_reporte'){
-          $co_actual = \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte);
+          $co_actual = \App\Services\LiquidezPorDia::separarAperturas(
+              (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $request->idagencia, $request->corte),
+              $request->idagencia,
+              $request->corte,
+              true
+          );
             $fechaCorte = Carbon::createFromFormat('Y-m-d', $request->corte);
             $fechaAnterior = $fechaCorte->copy()->subDay()->format('Y-m-d');
             $co_anterior = DB::table('arqueocaja')
@@ -73,7 +75,12 @@ class ReporteconsolidadoopeinstiController extends Controller
 
             if ($co_anterior) {
                 $corteAnterior = $co_anterior->corte;
-                $co_anterior = (object) \App\Services\LiquidezPorDia::separarAperturas(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior);
+                $co_anterior = (object) \App\Services\LiquidezPorDia::separarAperturas(
+                    (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $request->idagencia, $corteAnterior),
+                    $request->idagencia,
+                    $corteAnterior,
+                    true
+                );
             }
 
           $data_actual = DB::table('arqueocaja')
@@ -93,12 +100,10 @@ class ReporteconsolidadoopeinstiController extends Controller
 
     public function update(Request $request, $idtienda, $id)
     {
-        
     }
-
 
     public function destroy(Request $request, $idtienda, $id)
     {
-
     }
 }
+

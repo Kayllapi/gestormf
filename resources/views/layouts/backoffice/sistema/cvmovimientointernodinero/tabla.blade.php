@@ -44,21 +44,32 @@
         <span class="badge d-block" style="margin-top: 10px;text-align:center;">HABILITACIÓN Y GESTIÓN DE LIQUIDEZ ( I )</span>
     </div>
     <div class="row">
-        @if(!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'] || !$apertura_caja || $arqueocaja)
-    <div class="col-12">
-      <div class="alert bg-danger text-center py-2 mb-1" role="alert" style="font-size: calc(1em + 2px);">
-        <i class="fa fa-warning"></i> <b>@if(!$validacionDiaria['arqueocaja'])
-          Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
-        @elseif(!$validacionDiaria['cierre_caja'])
-          Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
-        @elseif(!$apertura_caja)
-          Falta aperturar caja.
-        @else
-          Ya esta arqueado la caja!!
-        @endif</b>
-      </div>
-    </div>
-    <style>#form-result-giro_retiro1 .registrar-retiro { display: none; }</style>
+    @if(
+        !$validacionDiaria['arqueocaja'] ||
+        !$validacionDiaria['cierre_caja'] ||
+        !$apertura_caja ||
+        $arqueocaja
+    )
+        <div class="col-12">
+            <div class="alert bg-danger text-center py-2 mb-1" role="alert"
+                style="font-size: calc(1em + 2px);">
+                <i class="fa fa-warning"></i>
+                <b>
+                    @if(!$validacionDiaria['arqueocaja'])
+                        Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+                    @elseif(!$validacionDiaria['cierre_caja'])
+                        Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+                    @elseif(!$apertura_caja)
+                        Falta aperturar caja.
+                    @elseif($validacionDiaria['cierre_caja'])
+                        Ya está cerrada la caja!!
+                    @elseif($arqueocaja)
+                        Ya está arqueada la caja!!
+                    @endif
+                </b>
+            </div>
+        </div>
+        <style>#form-result-giro_retiro1 .registrar-retiro { display: none; }</style>
     @endif
     <div class="col-md-6">
         <div class="mb-1">

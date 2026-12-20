@@ -93,7 +93,7 @@
                     <b>Para realizar el arqueo de caja, debe recepcionar los fondos!!</b>
                   </div>
                 @endif --}}
-                @if (!$validacionDiaria['cierre_caja'])
+                @if ($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                   <div class="alert alert-danger">
                     <b>Falta cerrar caja {{ $validacionDiaria['fechacorte'] }}!!</b>
                   </div>

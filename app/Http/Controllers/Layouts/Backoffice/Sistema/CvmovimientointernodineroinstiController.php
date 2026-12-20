@@ -754,7 +754,13 @@ class CvmovimientointernodineroinstiController extends Controller
                 ]);
             }
 
-            $dt_confirmado = DB::table('cvmovimientointernodinero')->where('idcvmovimientointernodinero',$id)->select('idresponsable')->first();
+            $dt_confirmado = DB::table('cvmovimientointernodinero')->where('idcvmovimientointernodinero',$id)->select('idresponsable', 'idcvarqueocaja_cierre')->first();
+            if ($dt_confirmado->idcvarqueocaja_cierre != 0) {
+                return response()->json([
+                    'resultado' => 'ERROR',
+                    'mensaje'   => 'No se puede eliminar el movimiento interno de dinero porque ya ha sido arqueado.'
+                ]);
+            }
             if ($dt_confirmado->idresponsable != 0) {
                 return response()->json([
                     'resultado' => 'ERROR',

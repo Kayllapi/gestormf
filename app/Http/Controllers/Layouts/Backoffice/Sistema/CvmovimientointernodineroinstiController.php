@@ -761,12 +761,6 @@ class CvmovimientointernodineroinstiController extends Controller
                     'mensaje'   => 'No se puede eliminar el movimiento interno de dinero porque ya ha sido arqueado.'
                 ]);
             }
-            if ($dt_confirmado->idresponsable != 0) {
-                return response()->json([
-                    'resultado' => 'ERROR',
-                    'mensaje'   => 'No se puede eliminar porque ya ha sido confirmado.'
-                ]);
-            }
 
             DB::table('cvmovimientointernodinero')->whereId($id)->update([
                'fecha_eliminado' => now(),

@@ -37,7 +37,7 @@
                 </b>
             </div>
         </div>
-        <style>#form-result-giro_retiro1 .registrar-retiro { display: none; }</style>
+        <style>#form-result-giro .registrar-operacion { display: none; }</style>
     @endif
     <div class="col-sm-12">
         <div class="card">

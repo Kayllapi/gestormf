@@ -69,7 +69,7 @@
                 </b>
             </div>
         </div>
-        <style>#form-result-giro_retiro1 .registrar-retiro { display: none; }</style>
+        <style>#form-result-giro_retiro2 .registrar-retiro { display: none; }</style>
     @endif
     <div class="col-md-6">
       <div class="mb-1 mt-2">

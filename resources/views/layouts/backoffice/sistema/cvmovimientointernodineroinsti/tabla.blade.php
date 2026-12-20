@@ -45,8 +45,8 @@
   </div>
   <div class="row">
     @if(
-        !$validacionDiaria['arqueocaja'] ||
-        !$validacionDiaria['cierre_caja'] ||
+        $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'] ||
+        $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'] ||
         !$apertura_caja ||
         $arqueocaja
     )
@@ -55,13 +55,13 @@
                 style="font-size: calc(1em + 2px);">
                 <i class="fa fa-warning"></i>
                 <b>
-                    @if(!$validacionDiaria['arqueocaja'])
+                    @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                         Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
-                    @elseif(!$validacionDiaria['cierre_caja'])
+                    @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                         Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
                     @elseif(!$apertura_caja)
                         Falta aperturar caja.
-                    @elseif($validacionDiaria['cierre_caja'])
+                    @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
                         Ya está cerrada la caja!!
                     @elseif($arqueocaja)
                         Ya está arqueada la caja!!

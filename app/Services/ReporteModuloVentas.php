@@ -451,16 +451,8 @@ class ReporteModuloVentas
     /** Calcula las alertas de depósitos de capital en cuentas bancarias. */
     private function calcularValidacionEfectivo(array $datos, $agencia, string $corte): array
     {
-        $ultimoCierre = DB::table('cvarqueocaja')
-            ->where('idagencia', $agencia)
-            ->where('idestado', 1)
-            ->where('corte', '<', $corte)
-            ->orderByDesc('corte')
-            ->orderByDesc('id')
-            ->value('corte');
-
         $asignacionesBanco = DB::table('cvasignacioncapital')->where('idtienda', $agencia)
-            ->when($ultimoCierre, fn ($query) => $query->where('fecharegistro', '>', $ultimoCierre.' 23:59:59'))
+            ->where('fecharegistro', '>=', $corte.' 00:00:00')
             ->where('fecharegistro', '<=', $corte.' 23:59:59')
             ->where('idestadoeliminado', 1)->where('idtipooperacion', 4)
             ->where('idtipodestino', 3);

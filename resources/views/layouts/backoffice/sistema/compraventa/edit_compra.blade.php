@@ -95,7 +95,7 @@
             <div class="col-sm-8 mt-2">
                 <div class="row">
                     <label class="col-sm-6 col-form-label" style="text-align: right;">
-                        Valor Comercial <span style="color: #c40000;">(Mínimo {{ configuracion($tienda->id,'margen_previsto')['valor'] }}% más del V.Compra)</span> *
+                        Valor Comercial <span style="color: #c40000;">(Mínimo {{ $cvcompra->porcentaje }}% más del V.Compra)</span> *
                     </label>
                     <div class="col-sm-6">
                         <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-compra" id="valorcomercial" value="{{ number_format((float) $cvcompra->valorcomercial, 2, '.', ',') }}">
@@ -223,7 +223,7 @@
 
     $('#valorcompra').on('input', function() {
         var valorCompra = parseFloat($(this).val().replace(/,/g, '')) || 0;
-        var margenPrevisto = parseFloat({{ configuracion($tienda->id,'margen_previsto')['valor'] }}) || 0;
+        var margenPrevisto = parseFloat({{ $cvcompra->porcentaje }}) || 0;
         var valorComercial = valorCompra * ((margenPrevisto / 100) + 1);
         $('#valorcomercial').val(valorComercial.toFixed(2));
     });

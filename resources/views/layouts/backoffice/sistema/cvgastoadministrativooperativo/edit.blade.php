@@ -68,7 +68,7 @@
               <div class="row">
                 <label class="col-sm-4 col-form-label" style="text-align: right;"></label>
                 <div class="col-sm-8">
-                  @if(!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'] || !$apertura_caja || $arqueocaja)
+                  @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'] || $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'] || !$apertura_caja || $arqueocaja)
                   @else
                     <button type="button" onclick="eliminar_gastoadministrativooperativo()" class="btn btn-danger"><i class="fa-solid fa-trash"></i> ELIMINAR</button>
                   @endif

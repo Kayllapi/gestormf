@@ -101,6 +101,7 @@
                     <div class="col-sm-4">
                         <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-compra" id="valorcomercial">
                     </div>
+                    <input type="hidden" id="porcentaje" value="{{ configuracion($tienda->id,'margen_previsto')['valor'] }}">
                 </div>
             </div>
             <div class="col-sm-6">

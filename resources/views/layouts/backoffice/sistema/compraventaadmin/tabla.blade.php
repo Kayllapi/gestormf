@@ -19,12 +19,14 @@
                                     <a href="javascript:;"
                                         class="btn btn-primary"
                                         style="font-size: 15px; background-color: #FFBD81 !important;"
-                                        @if(!$validacionDiaria['arqueocaja'])
+                                        @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta arquear caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
-                                        @elseif(!$validacionDiaria['cierre_caja'])
+                                        @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                         @elseif(!$apertura_caja)
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                        @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                                            onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                         @elseif($arqueocaja)
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                         @else
@@ -215,12 +217,14 @@
                                     </div>
                                     <div class="col-9 text-end">
                                         <button type="button" class="btn btn-success"
-                                            @if(!$validacionDiaria['arqueocaja'])
+                                            @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta arquear caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
-                                            @elseif(!$validacionDiaria['cierre_caja'])
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                             @elseif(!$apertura_caja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                                                onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                             @elseif($arqueocaja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                             @else
@@ -230,12 +234,14 @@
                                             <i class="fa-solid fa-pencil"></i> Editar
                                         </button>
                                         <button type="button" class="btn btn-danger"
-                                            @if(!$validacionDiaria['arqueocaja'])
+                                            @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta arquear caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
-                                            @elseif(!$validacionDiaria['cierre_caja'])
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                             @elseif(!$apertura_caja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                                                onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                             @elseif($arqueocaja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                             @else
@@ -251,6 +257,8 @@
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                             @elseif(!$apertura_caja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                            @elseif($validacionDiaria['cierre_caja'])
+                                                onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                             @elseif($arqueocaja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                             @else
@@ -282,12 +290,14 @@
                                 <div class="col-sm-2">
                                     <button type="button"
                                         class="btn btn-primary"
-                                        @if(!$validacionDiaria['arqueocaja'])
+                                        @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta arquear caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
-                                        @elseif(!$validacionDiaria['cierre_caja'])
+                                        @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                         @elseif(!$apertura_caja)
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                        @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                                            onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                         @elseif($arqueocaja)
                                             onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                         @else
@@ -477,12 +487,14 @@
                                     </div>
                                     <div class="col-9 text-end">
                                         <button type="button" class="btn btn-danger"
-                                            @if(!$validacionDiaria['arqueocaja'])
+                                            @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta arquear caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
-                                            @elseif(!$validacionDiaria['cierre_caja'])
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                             @elseif(!$apertura_caja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                                                onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                             @elseif($arqueocaja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                             @else
@@ -492,12 +504,14 @@
                                             <i class="fa-solid fa-trash"></i> Eliminar
                                         </button>
                                         <button type="button" class="btn btn-warning" style="background-color: #F9F3B5 !important;"
-                                            @if(!$validacionDiaria['arqueocaja'])
+                                            @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta arquear caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
-                                            @elseif(!$validacionDiaria['cierre_caja'])
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta cerrar caja '.$validacionDiaria['fechacorte'].'!!')}}', size: 'modal-sm' })"
                                             @elseif(!$apertura_caja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Falta aperturar caja.')}}', size: 'modal-sm' })"
+                                            @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                                                onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta cerrada la caja!!')}}', size: 'modal-sm' })"
                                             @elseif($arqueocaja)
                                                 onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/inicio/create?view=alerta&mensaje=Ya esta arqueado la caja!!')}}', size: 'modal-sm' })"
                                             @else

@@ -1361,14 +1361,19 @@ function validacionDiaria($idagencia, $normal = false){
         ->orderByDesc($movimientos.'.fecharegistro')
         ->first();
 
-    $arqueocaja = true;
-    $cierre_caja = true;
+    // $arqueocaja = true;
+    // $cierre_caja = true;
+    $arqueocaja = false;
+    $cierre_caja = false;
+    $validar_caja_anterior = false;
     $fechacorte = '';
 
     if ($aperturacaja_existe_ultima) {
         $fechacorte = date('Y-m-d', strtotime($aperturacaja_existe_ultima->fecharegistro));
 
         if ($fechacorte != $datenow) {
+            $validar_caja_anterior = true;
+
             $arqueocaja = DB::table($arqueos)
                 ->where('idagencia',$idagencia)
                 ->where('corte',$fechacorte)
@@ -1402,6 +1407,7 @@ function validacionDiaria($idagencia, $normal = false){
         'arqueocaja' => $arqueocaja,
         'cierre_caja' => $cierre_caja,
         'fechacorte' => $fechacorte,
+        'validar_caja_anterior' => $validar_caja_anterior,
     ];
     return $data;
 }

@@ -161,6 +161,7 @@ class CompraventaController extends Controller
                 'placa' => request('placa'),
                 'valorcompra' => request('valorcompra'),
                 'valorcomercial' => request('valorcomercial'),
+                'porcentaje' => request('porcentaje'),
                 'accesorio_doc' => '',
                 'detalle_garantia' => '',
                 'vendedor_nombreapellidos' => request('vendedor_nombreapellidos'),

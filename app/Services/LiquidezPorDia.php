@@ -140,15 +140,18 @@ class LiquidezPorDia
         return (float) $arqueo->efectivo_caja_corte;
     }
 
-    public static function separarAperturas(array $consolidado, $agencia, string $corte): array
+    public static function separarAperturas(array $consolidado, $agencia, string $corte, bool $soloDia = false): array
     {
-        $liquidez = self::aplicar($consolidado, $agencia, $corte, false, false);
+        $liquidez = self::aplicar($consolidado, $agencia, $corte, false, $soloDia);
         $total = (float) $consolidado['habilitacion_gestion_liquidez1'];
         foreach (['ret_reservacf_caja' => 1, 'ret_caja_reservacf' => 1, 'dep_caja_reservacf' => -1, 'dep_reservacf_caja' => -1] as $clave => $signo) {
             $total += $signo * ((float) $liquidez[$clave] - (float) $consolidado[$clave]);
             $consolidado[$clave] = $liquidez[$clave];
         }
         $consolidado['habilitacion_gestion_liquidez1'] = number_format($total, 2, '.', '');
+        if ($soloDia) {
+            $consolidado['habilitacion_gestion_liquidez2'] = $liquidez['habilitacion_gestion_liquidez2'];
+        }
         foreach (['ret_reservacf_caja_total', 'ret_caja_reservacf_total', 'dep_caja_reservacf_total', 'dep_reservacf_caja_total', 'cierre_caja_apertura'] as $clave) {
             $consolidado[$clave] = $liquidez[$clave];
         }

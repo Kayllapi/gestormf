@@ -11,6 +11,16 @@ use PDF;
 
 class ReporteconsolidadoopeinstiadminController extends Controller
 {
+    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
+    {
+        $saldo = \App\Services\LiquidezPorDia::saldoAperturaCierre($idagencia, $corte, false);
+        if ($saldo !== null) {
+            $consolidado['efectivo_caja_corte'] = number_format($saldo, 2, '.', '');
+        }
+
+        return $consolidado;
+    }
+
     public function index(Request $request,$idtienda)
     {
         //$request->user()->authorizeRoles($request->path(),$idtienda);
@@ -47,7 +57,17 @@ class ReporteconsolidadoopeinstiadminController extends Controller
         if ($request->input('view') == 'validar_limites') {
             $request->validate(['corte' => 'required|date_format:Y-m-d']);
             abort_if(!$tienda, 404);
-            $consolidado = consolidadooperaciones($tienda, $idtienda, $request->corte);
+            // $consolidado = consolidadooperaciones($tienda, $idtienda, $request->corte);
+            $consolidado = $this->aplicarSaldoAperturaCierre(
+                \App\Services\LiquidezPorDia::aplicar(
+                    (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $idtienda, $request->corte),
+                    $idtienda,
+                    $request->corte,
+                    false
+                ),
+                $idtienda,
+                $request->corte
+            );
             $saldo = (float) $consolidado['saldos_reserva'];
             $limite = (float) $tienda->compra_limitemaximo_reserva;
             $mensaje = null;

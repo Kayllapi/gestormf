@@ -11,6 +11,16 @@ use Carbon\Carbon;
 
 class GastoadministrativooperativoController extends Controller
 {
+    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
+    {
+        $saldo = \App\Services\LiquidezPorDia::saldoAperturaCierre($idagencia, $corte, false);
+        if ($saldo !== null) {
+            $consolidado['efectivo_caja_corte'] = number_format($saldo, 2, '.', '');
+        }
+
+        return $consolidado;
+    }
+
     public function __construct()
     {
        
@@ -95,7 +105,17 @@ class GastoadministrativooperativoController extends Controller
                 $this->validate($request,$rules,$messages);
             }
           
-            $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            // $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre(
+                \App\Services\LiquidezPorDia::aplicar(
+                    (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $idtienda, now()->format('Y-m-d')),
+                    $idtienda,
+                    now()->format('Y-m-d'),
+                    false
+                ),
+                $idtienda,
+                now()->format('Y-m-d')
+            );
             if($request->idformapago==1){
                 if($consolidadooperaciones['saldos_caja']<$request->monto){
                     return response()->json([

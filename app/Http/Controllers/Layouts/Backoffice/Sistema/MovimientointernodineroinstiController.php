@@ -12,6 +12,16 @@ use Carbon\Carbon;
 
 class MovimientointernodineroinstiController extends Controller
 {
+    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
+    {
+        $saldo = \App\Services\LiquidezPorDia::saldoAperturaCierre($idagencia, $corte, false);
+        if ($saldo !== null) {
+            $consolidado['efectivo_caja_corte'] = number_format($saldo, 2, '.', '');
+        }
+
+        return $consolidado;
+    }
+
     public function __construct()
     {
        
@@ -119,7 +129,17 @@ class MovimientointernodineroinstiController extends Controller
             ]);
 
             // --- RETIRO
-            $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            // $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre(
+                \App\Services\LiquidezPorDia::aplicar(
+                    (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $idtienda, now()->format('Y-m-d')),
+                    $idtienda,
+                    now()->format('Y-m-d'),
+                    false
+                ),
+                $idtienda,
+                now()->format('Y-m-d')
+            );
             if($request->idfuenteretiro_retiro2==10){
                 foreach($consolidadooperaciones['saldos_cuentabanco_bancos'] as $value){
                     if($value['banco_id']==$request->idbanco_retiro2 && $value['banco']<$request->monto_retiro2){

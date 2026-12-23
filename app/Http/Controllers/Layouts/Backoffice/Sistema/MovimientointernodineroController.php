@@ -12,6 +12,16 @@ use Carbon\Carbon;
 
 class MovimientointernodineroController extends Controller
 {
+    private function aplicarSaldoAperturaCierre(array $consolidado, $idagencia, string $corte): array
+    {
+        $saldo = \App\Services\LiquidezPorDia::saldoAperturaCierre($idagencia, $corte, false);
+        if ($saldo !== null) {
+            $consolidado['efectivo_caja_corte'] = number_format($saldo, 2, '.', '');
+        }
+
+        return $consolidado;
+    }
+
     private function cajaAperturada($idtienda, $fecha = null): bool
     {
         $fecha = $fecha ? Carbon::parse($fecha) : now();
@@ -139,7 +149,17 @@ class MovimientointernodineroController extends Controller
     {
         // --- RETIRO
         $fechaCorte = $fechaRegularizacion ?: now()->format('Y-m-d');
-        $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaCorte);
+        // $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,$fechaCorte);
+        $consolidadooperaciones = $this->aplicarSaldoAperturaCierre(
+            \App\Services\LiquidezPorDia::aplicar(
+                (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $idtienda, $fechaCorte),
+                $idtienda,
+                $fechaCorte,
+                false
+            ),
+            $idtienda,
+            $fechaCorte
+        );
         if($request->idfuenteretiro_retiro3==6){
             if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro3){
                 return response()->json([
@@ -265,7 +285,17 @@ class MovimientointernodineroController extends Controller
 
           
             // --- RETIRO
-            $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            // $consolidadooperaciones = consolidadooperaciones($tienda,$idtienda,now()->format('Y-m-d'));
+            $consolidadooperaciones = $this->aplicarSaldoAperturaCierre(
+                \App\Services\LiquidezPorDia::aplicar(
+                    (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $idtienda, now()->format('Y-m-d')),
+                    $idtienda,
+                    now()->format('Y-m-d'),
+                    false
+                ),
+                $idtienda,
+                now()->format('Y-m-d')
+            );
             if($request->idfuenteretiro_retiro1==6){
                 if($consolidadooperaciones['saldos_reserva']<$request->monto_retiro1){
                     return response()->json([

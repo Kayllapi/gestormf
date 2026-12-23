@@ -1,5 +1,5 @@
 <form action="javascript:;" 
-      onsubmit="callback({
+      onsubmit="normalizarMontosSucursal(); callback({
           route: '{{ url('backoffice/'.$idtienda.'/sucursal/'.$tienda->id) }}',
           method: 'PUT',
           data:{
@@ -63,11 +63,11 @@
             <div class="mt-2 bg-primary subtitulo">LIMITES DE FONDOS MODULO CRÉDITOS (S/.)</div>
             <div class="mb-1">
                 <label>CAJA *</label>
-                <input type="number" class="form-control" id="compra_limitemaximo_caja" value="{{ $tienda->compra_limitemaximo_caja }}">
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-sucursal" id="compra_limitemaximo_caja" value="{{ number_format((float) $tienda->compra_limitemaximo_caja, 2, '.', ',') }}">
             </div>
             <div class="mb-1">
                 <label>RESERVA CF *</label>
-                <input type="number" class="form-control" id="compra_limitemaximo_reserva" value="{{ $tienda->compra_limitemaximo_reserva }}">
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-sucursal" id="compra_limitemaximo_reserva" value="{{ number_format((float) $tienda->compra_limitemaximo_reserva, 2, '.', ',') }}">
             </div>
           </div>
           <div class="col-sm-12 col-md-4">
@@ -104,11 +104,11 @@
             <div class="mt-2 bg-primary subtitulo">LIMITES DE FONDOS MODULO VENTAS (S/.)</div>
             <div class="mb-1">
                 <label>CAJA *</label>
-                <input type="number" class="form-control" id="credito_limitemaximo_caja" value="{{ $tienda->credito_limitemaximo_caja }}">
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-sucursal" id="credito_limitemaximo_caja" value="{{ number_format((float) $tienda->credito_limitemaximo_caja, 2, '.', ',') }}">
             </div>
             <div class="mb-1">
                 <label>RESERVA CF *</label>
-                <input type="number" class="form-control" id="credito_limitemaximo_reserva" value="{{ $tienda->credito_limitemaximo_reserva }}">
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control monto-sucursal" id="credito_limitemaximo_reserva" value="{{ number_format((float) $tienda->credito_limitemaximo_reserva, 2, '.', ',') }}">
             </div>
             </div>
           </div>
@@ -119,6 +119,42 @@
     </div>
 </form> 
 <script>
+
+    function limpiarMontoSucursal(input) {
+      var valor = input.value.replace(/[^0-9.]/g, '');
+      var punto = valor.indexOf('.');
+      if (punto !== -1) {
+        valor = valor.slice(0, punto + 1) + valor.slice(punto + 1).replace(/\./g, '');
+      }
+      input.value = valor;
+    }
+
+    function formatearMontoSucursal(input) {
+      var valor = input.value.replace(/,/g, '');
+      if (valor === '' || valor === '.') {
+        input.value = '';
+        return;
+      }
+      var numero = Number(valor);
+      input.value = Number.isFinite(numero)
+        ? numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : '';
+    }
+
+    function normalizarMontosSucursal() {
+      $('.monto-sucursal').each(function() {
+        this.value = this.value.replace(/,/g, '');
+      });
+    }
+
+    $('.monto-sucursal').on('input', function() {
+      limpiarMontoSucursal(this);
+    }).on('focus', function() {
+      this.value = this.value.replace(/,/g, '');
+    }).on('blur', function() {
+      limpiarMontoSucursal(this);
+      formatearMontoSucursal(this);
+    });
 
     uploadfile({
       input:"#imagen",

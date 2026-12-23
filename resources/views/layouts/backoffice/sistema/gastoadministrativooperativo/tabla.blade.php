@@ -12,12 +12,15 @@
 
 <div class="modal-body">
   <div class="row">
-    @if (!$validacionDiaria['arqueocaja'] || !$validacionDiaria['cierre_caja'] || !$validacionDiaria['apertura_hoy'])
+    @if (
+      $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'] || 
+      $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'] ||
+      !$validacionDiaria['apertura_hoy'])
     <div class="col-12">
       <div class="alert bg-danger text-center py-2 mb-1" role="alert" style="font-size: calc(1em + 2px);">
-        <i class="fa fa-warning"></i> <b>@if (!$validacionDiaria['arqueocaja'])
+        <i class="fa fa-warning"></i> <b>@if ($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
           Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
-        @elseif (!$validacionDiaria['cierre_caja'])
+        @elseif ($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
           Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
         @else
           Falta aperturar caja.
@@ -26,6 +29,32 @@
     </div>
     <style>#form-result-giro .accion-operacion { display: none; }</style>
     @endif
+    {{-- @if(
+        $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'] ||
+        $validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'] ||
+        !$validacionDiaria['apertura_hoy']
+    )
+        <div class="col-12">
+            <div class="alert bg-danger text-center py-2 mb-1" role="alert"
+                style="font-size: calc(1em + 2px);">
+                <i class="fa fa-warning"></i>
+                <b>
+                    @if($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['arqueocaja'])
+                        Falta arquear caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+                    @elseif($validacionDiaria['validar_caja_anterior'] && !$validacionDiaria['cierre_caja'])
+                        Falta cerrar caja {{ \Carbon\Carbon::parse($validacionDiaria['fechacorte'])->format('d-m-Y') }}!!
+                    @elseif(!$validacionDiaria['apertura_hoy'])
+                        Falta aperturar caja.
+                    @elseif($validacionDiaria['validar_caja_anterior'] && $validacionDiaria['cierre_caja'])
+                        Ya está cerrada la caja!!
+                    @elseif($arqueocaja)
+                        Ya está arqueada la caja!!
+                    @endif
+                </b>
+            </div>
+        </div>
+        <style>#form-result-giro .accion-operacion { display: none; }</style>
+    @endif --}}
     <div class="col-sm-12">
         <div class="card">
           <div class="card-body p-2" id="form-result-giro">

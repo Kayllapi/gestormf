@@ -56,7 +56,7 @@
                   <input type="date" class="form-control" id="fechafin" value="{{now()->format('Y-m-d')}}">
                 </div>
                 <div class="col-sm-1">
-                  <button type="button" class="btn btn-success" onclick="lista_asignacioncapital()"><i class="fa-solid fa-search"></i> FILTRAR</button>
+                  <button type="button" class="btn btn-primary" onclick="lista_asignacioncapital()"><i class="fa-solid fa-search"></i> FILTRAR</button>
                 </div>
                 <div class="col-md-2" style="text-align: right;">
                     <div>

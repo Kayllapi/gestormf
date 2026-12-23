@@ -75,7 +75,7 @@
                   <input type="date" class="form-control" id="fechafin" value="{{now()->format('Y-m-d')}}">
                 </div>
                 <div class="col-sm-3">
-                  <button type="button" class="btn btn-success" onclick="lista_gastoadministrativooperativo()"><i class="fa-solid fa-search"></i> FILTRAR</button>
+                  <button type="button" class="btn btn-primary" onclick="lista_gastoadministrativooperativo()"><i class="fa-solid fa-search"></i> FILTRAR</button>
                 </div>
               </div>
             </div>

@@ -642,7 +642,7 @@ class ReporteModuloCreditos
             $where[] = ['credito.idtienda',$idagencia];
         }
         if($fechacorte!=''){
-            //$where[] = ['credito_formapago.fechapago','>=',$fechacorte.' 00:00:00'];
+            $where[] = ['credito_formapago.fechapago','>=',$fechacorte.' 00:00:00'];
             $where[] = ['credito_formapago.fechapago','<=',$fechacorte.' 23:59:59'];
         }
         $ingresoyegresocaja_ingreso_crediticio_transitorio = DB::table('credito_formapago')

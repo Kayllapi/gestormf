@@ -372,7 +372,12 @@ class ReporteconsolidadoopecajaController extends Controller
         }
         else if(in_array($request->input('view'), ['pdf_reporte', 'pdf_reporte_institucional'], true)){
           $co_actual = $this->aplicarSaldoAperturaCierre(
-              \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda,$request->idagencia,$request->corte), $request->idagencia, $request->corte, false),
+              \App\Services\LiquidezPorDia::aplicar(
+                  (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $request->idagencia, $request->corte),
+                  $request->idagencia,
+                  $request->corte,
+                  false
+              ),
               $request->idagencia,
               $request->corte
           );
@@ -406,7 +411,12 @@ class ReporteconsolidadoopecajaController extends Controller
                 $saldoAnterior = \App\Services\LiquidezPorDia::saldoContableArqueo($co_anterior);
                 $diferenciaAnterior = (float) $co_anterior->total - $saldoAnterior;
                 $co_anterior = (object) $this->aplicarSaldoAperturaCierre(
-                    \App\Services\LiquidezPorDia::aplicar(consolidadooperaciones($tienda, $request->idagencia, $corteAnterior), $request->idagencia, $corteAnterior, false),
+                    \App\Services\LiquidezPorDia::aplicar(
+                        (new \App\Services\ReporteModuloCreditos())->generarDatosReporte($tienda, $request->idagencia, $corteAnterior),
+                        $request->idagencia,
+                        $corteAnterior,
+                        false
+                    ),
                     $request->idagencia,
                     $corteAnterior
                 );

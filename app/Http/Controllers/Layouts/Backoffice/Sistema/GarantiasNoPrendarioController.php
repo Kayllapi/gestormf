@@ -171,9 +171,9 @@ class GarantiasNoPrendarioController extends Controller
                         ->first();
                     $color_garantia = $garantia_credito ? 'style="background-color:#40a7e9;"' : '';
                 }*/
-                $valormercado = $value->valor_mercado;
+                $valormercado = number_format($value->valor_mercado, 2, '.', ',');
                 if($value->idtipo_garantia_noprendaria==1){ // 1= A. Garantías Preferidas (G. Real), 2=B. Garantías No Preferidas (G. Personales)
-                    $valormercado = $value->valor_realizacion;
+                    $valormercado = number_format($value->valor_realizacion, 2, '.', ',');
                 }
                 $html .= "<tr {$color_garantia} data-valor-columna='{$value->id}' onclick='show_data(this)'>
                                 <td><b>{$value->nombretipogarantia}:</b> {$value->descripcion}</td>

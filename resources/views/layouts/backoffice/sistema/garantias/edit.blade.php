@@ -80,7 +80,10 @@
                       </div>
                       <div class="col-sm-12 col-md-4 d-none option-tipo-general">
                         <label>Valor Mercado</label>
-                        <input type="text" class="form-control bg-warning" id="valor_mercado" value="{{$garantias->valor_mercado}}" onkeyup="calc_montos()" onkeydown="calc_montos()" onchange="calc_montos()">
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          class="form-control bg-warning monto-formateado" id="valor_mercado"
+                          value="{{ number_format((float) $garantias->valor_mercado, 2, '.', ',') }}"
+                          onkeyup="calc_montos()" onkeydown="calc_montos()" onchange="calc_montos()">
                         <input type="hidden" class="form-control bg-warning" id="valor_mercado_inicial" value="{{$garantias->valor_mercado}}">
                       </div>
                       
@@ -367,6 +370,19 @@
       : '';
   }
 
+  function formatoMonto(valor) {
+    let numero = parseFloat(String(valor).replace(/,/g, ''));
+
+    if (!Number.isFinite(numero)) {
+        numero = 0;
+    }
+
+    return numero.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+  }
+
   function normalizarMontos() {
     $('.monto-formateado').each(function() {
       this.value = this.value.replace(/,/g, '');
@@ -544,7 +560,7 @@
 
       if({{$garantias->idtipogarantia}}==idtipogarantia.val()){
           var valor_mercado_inicial = parseFloat($('#valor_mercado_inicial').val());
-          $('#valor_mercado').val(valor_mercado_inicial.toFixed(2));
+          $('#valor_mercado').val(formatoMonto(valor_mercado_inicial));
           @if($garantias->idmetodo_valorizacion!=0)
               $('#idmetodo_valorizacion').val({{$garantias->idmetodo_valorizacion}}).trigger('change');
               metodo_valorizacion();
@@ -578,42 +594,37 @@
     
   }
   function calc_montos(){
-
       var idtipo_garantia_detalle = $("#idtipo_garantia_detalle").find('option:selected');
       let cobertura = idtipo_garantia_detalle.attr('cobertura');
       let valor_comercial = idtipo_garantia_detalle.attr('valor_comercial');
       if (!cobertura || !valor_comercial) {
           return;
       }
-      let valor_mercado = $('#valor_mercado').val();    
+      let valor_mercado = $('#valor_mercado').val().replace(/,/g, '');    
       let monto_valorcomercial = (parseFloat(valor_mercado) * parseFloat(valor_comercial)) / 100;
       let monto_cobertura = (parseFloat(monto_valorcomercial) * parseFloat(cobertura)) / 100;
       
       $('#porcentajecobertura').val(cobertura);
       $('#porcentajevalorcomercial').val(valor_comercial);
-      $('#val-view-cobertura').val(monto_cobertura.toFixed(2));
-      $('#val-view-valorcomercial').val(monto_valorcomercial.toFixed(2));
-    
+      $('#val-view-cobertura').val(formatoMonto(monto_cobertura));
+      $('#val-view-valorcomercial').val(formatoMonto(monto_valorcomercial));
   }
   function guardar(){
-    
-      let valor_mercado = parseFloat($('#valor_mercado').val());   
-      let monto_cobertura = parseFloat($('#val-view-cobertura').val());    
-      let monto_valorcomercial = parseFloat($('#val-view-valorcomercial').val());
-      let valormercado =  parseFloat($("#val-view-valormercado").val());
+      let valor_mercado = parseFloat($('#valor_mercado').val().replace(/,/g, ''));   
+      let monto_cobertura = parseFloat($('#val-view-cobertura').val().replace(/,/g, ''));    
+      let monto_valorcomercial = parseFloat($('#val-view-valorcomercial').val().replace(/,/g, ''));
+      let valormercado =  parseFloat($("#val-view-valormercado").val().replace(/,/g, ''));
       var idtipogarantia = $("#idtipogarantia :selected").val();
     
       if(idtipogarantia == 6 && valormercado<monto_valorcomercial){
           return false;
       }
-    
-      $('#valor_mercado_inicial').val(valor_mercado.toFixed(2));    
-      $('#cobertura').val(monto_cobertura.toFixed(2));
-      $('#valorcomercial').val(monto_valorcomercial.toFixed(2));
+      $('#valor_mercado_inicial').val(formatoMonto(valor_mercado));
+      $('#cobertura').val(formatoMonto(monto_cobertura));
+      $('#valorcomercial').val(formatoMonto(monto_valorcomercial));
       $('#idtipo_joyas_nombre').val($('#idtipo_joyas :selected').html());
       $('#idtarifario_joya_nombre').val($('#idtarifario_joya :selected').html());
       $('#modalValorizacion').modal('hide');
-      
   }
   function limpiar(){
       $('#idmetodo_valorizacion').val(null).trigger('change');
@@ -689,16 +700,16 @@
       let optionTarifaJoya = $("#idtarifario_joya").find('option:selected'); 
       let cobertura = parseFloat(optionTarifaJoya.attr('cobertura'));
       let preciogramo = parseFloat(optionTarifaJoya.attr('preciogramo'));
-      let peso = parseFloat($('#peso_neto').val());
+      let peso = parseFloat($('#peso_neto').val().replace(/,/g, ''));
       let monto_valorcomercial = peso*preciogramo;
       let monto_cobertura = (monto_valorcomercial*cobertura)/100;  
 
       $('#porcentajecobertura').val(cobertura);
       $('#porcentajevalorcomercial').val('0.00');
-      $('#val-view-cobertura').val(monto_cobertura.toFixed(2));
-      $('#val-view-valorcomercial').val(monto_valorcomercial.toFixed(2));
-      $('#val-view-valormercado').val(monto_valorcomercial.toFixed(2));
-      $('#valor_mercado').val(monto_valorcomercial.toFixed(2));
+      $('#val-view-cobertura').val(formatoMonto(monto_cobertura));
+      $('#val-view-valorcomercial').val(formatoMonto(monto_valorcomercial));
+      $('#val-view-valormercado').val(formatoMonto(monto_valorcomercial));
+      $('#valor_mercado').val(formatoMonto(monto_valorcomercial));
   }
     
   @if($garantias->idtipogarantia == 6)
@@ -711,7 +722,7 @@
       if ($("#idtipogarantia :selected").val() != 6) {
           return;
       }
-      let valormercado =  parseFloat($("#val-view-valormercado").val());
+      let valormercado =  parseFloat($("#val-view-valormercado").val().replace(/,/g, ''));
       let optionTarifaJoya = $("#idtarifario_joya").find('option:selected'); 
       let valormercado_porcentaje = parseFloat(optionTarifaJoya.attr('valormercado'));
       let cobertura = parseFloat(optionTarifaJoya.attr('cobertura'));
@@ -719,7 +730,7 @@
       if (isNaN(cobertura) || isNaN(preciogramo)) {
           return;
       }
-      let peso = parseFloat($('#peso_neto').val());
+      let peso = parseFloat($('#peso_neto').val().replace(/,/g, ''));
       let monto_valorcomercial = peso*preciogramo;
     
       $('#cont_mensaje_valormercado').html('');
@@ -732,9 +743,9 @@
 
       $('#porcentajecobertura').val(cobertura);
       $('#porcentajevalorcomercial').val('0.00');
-      $('#val-view-cobertura').val(new_cobertura.toFixed(2));
-      $('#val-view-valorcomercial').val(new_valorcomercial.toFixed(2));
-      $('#valor_mercado').val(valormercado.toFixed(2));
+      $('#val-view-cobertura').val(formatoMonto(new_cobertura));
+      $('#val-view-valorcomercial').val(formatoMonto(new_valorcomercial));
+      $('#valor_mercado').val(formatoMonto(valormercado));
   }
 
 </script>     

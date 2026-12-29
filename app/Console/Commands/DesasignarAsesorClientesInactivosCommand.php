@@ -111,6 +111,18 @@ class DesasignarAsesorClientesInactivosCommand extends Command
                 DB::raw($ultimo_credito.' as ultimacredito'),
             );
 
+        // No desasignar clientes que tengan créditos desembolsados pendientes.
+        $query->whereNotExists(function ($subquery) {
+            $subquery->select(DB::raw(1))
+                ->from('credito')
+                ->where(function ($q) {
+                    $q->whereColumn('credito.idcliente', 'users.id')
+                    ->orWhereColumn('credito.idaval', 'users.id');
+                })
+                ->where('credito.estado', 'DESEMBOLSADO')
+                ->where('credito.idestadocredito', 1);
+        });
+
         // created_at esta vacio en la mayoria de registros, se usa fechamodificacion
         $fecha_registro = 'ifnull(users.created_at, users.fechamodificacion)';
 

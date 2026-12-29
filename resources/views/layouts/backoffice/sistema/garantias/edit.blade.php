@@ -1,5 +1,5 @@
 <form action="javascript:;" 
-      onsubmit="callback({
+      onsubmit="normalizarMontos(); callback({
           route: '{{ url('backoffice/'.$idtienda.'/garantias/'.$garantias->id) }}',
           method: 'PUT',
           data:{
@@ -101,7 +101,11 @@
                       </div>
                       <div class="col-sm-4 d-none option-tipo-joya">
                         <label>Peso en Gramos</label>
-                        <input type="number" step="any" id="peso_gramos" class="form-control text-center bg-warning" value="{{ $garantias->peso_gramos }}" onkeyup="calc_tarifa_joya()" onkeydown="calc_tarifa_joya()" onchange="calc_tarifa_joya()">
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          step="any" class="form-control text-center bg-warning monto-formateado"
+                          id="peso_gramos"
+                          value="{{ number_format((float) $garantias->peso_gramos, 2, '.', ',') }}"
+                          onkeyup="calc_tarifa_joya()" onkeydown="calc_tarifa_joya()" onchange="calc_tarifa_joya()">
                       </div>
                       <div class="mb-1 mt-2 d-none option-tipo-joya">
                         <span class="badge d-block">DESCUENTOS</span>
@@ -123,22 +127,30 @@
                       </div>
                       <div class="col-sm-4 d-none option-tipo-joya">
                         <label>Peso Neto (g)</label>
-                        <input type="number" step="any" class="form-control text-center" id="peso_neto" value="{{ $garantias->peso_neto }}" style="background-color: #e9ecef;" disabled>
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          step="any" class="form-control text-center monto-formateado"
+                          id="peso_neto"
+                          value="{{ number_format((float) $garantias->peso_neto, 2, '.', ',') }}"
+                          style="background-color: #e9ecef;" disabled>
                       </div>
                       <div class="mb-1 mt-2">
                         <span class="badge d-block">TASACIÓN</span>
                       </div>
                       <div class="col-sm-4">
                         <label>Valor Cobertura S/</label>
-                        <input type="text" class="form-control" id="val-view-cobertura" disabled>
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          class="form-control monto-formateado" id="val-view-cobertura" disabled>
                       </div>
                       <div class="col-sm-4">
                         <label>Valor Comercial S/</label>
-                        <input type="text" class="form-control" id="val-view-valorcomercial" disabled>
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          class="form-control monto-formateado" id="val-view-valorcomercial" disabled>
                       </div>
                       <div class="col-sm-4 d-none" id="cont_valormercado_joya">
                         <label>Valor de Mercado S/</label>
-                        <input type="text" class="form-control" id="val-view-valormercado" onclick="calc_valormercado()" onkeyup="calc_valormercado()" value="{{$garantias->valor_mercado}}">
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          class="form-control monto-formateado" id="val-view-valormercado" onclick="calc_valormercado()" onkeyup="calc_valormercado()"
+                          value="{{ number_format((float) $garantias->valor_mercado, 2, '.', ',') }}">
                         <span id="cont_mensaje_valormercado" style="color: #c52525;font-size: 12px;"></span>
                       </div>
                     </div>
@@ -173,12 +185,16 @@
           </div>
           <div class="col-sm-12 col-md-6">
             <label>Cobertura</label>
-            <input type="text" class="form-control bg-light" id="cobertura" value="{{ $garantias->cobertura }}" disabled>
+            <input type="text" inputmode="decimal" autocomplete="off"
+              class="form-control bg-light monto-formateado" id="cobertura"
+              value="{{ number_format((float) $garantias->cobertura, 2, '.', ',') }}" disabled>
             <input type="hidden" class="form-control" id="porcentajecobertura" value="{{ $garantias->porcentajecobertura }}" disabled>
           </div>
           <div class="col-sm-12 col-md-6">
             <label>Valor Comercial</label>
-            <input type="text" class="form-control bg-light" id="valorcomercial" value="{{ $garantias->valorcomercial }}" disabled>
+            <input type="text" inputmode="decimal" autocomplete="off"
+              class="form-control bg-light monto-formateado" id="valorcomercial"
+              value="{{ number_format((float) $garantias->valorcomercial, 2, '.', ',') }}" disabled>
             <input type="hidden" class="form-control" id="porcentajevalorcomercial" value="{{ $garantias->porcentajevalorcomercial }}" disabled>
           </div>
           
@@ -330,6 +346,41 @@
 </form> 
 <script>
 
+  function limpiarMonto(input) {
+    var valor = input.value.replace(/[^0-9.]/g, '');
+    var punto = valor.indexOf('.');
+    if (punto !== -1) {
+      valor = valor.slice(0, punto + 1) + valor.slice(punto + 1).replace(/\./g, '');
+    }
+    input.value = valor;
+  }
+
+  function formatearMonto(input) {
+    var valor = input.value.replace(/,/g, '');
+    if (valor === '' || valor === '.') {
+      input.value = '';
+      return;
+    }
+    var numero = Number(valor);
+    input.value = Number.isFinite(numero)
+      ? numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : '';
+  }
+
+  function normalizarMontos() {
+    $('.monto-formateado').each(function() {
+      this.value = this.value.replace(/,/g, '');
+    });
+  }
+
+  $('.monto-formateado').on('input', function() {
+    limpiarMonto(this);
+  }).on('focus', function() {
+    this.value = this.value.replace(/,/g, '');
+  }).on('blur', function() {
+    limpiarMonto(this);
+    formatearMonto(this);
+  });
   
   $('#btn-delete-garantia').css("display","inline-block");
   $('#cont-btnguardar').addClass("d-none");

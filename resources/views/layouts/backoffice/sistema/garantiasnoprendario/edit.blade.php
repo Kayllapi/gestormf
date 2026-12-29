@@ -1,5 +1,5 @@
 <form action="javascript:;" 
-      onsubmit="callback({
+      onsubmit="normalizarMontos(); callback({
           route: '{{ url('backoffice/'.$idtienda.'/garantiasnoprendario/'.$garantias->id) }}',
           method: 'PUT',
           data:{
@@ -72,15 +72,21 @@
         <div class="row">
         <div class="col-sm-12 col-md-4">
           <label>Valor de mercado (S/)</label>
-          <input type="number" step="any" id="valor_mercado" class="form-control" value="{{ $garantias->valor_mercado }}">
+          <input type="text" inputmode="decimal" autocomplete="off"
+            step="any" id="valor_mercado" class="form-control monto-formateado"
+            value="{{ number_format((float) $garantias->valor_mercado, 2, '.', ',') }}">
         </div>
         <div class="col-sm-12 col-md-4 garantia-preferida">
           <label>Valor comercial (Tasado) (S/)</label>
-          <input type="number" step="any" id="valor_comercial" class="form-control" value="{{ $garantias->valor_comercial }}">
+          <input type="text" inputmode="decimal" autocomplete="off"
+            step="any" id="valor_comercial" class="form-control monto-formateado"
+            value="{{ number_format((float) $garantias->valor_comercial, 2, '.', ',') }}">
         </div>
         <div class="col-sm-12 col-md-4 garantia-preferida">
           <label>Valor de realización (Tasado) (S/)</label>
-          <input type="number" step="any" id="valor_realizacion" class="form-control" value="{{ $garantias->valor_realizacion }}">
+          <input type="text" inputmode="decimal" autocomplete="off"
+            step="any" id="valor_realizacion" class="form-control monto-formateado"
+            value="{{ number_format((float) $garantias->valor_realizacion, 2, '.', ',') }}">
         </div>
 
       </div>
@@ -238,6 +244,42 @@
     </div>
 </form> 
 <script>
+  function limpiarMonto(input) {
+    var valor = input.value.replace(/[^0-9.]/g, '');
+    var punto = valor.indexOf('.');
+    if (punto !== -1) {
+      valor = valor.slice(0, punto + 1) + valor.slice(punto + 1).replace(/\./g, '');
+    }
+    input.value = valor;
+  }
+
+  function formatearMonto(input) {
+    var valor = input.value.replace(/,/g, '');
+    if (valor === '' || valor === '.') {
+      input.value = '';
+      return;
+    }
+    var numero = Number(valor);
+    input.value = Number.isFinite(numero)
+      ? numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : '';
+  }
+
+  function normalizarMontos() {
+    $('.monto-formateado').each(function() {
+      this.value = this.value.replace(/,/g, '');
+    });
+  }
+
+  $('.monto-formateado').on('input', function() {
+    limpiarMonto(this);
+  }).on('focus', function() {
+    this.value = this.value.replace(/,/g, '');
+  }).on('blur', function() {
+    limpiarMonto(this);
+    formatearMonto(this);
+  });
+
   $('#btn-delete-garantia').css("display","inline-block");
   @if($garantia_credito)
     $('#form-editar-garantia').find('select').attr('disabled',true);

@@ -54,7 +54,9 @@
                         </div>
                         <div class="col-sm-12 col-md-4 d-none option-tipo-general">
                           <label>Valor Mercado</label>
-                          <input type="text" class="form-control bg-warning" id="valor_mercado" onkeyup="calc_montos()" onkeydown="calc_montos()" onchange="calc_montos()" value="0.00">
+                          <input type="text" inputmode="decimal" autocomplete="off"
+                            class="form-control bg-warning monto-formateado" id="valor_mercado" onkeyup="calc_montos()" onkeydown="calc_montos()" onchange="calc_montos()"
+                            value="0.00">
                         </div>
 
                         <div class="col-sm-12 col-md-6 d-none option-tipo-joya">
@@ -103,15 +105,18 @@
                         </div>
                         <div class="col-sm-4">
                           <label>Valor Cobertura S/</label>
-                          <input type="text" class="form-control" id="val-view-cobertura" disabled>
+                          <input type="text" inputmode="decimal" autocomplete="off"
+                            class="form-control monto-formateado" id="val-view-cobertura" disabled>
                         </div>
                         <div class="col-sm-4">
                           <label>Valor Comercial S/</label>
-                          <input type="text" class="form-control" id="val-view-valorcomercial" disabled>
+                          <input type="text" inputmode="decimal" autocomplete="off"
+                            class="form-control monto-formateado" id="val-view-valorcomercial" disabled>
                         </div>
                       <div class="col-sm-4 d-none" id="cont_valormercado_joya">
                         <label>Valor de Mercado S/</label>
-                        <input type="number" class="form-control" id="val-view-valormercado" onclick="calc_valormercado()" onkeyup="calc_valormercado()">
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                          class="form-control monto-formateado" id="val-view-valormercado" onclick="calc_valormercado()" onkeyup="calc_valormercado()">
                         <span id="cont_mensaje_valormercado" style="color: #c52525;font-size: 12px;"></span>
                       </div>
                       </div>
@@ -138,12 +143,14 @@
 
             <div class="col-sm-12 col-md-6">
               <label>Cobertura</label>
-              <input type="text" class="form-control" id="cobertura" disabled>
+              <input type="text" inputmode="decimal" autocomplete="off"
+                class="form-control monto-formateado" id="cobertura" disabled>
               <input type="hidden" class="form-control" id="porcentajecobertura" disabled>
             </div>
             <div class="col-sm-12 col-md-6">
               <label>Valor Comercial</label>
-              <input type="text" class="form-control" id="valorcomercial" disabled>
+              <input type="text" inputmode="decimal" autocomplete="off"
+                class="form-control monto-formateado" id="valorcomercial" disabled>
               <input type="hidden" class="form-control" id="porcentajevalorcomercial" disabled>
             </div>
           </div>
@@ -154,6 +161,42 @@
 </div>  
 
 <script>
+  function limpiarMonto(input) {
+    var valor = input.value.replace(/[^0-9.]/g, '');
+    var punto = valor.indexOf('.');
+    if (punto !== -1) {
+      valor = valor.slice(0, punto + 1) + valor.slice(punto + 1).replace(/\./g, '');
+    }
+    input.value = valor;
+  }
+
+  function formatearMonto(input) {
+    var valor = input.value.replace(/,/g, '');
+    if (valor === '' || valor === '.') {
+      input.value = '';
+      return;
+    }
+    var numero = Number(valor);
+    input.value = Number.isFinite(numero)
+      ? numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : '';
+  }
+
+  function normalizarMontos() {
+    $('.monto-formateado').each(function() {
+      this.value = this.value.replace(/,/g, '');
+    });
+  }
+
+  $('.monto-formateado').on('input', function() {
+    limpiarMonto(this);
+  }).on('focus', function() {
+    this.value = this.value.replace(/,/g, '');
+  }).on('blur', function() {
+    limpiarMonto(this);
+    formatearMonto(this);
+  });
+  
   $('#btn-delete-garantia').addClass("d-none");
 
   @include('app.nuevosistema.select2',['input'=>'#idtipogarantia'])
@@ -251,6 +294,7 @@
     
   }
   function calc_montos(){
+      normalizarMontos();
 
       var idtipo_garantia_detalle = $("#idtipo_garantia_detalle").find('option:selected');
       let cobertura = idtipo_garantia_detalle.attr('cobertura');

@@ -93,6 +93,8 @@ class GarantiaentregadaController extends Controller
           
           foreach($credito_garantias as $key => $value){
               $fecha_cancelado = date_format(date_create($value->fechaentrega),'d-m-Y h:i:s A');
+              $monto_solicitado = number_format($value->monto_solicitado, 2, '.', ',');
+              $valor_comercial = number_format($value->valor_comercial, 2, '.', ',');
               $html .= "<tr id='show_data_select' idcredito_garantia='{$value->id}'>
                             <td>".($key+1)."</td>
                             <td>{$fecha_cancelado}</td>
@@ -100,12 +102,12 @@ class GarantiaentregadaController extends Controller
                             <td>{$value->clienteidentificacion}</td>
                             <td>C{$value->cuenta}</td>
                             <td>{$value->descripcion}</td>
-                            <td style='text-align:right'>{$value->monto_solicitado}</td>
+                            <td style='text-align:right'>{$monto_solicitado}</td>
                             <td>{$value->garantias_tipogarantia}</td>
                             <td>{$value->garantias_serie_motor_partida}</td>
                             <td>{$value->garantias_placa}</td>
                             <td>{$value->garantias_modelo_tipo}</td>
-                            <td style='text-align:right'>{$value->valor_comercial}</td>
+                            <td style='text-align:right'>{$valor_comercial}</td>
                         </tr>";
           
           }

@@ -429,18 +429,29 @@ class CarteradeclienteController extends Controller
             $fecha_cancelado = '';
             $dias_cancelado = '';
 
+            // Si tiene crédito, utilizamos la fecha de cancelación.
+            // Si no tiene crédito, utilizamos la fecha de registro del cliente.
+            $fecha_base = '';
+
             if ($credito && $credito->fecha_cancelado != '') {
 
+                $fecha_base = $credito->fecha_cancelado;
+
+            } elseif (!$credito && $value->fechamodificacion != '') {
+
+                $fecha_base = $value->fechamodificacion;
+
+            }
+
+            if ($fecha_base != '') {
                 $fecha_cancelado = date_format(
-                    date_create($credito->fecha_cancelado),
+                    date_create($fecha_base),
                     'd-m-Y h:i A'
                 );
 
-                $fecha_cancelacion = \Carbon\Carbon::parse(
-                    $credito->fecha_cancelado
-                )->startOfDay();
+                $fecha_calculo = \Carbon\Carbon::parse($fecha_base)->startOfDay();
 
-                $dias_cancelado = $fecha_cancelacion->diffInDays(
+                $dias_cancelado = $fecha_calculo->diffInDays(
                     \Carbon\Carbon::today()
                 );
             }

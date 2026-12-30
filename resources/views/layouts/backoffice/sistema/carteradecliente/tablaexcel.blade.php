@@ -36,7 +36,7 @@
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Cuotas</td>
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Form. C.</td>
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Producto</td>
-                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Fecha Cancelación</td>
+                  <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">F. Cancelación / F. Registro</td>
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Telefóno</td>
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Direc/Domicilio</td>
                   <td style="border-top: 2px solid #000;border-bottom: 2px solid #000;text-align:center">Direc/Negocio</td>

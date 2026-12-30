@@ -31,7 +31,18 @@
                     </select>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-8 d-md-flex justify-content-md-end">
+            <div class="col-sm-12 col-md-4">
+                <div class="mb-1">
+                    <label>Fecha de registro</label>
+                    <input type="text"
+                        class="form-control"
+                        value="{{ !empty($usuario->fechamodificacion) ? date_format(date_create($usuario->fechamodificacion), 'd/m/Y') : '' }}"
+                        id="fechamodificacion"
+                        disabled/>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-2"></div>
+            <div class="col-sm-12 col-md-2 d-md-flex justify-content-md-end">
                 <button type="button" onclick="modal({route:'{{url('backoffice/'.$tienda->id.'/usuario/create?view=autorizacion&idusuario='.$usuario->idcliente_modificacion)}}',size:'modal-sm'})" class="btn btn-success"><i class="fa fa-pencil"></i> Editar</button></button>
             </div>
         </div>
@@ -46,6 +57,16 @@
                             <option value="{{ $value->id }}">{{ $value->nombre }}</option>
                         @endforeach
                     </select>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-4">
+                <div class="mb-1">
+                    <label>Fecha de última modificación</label>
+                    <input type="text"
+                        class="form-control"
+                        value="{{ !empty($usuario->fechamodificacioncliente) ? date_format(date_create($usuario->fechamodificacioncliente), 'd/m/Y') : '' }}"
+                        id="fechamodificacioncliente"
+                        disabled/>
                 </div>
             </div>
         </div>

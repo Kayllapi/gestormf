@@ -72,6 +72,7 @@
         <h5 class="ficha-titulo">
             DATOS DE CLIENTE
             <span style="margin-left: 20px;font-weight: normal;">| Fecha de registro: {{ !empty($usuario->fechamodificacion) ? date_format(date_create($usuario->fechamodificacion), 'd/m/Y') : '' }}</span>
+            <span style="margin-left: 20px;font-weight: normal;">| Fecha de última modificación: {{ !empty($usuario->fechamodificacioncliente) ? date_format(date_create($usuario->fechamodificacioncliente), 'd/m/Y') : '' }}</span>
         </h5>
         <table>
             <tbody>

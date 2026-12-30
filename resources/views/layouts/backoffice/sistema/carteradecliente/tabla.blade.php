@@ -97,7 +97,7 @@
                             ['data' => 'Cuotas' ],
                             ['data' => 'Form. C.' ],
                             ['data' => 'Producto' ],
-                            ['data' => 'Fecha Cancelación' ],
+                            ['data' => 'F. Cancelación / F. Registro' ],
                             ['data' => 'Telefóno' ],
                             ['data' => 'Direc/Domicilio' ],
                             ['data' => 'Direc/Negocio' ],

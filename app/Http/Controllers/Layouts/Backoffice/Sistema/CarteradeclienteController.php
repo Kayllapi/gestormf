@@ -461,7 +461,7 @@ class CarteradeclienteController extends Controller
                 'fomac' => $cp != '' ? $cp : '--',
                 'producto' => $nombreproductocredito != '' ? $nombreproductocredito : '--',
                 'fechacancelado' => $fecha_cancelado != ''
-                    ? $fecha_cancelado . ' <span style="color: #c40000; font-weight: bold;">(' . $dias_cancelado . ' días)</span>'
+                    ? $fecha_cancelado . ' <span style="color: #c40000; font-weight: bold;">(' . $dias_cancelado . ' D.)</span>'
                     : '--',
                 'telefono' => $value->numerotelefono != '' ? $value->numerotelefono : '--',
                 'direcciondomicilio' => $value->direccion,

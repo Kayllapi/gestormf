@@ -230,6 +230,9 @@ class CarteraCreditoController extends Controller
                   $checkboxCastigo = $seleccionable ? '<label class="chk"><input type="checkbox" class="castigo-cuenta" aria-label="Seleccionar cuenta" value="'.(int) $value->id.'"><span class="checkmark"></span></label>' : '';
                   $seleccion = '<td>'.$checkboxCastigo.'<small>'.$pendienteHtml.'</small></td>';
               }
+
+              $fecha_desembolso = $value->fecha_desembolso!=''?date_format(date_create($value->fecha_desembolso),"d-m-Y h:i A"):'';
+
               $html .= "<tr id='show_data_select' idcredito='{$value->id}'>".$seleccion."
                             <td>".($key+1)."</td>
                             <td>C{$value->cuenta}</td>
@@ -237,7 +240,7 @@ class CarteraCreditoController extends Controller
                             <td>{$value->nombrecliente}</td>
                             <td>{$value->identificacionaval}</td>
                             <td>{$value->nombreaval}</td>
-                            <td>{$value->fecha_desembolso}</td>
+                            <td>{$fecha_desembolso}</td>
                             <td style='text-align:right;'>{$value->monto_solicitado}</td>
                             <td style='text-align:right;'>{$value->saldo_pendientepago}</td>
                             <td style='text-align:right;'>{$cronograma['cuota_pendiente']}</td>

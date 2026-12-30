@@ -172,7 +172,7 @@ class CarteradeclienteController extends Controller
                       $cuota = $credito->cuotas;
                       $nombreproductocredito = $credito->nombreproductocredito;
                       $idforma_credito = $credito->idforma_credito;
-                      $fecha_cancelado = $credito->fecha_cancelado;
+                      $fecha_cancelado = $credito->fecha_cancelado!=''?date_format(date_create($credito->fecha_cancelado),"d-m-Y h:i A"):'';
                   }
               
                   $users_prestamo = DB::table('s_users_prestamo')->where('s_users_prestamo.id_s_users',$value->id)->first();

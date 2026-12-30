@@ -27,7 +27,7 @@ class MasterController extends Controller
 
         // Actualiza los clientes inactivos de la agencia al abrir el sistema.
         \Illuminate\Support\Facades\Artisan::call('clientes:desasignar-asesor', [
-            '--dias' => 90, '--incluir-sin-credito' => true, '--tienda' => $idtienda,
+            '--dias' => 180, '--incluir-sin-credito' => true, '--tienda' => $idtienda,
         ]);
 
         $tienda = DB::table('tienda')->whereId($idtienda)->first();

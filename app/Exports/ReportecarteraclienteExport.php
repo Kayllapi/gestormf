@@ -7,8 +7,14 @@ use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 
 class ReportecarteraclienteExport implements FromView, ShouldAutoSize
 {
-    public function __construct($tienda, $agencia, $users, $idformacredito, $asesor, $titulo)
-    {
+    public function __construct(
+        $tienda,
+        $agencia,
+        $users,
+        $idformacredito,
+        $asesor,
+        $titulo
+    ) {
         $this->tienda           = $tienda;
         $this->agencia          = $agencia;
         $this->users            = $users;

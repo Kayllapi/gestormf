@@ -44,130 +44,33 @@
         </tr>
     </thead>
     <tbody>
-      
-              <?php  
-          
-          $where1 = [];
-          if($idformacredito!='' && $idformacredito!=0){
-              if($idformacredito=='CP'){
-                  $where1[] = ['credito.idforma_credito',1];
-              }
-              elseif($idformacredito=='CNP'){
-                  $where1[] = ['credito.idforma_credito',2];
-              }
-              elseif($idformacredito=='CC'){
-                  $where1[] = ['credito.idforma_credito',3];
-              }
-          }
-                
-            $html = '';
-            $orden = 1;
-            foreach($users as $value){
-              
-               $credito = DB::table('credito')
-                    ->join('credito_prendatario','credito_prendatario.id','credito.idcredito_prendatario')
-                    ->join('forma_pago_credito','forma_pago_credito.id','credito.idforma_pago_credito')
-                    ->leftjoin('users','users.id','credito.idasesor')
-                    ->where('credito.idcliente',$value->id)
-                    ->whereIn('credito.idestadocredito',[1,2])
-                    ->where('credito.estado','DESEMBOLSADO')
-                    ->where($where1)
-                    ->select(
-                        'credito.*',
-                        'credito_prendatario.nombre as nombreproductocredito' ,
-                        'forma_pago_credito.nombre as frecuencianombre' ,
-                        'users.usuario as codigoasesor',
-                    )
-                    ->orderBy('id','desc')
-                    ->first();
-              
-              $saldo_pendientepago = '';
-              $frecuencianombre = '';
-              $cuota = '';
-              $nombreproductocredito = '';
-              $idforma_credito = '';
-              $fecha_cancelado = '';
-              if($credito!='' || $idformacredito==0){
-                  if($credito){
-                      $saldo_pendientepago = $credito->saldo_pendientepago;
-                      $frecuencianombre = $credito->frecuencianombre;
-                      $cuota = $credito->cuotas;
-                      $nombreproductocredito = $credito->nombreproductocredito;
-                      $idforma_credito = $credito->idforma_credito;
-                      $fecha_cancelado = $credito->fecha_cancelado;
-                  }
-              
-                  $users_prestamo = DB::table('s_users_prestamo')->where('s_users_prestamo.id_s_users',$value->id)->first();
-
-                  $direccionnegocio = '';
-                  if($users_prestamo){
-                      $direccionnegocio = $users_prestamo->direccion_ac_economica;
-                  }
-
-                  $cp = '';
-                  if($idforma_credito==1){
-                      $cp = 'CP';
-                  }
-                  elseif($idforma_credito==2){
-                      $cp = 'CNP';
-                  }
-                  elseif($idforma_credito==3){
-                      $cp = 'CC';
-                  }
-
-                  $usersasesor = DB::table('users')->whereId($value->idasesor)->first();
-                  $codigoasesor = '';
-                  if($usersasesor){
-                      $codigoasesor = $usersasesor->usuario;
-                  }
-                
-                  $fecha_cancelado = $fecha_cancelado!=''?$fecha_cancelado:'';
-                  $motivo = $value->idasesor==0
-                      ? ($value->origen_global!=''?$value->origen_global:'INACTIVIDAD')
-                      : ($value->origen_global!=''?$value->origen_global:'--');
-                  $motivo = e($motivo);
-
-                  $html .= "<tr>
-                                <td></td>
-                                <td>".$orden."</td>
-                                <td>C{$value->codigo}</td>
-                                <td>{$value->identificacion}</td>
-                                <td>{$value->nombrecompleto}</td>
-                                <td>{$codigoasesor}</td>
-                                <td>{$saldo_pendientepago}</td>
-                                <td>{$frecuencianombre}</td>
-                                <td>{$cuota}</td>
-                                <td>{$cp}</td>
-                                <td>{$nombreproductocredito}</td>
-                                <td>{$fecha_cancelado}</td>
-                                <td>{$value->numerotelefono}</td>
-                                <td>{$value->direccion}</td>
-                                <td>{$direccionnegocio}</td>
-                                <td>{$motivo}</td>
-                            </tr>";
-                  $orden++;
-              }
-            }
-
-                  $html .= '<tr>
-                                <td></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                                <td style="border-top: 2px solid #000;"></td>
-                            </tr>';
-            echo $html;
-              ?>
+        @foreach($users as $value)
+            <tr>
+                <td></td>
+                <td>{{ $value['orden'] }}</td>
+                <td>C{{ $value['codigo'] }}</td>
+                <td>{{ $value['doc'] }}</td>
+                <td>{{ $value['nombre'] }}</td>
+                <td>{{ $value['asesororigen'] }}</td>
+                <td>{{ $value['saldo'] }}</td>
+                <td>{{ $value['formapago'] }}</td>
+                <td>{{ $value['cuota'] }}</td>
+                <td>{{ $value['fomac'] }}</td>
+                <td>{{ $value['producto'] }}</td>
+                <td>
+                    {{ strip_tags($value['fechacancelado']) }}
+                </td>
+                <td>{{ $value['telefono'] }}</td>
+                <td>{{ $value['direcciondomicilio'] }}</td>
+                <td>{{ $value['direccionnegocio'] }}</td>
+                <td>{{ $value['motivo'] }}</td>
+            </tr>
+        @endforeach
+        <tr>
+            <td></td>
+            @for($i = 0; $i < 15; $i++)
+                <td style="border-top: 2px solid #000;"></td>
+            @endfor
+        </tr>
     </tbody>
 </table>

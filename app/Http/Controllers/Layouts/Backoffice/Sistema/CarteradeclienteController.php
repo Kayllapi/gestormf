@@ -103,8 +103,8 @@ class CarteradeclienteController extends Controller
 
     public function show(Request $request, $idtienda, $id)
     {
-
-        if($id == 'showcliente'){
+        // Anterior codigo
+        /* if($id == 'showcliente'){
           $where = [];
           $where[] = ['users.idtienda',$request->idagencia];
 
@@ -124,10 +124,8 @@ class CarteradeclienteController extends Controller
                   $where1[] = ['credito.idforma_credito',3];
               }
           }
-         
           
           $users = DB::table('users')
-              //->leftjoin('credito','credito.idasesor','users.id')
               ->where('users.idtipousuario',2)
               ->where($where)
               ->select(
@@ -138,7 +136,6 @@ class CarteradeclienteController extends Controller
             $tabla = [];
             $orden = 1;
             foreach($users as $value){
-              
                 $credito = DB::table('credito')
                     ->join('credito_prendatario','credito_prendatario.id','credito.idcredito_prendatario')
                     ->join('forma_pago_credito','forma_pago_credito.id','credito.idforma_pago_credito')
@@ -187,7 +184,6 @@ class CarteradeclienteController extends Controller
                       $cuota = $credito->cuotas;
                       $nombreproductocredito = $credito->nombreproductocredito;
                       $idforma_credito = $credito->idforma_credito;
-                    //   $fecha_cancelado = $credito->fecha_cancelado!=''?date_format(date_create($credito->fecha_cancelado),"d-m-Y h:i A"):'';
                          if($credito->fecha_cancelado != '') {
                             $fecha_cancelado = date_format(
                                 date_create($credito->fecha_cancelado),
@@ -229,14 +225,10 @@ class CarteradeclienteController extends Controller
                   $tabla[]=[
                       'id'      => $value->id,
                       'orden'   => $orden,
-                      'codigo'     => $value->codigo,
+                      'codigo' => $value->codigo,
                       'doc'     => $value->identificacion,
                       'nombre'  => $value->nombrecompleto,
                       'asesororigen'  => $codigoasesor,
-                      // mismo campo (users.origen_global) que usa UsuarioglobalController. El
-                      // fallback a 'INACTIVIDAD' solo aplica si el cliente esta realmente en el
-                      // pool global (idasesor=0, igual que UsuarioglobalController filtra): un
-                      // cliente con asesor asignado nunca paso por ahi, y no tiene motivo.
                       'motivo'  => $value->idasesor==0
                           ? ($value->origen_global!=''?$value->origen_global:'INACTIVIDAD')
                           : ($value->origen_global!=''?$value->origen_global:'--'),
@@ -259,8 +251,13 @@ class CarteradeclienteController extends Controller
             return response()->json([
                 'data'            => $tabla,
             ]);
-          
-        } 
+        } */
+        if ($id == 'showcliente') {
+            $tabla = $this->obtenerCarteraClientes($request);
+            return response()->json([
+                'data' => $tabla,
+            ]);
+        }
     }
 
     public function edit(Request $request, $idtienda, $id)
@@ -275,80 +272,205 @@ class CarteradeclienteController extends Controller
                 'idformacredito' => $request->idformacredito,
             ]);
         }
-        else if( $request->input('view') == 'exportar_pdf' ){
-              
-            
-          
-          $where = [];
-          $where[] = ['users.idtienda',$request->idagencia];
+        else if ($request->input('view') == 'exportar_pdf') {
+            $tabla = $this->obtenerCarteraClientes($request);
 
-          if($request->idasesor!='' && $request->idasesor!=0){
-              $where[] = $this->where_idasesor($request->idasesor);
-          }
+            $agencia = DB::table('tienda')
+                ->whereId($request->idagencia)
+                ->first();
 
-          $users = DB::table('users')
-              ->where('users.idtipousuario',2)
-              ->where($where)
-              ->orderBy('users.nombre','asc')
-              ->get();
-
-            $agencia = DB::table('tienda')->whereId($request->idagencia)->first();
             $asesor = $this->asesor_filtro($request->idasesor);
 
-            $pdf = PDF::loadView(sistema_view().'/carteradecliente/exportar_pdf',[
-                'tienda' => $tienda,
-                'agencia' => $agencia,
-                'users' => $users,
-                'asesor' => $asesor,
-                'idformacredito' => $request->idformacredito,
-            ]); 
+            $pdf = PDF::loadView(
+                sistema_view() . '/carteradecliente/exportar_pdf',
+                [
+                    'tienda' => $tienda,
+                    'agencia' => $agencia,
+                    'users' => $tabla,
+                    'asesor' => $asesor,
+                    'idformacredito' => $request->idformacredito,
+                ]
+            );
+
             $pdf->setPaper('A4', 'landscape');
+
             return $pdf->stream('CARTERA_DE_CREDITO.pdf');
-        }  
-        else if( $request->input('view') == 'exportar_excel' ){
-              
-            
-          
-          $where = [];
-          $where[] = ['users.idtienda',$request->idagencia];
+        }
+        else if ($request->input('view') == 'exportar_excel') {
+            $tabla = $this->obtenerCarteraClientes($request);
 
-          if($request->idasesor!='' && $request->idasesor!=0){
-              $where[] = $this->where_idasesor($request->idasesor);
-          }
+            $agencia = DB::table('tienda')
+                ->whereId($request->idagencia)
+                ->first();
 
-          $users = DB::table('users')
-              ->where('users.idtipousuario',2)
-              ->where($where)
-              ->orderBy('users.nombre','asc')
-              ->get();
-
-            $agencia = DB::table('tienda')->whereId($request->idagencia)->first();
             $asesor = $this->asesor_filtro($request->idasesor);
-
 
             return Excel::download(
                 new ReportecarteraclienteExport(
                     $tienda,
                     $agencia,
-                    $users,
+                    $tabla,
                     $request->idformacredito,
                     $asesor,
                     'REPORTE DE CARTERA DE CLIENTE'
                 ),
                 'reporte_cartera_cliente.xls'
             );
-          
-        } 
+        }
     }
 
     public function update(Request $request, $idtienda, $id)
     {
-        
-        
-    
     }
 
     public function destroy(Request $request, $idtienda, $id)
     {
+    }
+
+    private function obtenerCarteraClientes($request)
+    {
+        $where = [];
+        $where[] = ['users.idtienda', $request->idagencia];
+
+        if ($request->idasesor != '' && $request->idasesor != 0) {
+            $where[] = $this->where_idasesor($request->idasesor);
+        }
+
+        $where1 = [];
+
+        if ($request->idformacredito != '' && $request->idformacredito != 0) {
+            if ($request->idformacredito == 'CP') {
+                $where1[] = ['credito.idforma_credito', 1];
+            } elseif ($request->idformacredito == 'CNP') {
+                $where1[] = ['credito.idforma_credito', 2];
+            } elseif ($request->idformacredito == 'CC') {
+                $where1[] = ['credito.idforma_credito', 3];
+            }
+        }
+
+        $users = DB::table('users')
+            ->where('users.idtipousuario', 2)
+            ->where($where)
+            ->select('users.*')
+            ->orderBy('users.nombre', 'asc')
+            ->get();
+
+        $tabla = [];
+        $orden = 1;
+
+        foreach ($users as $value) {
+
+            $credito = DB::table('credito')
+                ->join('credito_prendatario', 'credito_prendatario.id', 'credito.idcredito_prendatario')
+                ->join('forma_pago_credito', 'forma_pago_credito.id', 'credito.idforma_pago_credito')
+                ->leftJoin('users', 'users.id', 'credito.idasesor')
+                ->where('credito.idcliente', $value->id)
+                ->whereIn('credito.idestadocredito', [1, 2])
+                ->where('credito.estado', 'DESEMBOLSADO')
+                ->where($where1)
+                ->select(
+                    'credito.*',
+                    'credito_prendatario.nombre as nombreproductocredito',
+                    'forma_pago_credito.nombre as frecuencianombre',
+                    'users.usuario as codigoasesor'
+                )
+                ->orderByRaw("
+                    CASE
+                        WHEN credito.idestadocredito = 1 THEN 0
+                        WHEN credito.idestadocredito = 2 THEN 1
+                        ELSE 2
+                    END ASC
+                ")
+                ->orderByRaw("
+                    CASE
+                        WHEN credito.idestadocredito = 2
+                        THEN credito.fecha_cancelado
+                        ELSE NULL
+                    END DESC
+                ")
+                ->orderBy('credito.id', 'desc')
+                ->first();
+
+            // Si se filtró por forma de crédito y no tiene crédito, se excluye.
+            if (!$credito && $request->idformacredito != '' && $request->idformacredito != 0) {
+                continue;
+            }
+
+            $users_prestamo = DB::table('s_users_prestamo')
+                ->where('id_s_users', $value->id)
+                ->first();
+
+            $direccionnegocio = $users_prestamo
+                ? $users_prestamo->direccion_ac_economica
+                : '';
+
+            $saldo_pendientepago = $credito ? $credito->saldo_pendientepago : '';
+            $frecuencianombre = $credito ? $credito->frecuencianombre : '';
+            $cuota = $credito ? $credito->cuotas : '';
+            $nombreproductocredito = $credito ? $credito->nombreproductocredito : '';
+            $idforma_credito = $credito ? $credito->idforma_credito : '';
+
+            $cp = '';
+
+            if ($idforma_credito == 1) {
+                $cp = 'CP';
+            } elseif ($idforma_credito == 2) {
+                $cp = 'CNP';
+            } elseif ($idforma_credito == 3) {
+                $cp = 'CC';
+            }
+
+            $usersasesor = DB::table('users')
+                ->whereId($value->idasesor)
+                ->first();
+
+            $codigoasesor = $usersasesor ? $usersasesor->usuario : '';
+
+            $fecha_cancelado = '';
+            $dias_cancelado = '';
+
+            if ($credito && $credito->fecha_cancelado != '') {
+
+                $fecha_cancelado = date_format(
+                    date_create($credito->fecha_cancelado),
+                    'd-m-Y h:i A'
+                );
+
+                $fecha_cancelacion = \Carbon\Carbon::parse(
+                    $credito->fecha_cancelado
+                )->startOfDay();
+
+                $dias_cancelado = $fecha_cancelacion->diffInDays(
+                    \Carbon\Carbon::today()
+                );
+            }
+
+            $tabla[] = [
+                'id' => $value->id,
+                'orden' => $orden,
+                'codigo' => $value->codigo,
+                'doc' => $value->identificacion,
+                'nombre' => $value->nombrecompleto,
+                'asesororigen' => $codigoasesor,
+                'motivo' => $value->idasesor == 0
+                    ? ($value->origen_global != '' ? $value->origen_global : 'INACTIVIDAD')
+                    : ($value->origen_global != '' ? $value->origen_global : '--'),
+                'saldo' => $saldo_pendientepago != '' ? $saldo_pendientepago : '0.00',
+                'formapago' => $frecuencianombre != '' ? $frecuencianombre : '--',
+                'cuota' => $cuota != '' ? $cuota : '--',
+                'fomac' => $cp != '' ? $cp : '--',
+                'producto' => $nombreproductocredito != '' ? $nombreproductocredito : '--',
+                'fechacancelado' => $fecha_cancelado != ''
+                    ? $fecha_cancelado . ' <span style="color: #c40000; font-weight: bold;">(' . $dias_cancelado . ' días)</span>'
+                    : '--',
+                'telefono' => $value->numerotelefono != '' ? $value->numerotelefono : '--',
+                'direcciondomicilio' => $value->direccion,
+                'direccionnegocio' => $direccionnegocio,
+            ];
+
+            $orden++;
+        }
+
+        return $tabla;
     }
 }

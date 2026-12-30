@@ -154,6 +154,13 @@ class CarteradeclienteController extends Controller
                         'forma_pago_credito.nombre as frecuencianombre' ,
                         'users.usuario as codigoasesor',
                     )
+                    ->orderByRaw("
+                        CASE
+                            WHEN credito.idestadocredito = 1 THEN 0
+                            WHEN credito.idestadocredito = 2 THEN 1
+                            ELSE 2
+                        END ASC
+                    ")
                     ->orderBy('id','desc')
                     ->first();
               

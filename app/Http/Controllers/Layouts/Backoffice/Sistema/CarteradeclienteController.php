@@ -144,7 +144,6 @@ class CarteradeclienteController extends Controller
                     ->join('forma_pago_credito','forma_pago_credito.id','credito.idforma_pago_credito')
                     ->leftjoin('users','users.id','credito.idasesor')
                     ->where('credito.idcliente',$value->id)
-                    //->where('credito.idestadocredito',1)
                     ->whereIn('credito.idestadocredito',[1,2])
                     ->where('credito.estado','DESEMBOLSADO')
                     ->where($where1)
@@ -161,6 +160,13 @@ class CarteradeclienteController extends Controller
                             ELSE 2
                         END ASC
                     ")
+                    ->orderByRaw("
+                        CASE
+                            WHEN credito.idestadocredito = 2
+                            THEN credito.fecha_cancelado
+                            ELSE NULL
+                        END DESC
+                    ")
                     ->orderBy('id','desc')
                     ->first();
               
@@ -171,6 +177,8 @@ class CarteradeclienteController extends Controller
               $nombreproductocredito = '';
               $idforma_credito = '';
               $fecha_cancelado = '';
+              $dias_cancelado = '';
+
               if($credito!='' || $request->idformacredito==0){
                   if($credito){
                       $creditocredito = $credito->cuenta;
@@ -179,7 +187,19 @@ class CarteradeclienteController extends Controller
                       $cuota = $credito->cuotas;
                       $nombreproductocredito = $credito->nombreproductocredito;
                       $idforma_credito = $credito->idforma_credito;
-                      $fecha_cancelado = $credito->fecha_cancelado!=''?date_format(date_create($credito->fecha_cancelado),"d-m-Y h:i A"):'';
+                    //   $fecha_cancelado = $credito->fecha_cancelado!=''?date_format(date_create($credito->fecha_cancelado),"d-m-Y h:i A"):'';
+                         if($credito->fecha_cancelado != '') {
+                            $fecha_cancelado = date_format(
+                                date_create($credito->fecha_cancelado),
+                                "d-m-Y h:i A"
+                            );
+
+                            $fecha_cancelacion = \Carbon\Carbon::parse($credito->fecha_cancelado)->startOfDay();
+
+                            $dias_cancelado = $fecha_cancelacion->diffInDays(
+                                \Carbon\Carbon::today()
+                            );
+                        }
                   }
               
                   $users_prestamo = DB::table('s_users_prestamo')->where('s_users_prestamo.id_s_users',$value->id)->first();
@@ -225,7 +245,9 @@ class CarteradeclienteController extends Controller
                       'cuota'  => $cuota!=''?$cuota:'--',
                       'fomac'  => $cp!=''?$cp:'--',
                       'producto'  => $nombreproductocredito!=''?$nombreproductocredito:'--',
-                      'fechacancelado'  => $fecha_cancelado!=''?$fecha_cancelado:'--',
+                      'fechacancelado' => $fecha_cancelado != ''
+                            ? $fecha_cancelado.' <span style="color: #c40000; font-weight: bold;">('.$dias_cancelado.' días)</span>'
+                            : '--',
                       'telefono'  => $value->numerotelefono!=''?$value->numerotelefono:'--',
                       'direcciondomicilio'  => $value->direccion,
                       'direccionnegocio'  => $direccionnegocio,

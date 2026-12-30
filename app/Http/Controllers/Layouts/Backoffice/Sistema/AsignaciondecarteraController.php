@@ -87,6 +87,7 @@ class AsignaciondecarteraController extends Controller
                 $cambios = [
                     'idasesor' => $asesorDestino,
                     'idtienda' => $request->idagencia,
+                    'origen_global' => '',
                 ];
                 if ($asesorDestino === 0) {
                     $cambios['origen_global'] = 'INACTIVIDAD';

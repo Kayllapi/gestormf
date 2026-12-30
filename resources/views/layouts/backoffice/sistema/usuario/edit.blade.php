@@ -719,6 +719,8 @@
         $('#form-editar-cliente').find('select[disabled]').removeAttr('disabled');
         $('#form-editar-cliente').find('input[disabled]').removeAttr('disabled');
         
+        $('#fechamodificacion').attr('disabled', 'disabled');
+        $('#fechamodificacioncliente').attr('disabled', 'disabled');
     }
   
     @php 
